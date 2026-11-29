@@ -35,7 +35,7 @@
               {%- endcase -%}
               {%- if pct != blank -%}
                 {%- assign pct_n = pct | plus: 0 -%}
-                <div class="prv__bar"><span>{{ s.bar_label | replace: '{n}', i }}</span><span class="prv__track"><span class="prv__fill" style="width:{{ pct_n }}%"></span></span><span class="prv__pct">{{ pct_n }}%</span></div>
+                <div class="prv__bar"><span>{%- assign _txt = s.bar_label | replace: '{n}', i -%}{{ _txt }}</span><span class="prv__track"><span class="prv__fill" style="width:{{ pct_n }}%"></span></span><span class="prv__pct">{{ pct_n }}%</span></div>
               {%- endif -%}
             {%- endfor -%}
           </div>
@@ -116,26 +116,22 @@
       "type": "text",
       "id": "bar_5",
       "label": "Share of 5-star reviews (%)",
-      "default": "",
       "info": "Only real numbers (e.g. 84). Empty = bar hidden. Shown together with an average rating (Theme settings → Verified content)."
     },
     {
       "type": "text",
       "id": "bar_4",
-      "label": "Share of 4-star reviews (%)",
-      "default": ""
+      "label": "Share of 4-star reviews (%)"
     },
     {
       "type": "text",
       "id": "bar_3",
-      "label": "Share of 3-star reviews (%)",
-      "default": ""
+      "label": "Share of 3-star reviews (%)"
     },
     {
       "type": "text",
       "id": "bar_2",
-      "label": "Share of 2-star reviews (%)",
-      "default": ""
+      "label": "Share of 2-star reviews (%)"
     },
     {
       "type": "text",
@@ -183,20 +179,17 @@
         {
           "type": "textarea",
           "id": "quote",
-          "label": "Quote",
-          "default": ""
+          "label": "Quote"
         },
         {
           "type": "text",
           "id": "name",
-          "label": "Name",
-          "default": ""
+          "label": "Name"
         },
         {
           "type": "text",
           "id": "role",
-          "label": "Role / detail",
-          "default": ""
+          "label": "Role / detail"
         },
         {
           "type": "image_picker",

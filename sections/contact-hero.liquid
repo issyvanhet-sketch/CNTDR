@@ -10,7 +10,7 @@
     </div>
     {%- if has_channels -%}
       <div class="card ch__card">
-        {%- if settings.response_time != blank and s.reply_template != blank -%}<div><span class="chip chip--dark">{{ s.reply_template | replace: '{response_time}', settings.response_time }}</span></div>{%- endif -%}
+        {%- if settings.response_time != blank and s.reply_template != blank -%}<div><span class="chip chip--dark">{%- assign _txt = s.reply_template | replace: '{response_time}', settings.response_time -%}{{ _txt }}</span></div>{%- endif -%}
         {%- if settings.contact_email != blank -%}<div class="ch__r"><span class="eb">{{ s.email_label }}</span><a class="lnk" href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></div>{%- endif -%}
         {%- if settings.contact_phone != blank -%}{%- assign tel = settings.contact_phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' -%}<div class="ch__r"><span class="eb">{{ s.phone_label }}</span><a class="lnk" href="tel:{{ tel }}">{{ settings.contact_phone }}</a></div>{%- endif -%}
         {%- if settings.opening_hours != blank -%}<div class="ch__r"><span class="eb">{{ s.hours_label }}</span><span>{{ settings.opening_hours }}</span></div>{%- endif -%}

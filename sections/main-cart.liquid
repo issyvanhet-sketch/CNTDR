@@ -73,7 +73,7 @@
                 <div class="cl__p">{{ item.final_line_price | money_without_trailing_zeros }}</div>
                 {%- if line_kind == 'quarterly' and s.per_box_text != blank -%}
                   {%- assign per_box_price = item.final_line_price | divided_by: boxes_f | round | money_without_trailing_zeros -%}
-                  <div class="cl__pb">{{ s.per_box_text | replace: '{price}', per_box_price }}</div>
+                  <div class="cl__pb">{%- assign _txt = s.per_box_text | replace: '{price}', per_box_price -%}{{ _txt }}</div>
                 {%- endif -%}
               </div>
             </div>
@@ -114,9 +114,9 @@
             {%- if s.shipping_label != blank -%}<div class="cart__row"><span class="muted">{{ s.shipping_label }}</span><span class="cart__free">{{ s.shipping_value }}</span></div>{%- endif -%}
             {%- if s.show_other_countries and settings.shipping_other_text != blank -%}<div class="cart__small cart__small--tight">{{ settings.shipping_other_text }}</div>{%- endif -%}
             <div class="cart__row cart__row--total"><span class="cart__tl">{{ s.total_label }}</span><span class="cart__total">{{ total_text }}</span></div>
-            {%- if kind == 'monthly' and s.renew_monthly != blank -%}<div class="cart__small">{{ s.renew_monthly | replace: '{price}', line_price_text }}</div>{%- endif -%}
-            {%- if kind == 'quarterly' and s.renew_quarterly != blank -%}<div class="cart__small">{{ s.renew_quarterly | replace: '{price}', line_price_text }}</div>{%- endif -%}
-            <button type="submit" name="checkout" class="btn cart__checkout">{{ s.checkout_label | replace: '{total}', total_text }}</button>
+            {%- if kind == 'monthly' and s.renew_monthly != blank -%}<div class="cart__small">{%- assign _txt = s.renew_monthly | replace: '{price}', line_price_text -%}{{ _txt }}</div>{%- endif -%}
+            {%- if kind == 'quarterly' and s.renew_quarterly != blank -%}<div class="cart__small">{%- assign _txt = s.renew_quarterly | replace: '{price}', line_price_text -%}{{ _txt }}</div>{%- endif -%}
+            <button type="submit" name="checkout" class="btn cart__checkout">{%- assign _txt = s.checkout_label | replace: '{total}', total_text -%}{{ _txt }}</button>
             {%- if s.update_label != blank -%}<button type="submit" name="update" class="btn btn--outline cart__update">{{ s.update_label }}</button>{%- endif -%}
             {%- if s.discount_note != blank -%}<div class="cart__small">{{ s.discount_note }}</div>{%- endif -%}
             {%- if s.show_payments and shop.enabled_payment_types.size > 0 -%}

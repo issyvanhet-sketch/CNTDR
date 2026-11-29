@@ -9,7 +9,7 @@
         {%- if form.posted_successfully? -%}
           <div class="cf__ok" role="status">
             {%- if s.success_title != blank -%}<h2 class="cf__h">{{ s.success_title }}</h2>{%- endif -%}
-            {%- if settings.response_time != blank -%}<p>{{ s.success_text | replace: '{response_time}', settings.response_time }}</p>{%- else -%}<p>{{ s.success_text_fallback }}</p>{%- endif -%}
+            {%- if settings.response_time != blank -%}<p>{%- assign _txt = s.success_text | replace: '{response_time}', settings.response_time -%}{{ _txt }}</p>{%- else -%}<p>{{ s.success_text_fallback }}</p>{%- endif -%}
           </div>
         {%- else -%}
           {%- if s.title != blank -%}<h2 class="cf__h">{{ s.title }}</h2>{%- endif -%}

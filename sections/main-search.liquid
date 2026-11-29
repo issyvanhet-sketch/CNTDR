@@ -31,7 +31,7 @@
             <nav class="pager" aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>
           {%- endif -%}
         {%- else -%}
-          <p class="lead">{{ s.no_results | replace: '{terms}', search.terms }}</p>
+          <p class="lead">{%- assign _txt = s.no_results | replace: '{terms}', search.terms -%}{{ _txt }}</p>
         {%- endif -%}
       {%- endpaginate -%}
     {%- endif -%}

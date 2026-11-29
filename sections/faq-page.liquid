@@ -14,7 +14,7 @@
         {%- capture aa %}{% render 'tokens', text: block.settings.answer %}{% endcapture -%}
         {%- assign qj = qq | strip | json -%}
         {%- assign aj = aa | strip_html | strip | json -%}
-        {%- assign item = '{"@type":"Question","name":' | append: qj | append: ',"acceptedAnswer":{"@type":"Answer","text":' | append: aj | append: '}}' -%}
+        {%- assign item = '{"@type":"Question","name":' | append: qj | append: ',"acceptedAnswer":{"@type":"Answer","text":' | append: aj | append: '}' | append: '}' -%}
         {%- if ld == blank -%}{%- assign ld = item -%}{%- else -%}{%- assign ld = ld | append: ',' | append: item -%}{%- endif -%}
       {%- endif -%}
     {%- endif -%}
@@ -219,8 +219,7 @@
         {
           "type": "text",
           "id": "link_label",
-          "label": "Link label",
-          "default": ""
+          "label": "Link label"
         },
         {
           "type": "url",
@@ -235,14 +234,12 @@
         {
           "type": "text",
           "id": "link_anchor",
-          "label": "Anchor on the product page",
-          "default": ""
+          "label": "Anchor on the product page"
         },
         {
           "type": "textarea",
           "id": "note",
-          "label": "Footnote (optional)",
-          "default": ""
+          "label": "Footnote (optional)"
         },
         {
           "type": "select",
@@ -378,9 +375,6 @@
             "anchor": "what-is-cntdr-am",
             "question": "What is CNTDR AM?",
             "answer": "A complete morning protocol in one sachet: creatine, L-tyrosine, taurine, citicoline, caffeine, sodium, potassium and magnesium. Built to win the first hours of your day — focus, energy, performance and hydration in ten seconds.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -392,9 +386,6 @@
             "anchor": "who-is-it-for",
             "question": "Who is it for?",
             "answer": "Founders, athletes, runners, professionals — anyone who wants the most from their day and their body. If you are pregnant, breastfeeding, sensitive to caffeine or taking medication, check with your doctor first.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -406,9 +397,6 @@
             "anchor": "is-it-a-pre-workout",
             "question": "Is it a pre-workout?",
             "answer": "No. Training is one part of the morning, not the whole point. CNTDR AM is built for everything your first hours ask of you: the run, the deep work and what comes after.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -421,7 +409,6 @@
             "question": "What does it do?",
             "answer": "Ingredients shown to support focus, energy and performance, plus four EU-approved health claims — including: Magnesium contributes to a reduction of tiredness and fatigue, and Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*",
             "link_label": "See the science →",
-            "link_anchor": "",
             "note": "*Beneficial effect obtained with a daily intake of 3 g of creatine. CNTDR AM contains 5 g per sachet.",
             "condition": "always",
             "open": false,
@@ -436,8 +423,6 @@
             "question": "What’s inside?",
             "answer": "Eight actives, every dose on the label: Creatine 5 g · L-Tyrosine 1.5 g · Taurine 1 g · Citicoline 250 mg · Caffeine 100 mg · Sodium 600 mg · Potassium 400 mg · Magnesium 375 mg. No added sugar, no dyes, no maltodextrin, no proprietary blends.",
             "link_label": "Full formula →",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -449,9 +434,6 @@
             "anchor": "what-does-it-taste-like",
             "question": "What does it taste like?",
             "answer": "Natural citrus. Sweetened with steviol glycosides, no added sugar.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -463,9 +445,6 @@
             "anchor": "why-sachets",
             "question": "Why sachets instead of a tub?",
             "answer": "Each sachet is one measured serving, sealed and easy to carry. No scoops, no measuring, and you can always count how many servings are left.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -477,9 +456,6 @@
             "anchor": "how-do-i-take-it",
             "question": "How do I take it?",
             "answer": "Tear one sachet, add it to {ml}water and stir. Take it shortly after waking — that’s the whole ritual.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -491,9 +467,6 @@
             "anchor": "when-will-i-notice-it",
             "question": "When will I notice it?",
             "answer": "Most people notice the caffeine and the ritual from day one. Creatine and magnesium build up over consistent daily use — give it at least three weeks.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -505,9 +478,6 @@
             "anchor": "can-i-still-drink-coffee",
             "question": "Can I still drink coffee?",
             "answer": "Yes. One sachet contains 100 mg of caffeine, about one coffee. Count it in your daily caffeine intake.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -519,9 +489,6 @@
             "anchor": "can-i-combine-it",
             "question": "Can I combine it with other supplements?",
             "answer": "Check the ingredient list against anything else you take, especially products containing caffeine or creatine. If in doubt, ask your doctor or pharmacist.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -533,9 +500,6 @@
             "anchor": "is-it-suitable-for-everyone",
             "question": "Is it suitable for everyone?",
             "answer": "Contains caffeine (100 mg per sachet). Not recommended for children or pregnant or breastfeeding women. If you are sensitive to caffeine, take medication or have a medical condition, check with your doctor or pharmacist first. Count coffee and tea in your daily caffeine intake.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -547,9 +511,6 @@
             "anchor": "how-do-the-subscriptions-work",
             "question": "How do the subscriptions work?",
             "answer": "Monthly: {monthly} for 30 sachets, billed and delivered every 30 days. 3‑Month: {quarterly} for 90 sachets delivered together, billed and delivered every 90 days. The Welcome Kit comes with your first subscription delivery only. One‑time purchases are {onetime} for 30 sachets, with no renewal and no Welcome Kit.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -561,9 +522,6 @@
             "anchor": "whats-in-the-welcome-kit",
             "question": "What’s in the Welcome Kit?",
             "answer": "A steel shaker, a travel tin for 7 sachets and the 30-day protocol card. It comes with your first subscription delivery.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -575,9 +533,6 @@
             "anchor": "how-do-i-pause-skip-or-cancel",
             "question": "How do I pause, skip or cancel?",
             "answer": "Log in to your account and pause, skip or cancel before your next billing date. Or email us and we’ll do it for you.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -589,9 +544,6 @@
             "anchor": "can-i-switch-plans",
             "question": "Can I switch plans?",
             "answer": "Yes. Switch between monthly and 3-Month in your account, effective from your next delivery.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -603,9 +555,6 @@
             "anchor": "where-do-you-ship",
             "question": "Where do you ship?",
             "answer": "Free shipping to the Netherlands and Belgium. Other countries: shipping is calculated at checkout.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -617,9 +566,6 @@
             "anchor": "when-will-my-order-arrive",
             "question": "When will my order arrive?",
             "answer": "{dispatch} {delivery}",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "shipping_set",
             "open": false
           }
@@ -632,8 +578,6 @@
             "question": "Can I return my order?",
             "answer": "Unopened products can be returned within 14 days of delivery. See Returns & withdrawal for how it works.",
             "link_label": "Returns & withdrawal →",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false,
             "link_url": "/policies/refund-policy"
@@ -646,9 +590,6 @@
             "anchor": "payment-methods",
             "question": "Which payment methods can I use?",
             "answer": "iDEAL, Bancontact, Klarna, Apple Pay, Google Pay, PayPal, Visa and Mastercard.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -660,9 +601,6 @@
             "anchor": "what-does-the-60-day-guarantee-cover",
             "question": "What does the {days}-day guarantee cover?",
             "answer": "Your first order, one box per customer — on the 3‑Month subscription, that is one of the three boxes in your first delivery. Use it for at least {min_days} days, then email us with your order number within {days} days of delivery and we refund that box. No return shipping. The Welcome Kit is yours to keep. Claiming a refund also cancels your subscription.",
-            "link_label": "",
-            "link_anchor": "",
-            "note": "",
             "condition": "always",
             "open": false
           }
@@ -675,8 +613,6 @@
             "question": "How do you guarantee quality?",
             "answer": "Every batch is tested before release, and reports are published per batch number on our Quality page.",
             "link_label": "Quality page →",
-            "link_anchor": "",
-            "note": "",
             "condition": "lab_policy_on",
             "open": false,
             "link_url": "/pages/quality"
@@ -690,8 +626,6 @@
             "question": "How do you guarantee quality?",
             "answer": "Every active and every dose is on the label. See our full quality standard on the Quality page.",
             "link_label": "Quality page →",
-            "link_anchor": "",
-            "note": "",
             "condition": "lab_policy_off",
             "open": false,
             "link_url": "/pages/quality"
@@ -705,8 +639,6 @@
             "question": "Where is it made?",
             "answer": "{made_in}.",
             "link_label": "Quality page →",
-            "link_anchor": "",
-            "note": "",
             "condition": "made_set",
             "open": false,
             "link_url": "/pages/quality"
