@@ -39,5 +39,12 @@
     "sold_out": "Uitverkocht",
     "show_image": "Toon afbeelding {{ n }}",
     "variant": "Optie"
+  },
+  "cart": {
+    "decrease": "Aantal verlagen",
+    "increase": "Aantal verhogen",
+    "quantity": "Aantal voor {{ product }}",
+    "updated": "Winkelwagen bijgewerkt",
+    "error": "Winkelwagen bijwerken mislukt. Pagina wordt herladen…"
   }
 }

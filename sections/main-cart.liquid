@@ -1,0 +1,604 @@
+{%- assign s = section.settings -%}
+{%- liquid
+  assign first = cart.items.first
+  assign qm = s.quarterly_match | downcase
+  assign mm = s.monthly_match | downcase
+  assign kind = 'onetime'
+  if first.selling_plan_allocation
+    assign pn = first.selling_plan_allocation.selling_plan.name | downcase
+    assign kind = 'subscription'
+    if qm != blank and pn contains qm
+      assign kind = 'quarterly'
+    elsif mm != blank and pn contains mm
+      assign kind = 'monthly'
+    endif
+  endif
+  assign is_sub = false
+  if kind != 'onetime'
+    assign is_sub = true
+  endif
+  assign boxes_f = s.quarterly_boxes | default: 3 | times: 1.0
+  assign max_qty = s.max_qty | default: 10
+  if cart.item_count == 1
+    assign count_line = s.count_one
+  else
+    assign count_line = s.count_other | replace: '{count}', cart.item_count
+  endif
+  assign total_text = cart.total_price | money_without_trailing_zeros
+  assign line_price_text = first.final_line_price | money_without_trailing_zeros
+-%}
+{%- capture plan_url %}{% render 'product-link', product: s.plan_product, anchor: s.plan_anchor %}{% endcapture -%}
+<section class="sec cart" data-cart-root data-section-id="{{ section.id }}" data-change-url="{{ routes.cart_change_url }}" data-max="{{ max_qty }}" data-msg-updated="{{ 'cart.updated' | t | escape }}" data-msg-error="{{ 'cart.error' | t | escape }}">
+  <div class="sec__in cart__in">
+    <div class="cart__head">
+      {%- if s.title != blank -%}<h1 class="cart__h">{{ s.title }}</h1>{%- endif -%}
+      {%- if cart.item_count > 0 -%}<span class="cart__count">{{ count_line }}</span>{%- endif -%}
+    </div>
+    <div class="sr-only" role="status" aria-live="polite" data-cart-status></div>
+    {%- if cart.item_count > 0 -%}
+      {%- if s.show_shipping_bar and settings.free_shipping_text != blank -%}<div class="cart__ship"><span aria-hidden="true">{% render 'icon', name: 'check' %}</span>{{ settings.free_shipping_text }}</div>{%- endif -%}
+      {%- form 'cart', cart, id: 'cart-form', class: 'cart__grid' -%}
+        <div class="cart__main">
+          {%- for item in cart.items -%}
+            {%- assign alloc = item.selling_plan_allocation -%}
+            {%- assign line_kind = 'onetime' -%}
+            {%- if alloc -%}
+              {%- assign lpn = alloc.selling_plan.name | downcase -%}
+              {%- assign line_kind = 'subscription' -%}
+              {%- if qm != blank and lpn contains qm -%}{%- assign line_kind = 'quarterly' -%}{%- elsif mm != blank and lpn contains mm -%}{%- assign line_kind = 'monthly' -%}{%- endif -%}
+            {%- endif -%}
+            <div class="cl" data-line="{{ forloop.index }}">
+              <a class="cl__img" href="{{ item.url }}" tabindex="-1" aria-hidden="true"><div class="media" style="border-radius:var(--rb)">{% render 'media', image: item.image, width: 200, sizes: '72px' %}</div></a>
+              <div class="cl__info">
+                <a class="cl__t" href="{{ item.url }}">{{ item.product.title }}</a>
+                <div class="cl__plan">
+                  {%- if alloc -%}{{ alloc.selling_plan.name }}{%- else -%}{{ s.one_time_label }}{%- endif -%}
+                  {%- unless item.product.has_only_default_variant %} · {{ item.variant.title }}{% endunless -%}
+                </div>
+                {%- for d in item.line_level_discount_allocations -%}<div class="cl__disc">{{ d.discount_application.title }} (−{{ d.amount | money_without_trailing_zeros }})</div>{%- endfor -%}
+                {%- if alloc -%}
+                  <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+                  {%- if s.change_plan_label != blank -%}<a class="cl__lk" href="{{ plan_url }}">{{ s.change_plan_label }}</a>{%- endif -%}
+                {%- else -%}
+                  <div class="stp">
+                    <button type="button" data-qty-minus aria-label="{{ 'cart.decrease' | t }}">−</button>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" max="{{ max_qty }}" inputmode="numeric" aria-label="{{ 'cart.quantity' | t: product: item.product.title }}" data-qty>
+                    <button type="button" data-qty-plus aria-label="{{ 'cart.increase' | t }}">+</button>
+                  </div>
+                {%- endif -%}
+                {%- if s.remove_label != blank -%}<a class="cl__lk" href="{{ item.url_to_remove }}" data-remove>{{ s.remove_label }}</a>{%- endif -%}
+              </div>
+              <div class="cl__price">
+                {%- if item.original_line_price > item.final_line_price -%}<s class="cl__was">{{ item.original_line_price | money_without_trailing_zeros }}</s>{%- endif -%}
+                <div class="cl__p">{{ item.final_line_price | money_without_trailing_zeros }}</div>
+                {%- if line_kind == 'quarterly' and s.per_box_text != blank -%}
+                  {%- assign per_box_price = item.final_line_price | divided_by: boxes_f | round | money_without_trailing_zeros -%}
+                  <div class="cl__pb">{{ s.per_box_text | replace: '{price}', per_box_price }}</div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+
+          {%- if is_sub and s.kit_title != blank -%}
+            <div class="kit">
+              <div class="kit__img"><div class="media" style="border-radius:var(--rb)">{% render 'media', image: s.kit_image, width: 120, sizes: '48px' %}</div></div>
+              <div><div class="kit__t">{{ s.kit_title }}</div>{%- if s.kit_text != blank -%}<div class="kit__x">{{ s.kit_text }}</div>{%- endif -%}</div>
+              <div class="kit__r"><s>{{ 0 | money_without_trailing_zeros }}</s>{%- if s.kit_free != blank -%}<span class="chip">{{ s.kit_free }}</span>{%- endif -%}</div>
+            </div>
+          {%- endif -%}
+
+          {%- if kind == 'monthly' and s.up_q_title != blank -%}
+            <div class="up"><div class="up__t">{% render 'tokens', text: s.up_q_title %}</div>{%- if s.up_q_text != blank -%}<p>{% render 'tokens', text: s.up_q_text %}</p>{%- endif -%}{%- if s.up_q_button != blank -%}<a class="btn btn--sm" href="{{ plan_url }}">{{ s.up_q_button }}</a>{%- endif -%}</div>
+          {%- elsif kind == 'onetime' and s.up_o_title != blank -%}
+            <div class="up"><div class="up__t">{% render 'tokens', text: s.up_o_title %}</div>{%- if s.up_o_text != blank -%}<p>{% render 'tokens', text: s.up_o_text %}</p>{%- endif -%}{%- if s.up_o_button != blank -%}<a class="btn btn--sm" href="{{ plan_url }}">{{ s.up_o_button }}</a>{%- endif -%}</div>
+          {%- elsif kind == 'quarterly' and s.best_value != blank -%}
+            <div class="best"><span aria-hidden="true">{% render 'icon', name: 'check' %}</span>{% render 'tokens', text: s.best_value %}</div>
+          {%- endif -%}
+        </div>
+
+        <aside class="cart__side">
+          <ul class="cart__trust">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'trust' and block.settings.text != blank -%}
+                {%- if block.settings.only_subscription == false or is_sub -%}
+                  <li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<span>{% render 'tokens', text: block.settings.text %}</span></li>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          {%- if kind == 'monthly' and s.diy_line != blank -%}<p class="cart__small">{% render 'tokens', text: s.diy_line %}</p>{%- endif -%}
+          {%- if kind == 'quarterly' and s.best_price_line != blank -%}<p class="cart__small">{% render 'tokens', text: s.best_price_line %}</p>{%- endif -%}
+
+          <div class="cart__sum">
+            <div class="cart__row"><span class="muted">{{ s.subtotal_label }}</span><span>{{ cart.items_subtotal_price | money_without_trailing_zeros }}</span></div>
+            {%- if s.shipping_label != blank -%}<div class="cart__row"><span class="muted">{{ s.shipping_label }}</span><span class="cart__free">{{ s.shipping_value }}</span></div>{%- endif -%}
+            {%- if s.show_other_countries and settings.shipping_other_text != blank -%}<div class="cart__small cart__small--tight">{{ settings.shipping_other_text }}</div>{%- endif -%}
+            <div class="cart__row cart__row--total"><span class="cart__tl">{{ s.total_label }}</span><span class="cart__total">{{ total_text }}</span></div>
+            {%- if kind == 'monthly' and s.renew_monthly != blank -%}<div class="cart__small">{{ s.renew_monthly | replace: '{price}', line_price_text }}</div>{%- endif -%}
+            {%- if kind == 'quarterly' and s.renew_quarterly != blank -%}<div class="cart__small">{{ s.renew_quarterly | replace: '{price}', line_price_text }}</div>{%- endif -%}
+            <button type="submit" name="checkout" class="btn cart__checkout">{{ s.checkout_label | replace: '{total}', total_text }}</button>
+            {%- if s.update_label != blank -%}<button type="submit" name="update" class="btn btn--outline cart__update">{{ s.update_label }}</button>{%- endif -%}
+            {%- if s.discount_note != blank -%}<div class="cart__small">{{ s.discount_note }}</div>{%- endif -%}
+            {%- if s.show_payments and shop.enabled_payment_types.size > 0 -%}
+              <ul class="cart__pay" role="list" aria-label="{{ 'general.payment_methods' | t }}">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'cart__pay-icon' }}</li>{%- endfor -%}</ul>
+            {%- endif -%}
+          </div>
+        </aside>
+      {%- endform -%}
+    {%- else -%}
+      {%- capture empty_url %}{% render 'product-link', product: s.empty_product, anchor: s.empty_anchor %}{% endcapture -%}
+      <div class="cart__empty">
+        {%- if s.empty_heading != blank -%}<h2 class="cart__eh">{{ s.empty_heading }}</h2>{%- endif -%}
+        {%- if s.empty_text != blank -%}<p class="muted">{% render 'tokens', text: s.empty_text %}</p>{%- endif -%}
+        {%- if s.empty_button != blank or s.empty_link_label != blank -%}
+          <div class="cart__eact">
+            {%- if s.empty_button != blank -%}<a class="btn" href="{{ empty_url }}">{{ s.empty_button }}</a>{%- endif -%}
+            {%- if s.empty_link_label != blank -%}<a class="lnk" href="{{ routes.root_url }}{% if s.empty_link_anchor != blank %}#{{ s.empty_link_anchor }}{% endif %}">{{ s.empty_link_label }}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+        <div class="cart__notes">
+          {%- for block in section.blocks -%}{%- if block.type == 'empty_note' and block.settings.text != blank -%}<span {{ block.shopify_attributes }}>{% render 'tokens', text: block.settings.text %}</span>{%- endif -%}{%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+<script src="{{ 'cart.js' | asset_url }}" defer></script>
+
+{% stylesheet %}
+.cart__in{max-width:1000px}
+.cart__head{display:flex;align-items:baseline;gap:12px;margin-bottom:clamp(16px,2vw,24px)}
+.cart__h{font-family:var(--sf);font-weight:400;font-size:var(--h2);line-height:1.1}
+.cart__count{font-size:var(--sup);color:var(--soft)}
+.cart__ship{background:var(--li);padding:7px 16px;font-size:var(--lab);display:flex;align-items:center;gap:8px;border-radius:var(--rb);margin-bottom:clamp(16px,2vw,24px)}
+.cart__ship svg{width:14px;height:14px}
+.cart__grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,3vw,40px);align-items:start}
+@media(min-width:1020px){.cart__grid{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}.cart__side{position:sticky;top:88px}}
+.cart__main{display:flex;flex-direction:column;gap:16px}
+.cl{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--hair2)}
+.cl__img{position:relative;width:72px;height:72px;border-radius:var(--rb);overflow:hidden;background:var(--si);display:block}
+.cl__info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cl__t{line-height:1.3}
+.cl__plan{font-size:var(--lab);color:var(--soft);line-height:1.4}
+.cl__disc{font-size:var(--lab);color:var(--gr)}
+.cl__lk{align-self:flex-start;font-size:var(--lab);color:var(--soft);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}
+.cl__lk:hover{color:var(--gr)}
+.cl__price{text-align:right}
+.cl__p{font-weight:500}.cl__was{font-size:var(--lab);color:var(--soft)}.cl__pb{font-size:var(--lab);color:var(--soft)}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--hair);border-radius:var(--rb);align-self:flex-start;margin-top:6px}
+.stp input{width:56px;height:44px;border:0;background:none;text-align:center;font:500 var(--bd) var(--sg);color:var(--gr);-moz-appearance:textfield}
+.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stp button{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;font-size:20px;color:var(--gr)}
+.js .stp button{display:inline-block}
+.js .stp input{width:36px}
+.kit{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding-top:2px}
+.kit__img{position:relative;width:48px;height:48px}
+.kit__t{font-size:var(--sup)}.kit__x{font-size:var(--lab);color:var(--soft);line-height:1.4}
+.kit__r{display:flex;align-items:center;gap:8px}.kit__r s{font-size:var(--lab);color:var(--soft)}
+.up{background:var(--si);border:1px solid transparent;border-radius:var(--rc);padding:16px;display:flex;flex-direction:column;gap:10px}
+.up:hover{border-color:var(--gr)}
+.up__t{font-family:var(--sf);font-size:var(--h3);line-height:1.1}
+.up p{margin:0;font-size:var(--sup);color:var(--soft);line-height:1.5}
+.up .btn{align-self:flex-start}
+.best{display:flex;align-items:center;gap:10px;background:var(--si);border-radius:var(--rc);padding:14px 16px;font-size:var(--sup);font-weight:500}
+.best span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--li);flex:none}
+.best svg{width:14px;height:14px}
+.cart__side{display:flex;flex-direction:column;gap:16px}
+.cart__trust{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:var(--lab);color:var(--soft)}
+.cart__trust li{display:flex;align-items:center;gap:10px}
+.cart__trust svg{width:18px;height:18px;flex:none}
+.cart__small{margin:0;font-size:var(--lab);color:var(--soft);line-height:1.4}
+.cart__small--tight{margin-top:-4px}
+.cart__sum{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--hair);padding-top:14px}
+.cart__row{display:flex;justify-content:space-between;font-size:var(--sup)}
+.cart__free{font-weight:500}
+.cart__row--total{align-items:baseline;border-top:1px solid var(--hair2);padding-top:8px}
+.cart__tl{font-weight:500}.cart__total{font-family:var(--sf);font-size:36px;line-height:1}
+.cart__checkout{width:100%;min-height:56px}
+.cart__update{width:100%}
+.js .cart__update{display:none}
+.cart__pay{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cart__pay-icon{width:40px;height:26px}
+.cart__empty{display:flex;flex-direction:column;gap:18px;padding:clamp(12px,4vh,40px) 0;max-width:560px}
+.cart__eh{font-family:var(--sf);font-weight:400;font-size:clamp(32px,4vw,42px);line-height:1.08}
+.cart__eact{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.cart__notes{display:grid;gap:6px;font-size:var(--lab);color:var(--soft)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Your cart"
+    },
+    {
+      "type": "text",
+      "id": "count_one",
+      "label": "Item count (1)",
+      "default": "1 item"
+    },
+    {
+      "type": "text",
+      "id": "count_other",
+      "label": "Item count (more)",
+      "default": "{count} items"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_bar",
+      "label": "Show free-shipping bar (Theme settings → Pricing)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Lines"
+    },
+    {
+      "type": "text",
+      "id": "one_time_label",
+      "label": "Label for one-time lines",
+      "default": "One‑Time Purchase · 30 sachets"
+    },
+    {
+      "type": "text",
+      "id": "remove_label",
+      "label": "Remove link",
+      "default": "Remove"
+    },
+    {
+      "type": "text",
+      "id": "change_plan_label",
+      "label": "Change-plan link",
+      "default": "Change plan"
+    },
+    {
+      "type": "product",
+      "id": "plan_product",
+      "label": "Change-plan / upgrade links go to product"
+    },
+    {
+      "type": "text",
+      "id": "plan_anchor",
+      "label": "Anchor on product page",
+      "default": "buy"
+    },
+    {
+      "type": "number",
+      "id": "max_qty",
+      "label": "Max quantity per line",
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "update_label",
+      "label": "Update button (no-JS fallback)",
+      "default": "Update cart"
+    },
+    {
+      "type": "header",
+      "content": "Plan detection (matches the selling plan name)"
+    },
+    {
+      "type": "text",
+      "id": "monthly_match",
+      "label": "Monthly plan name contains",
+      "default": "monthly"
+    },
+    {
+      "type": "text",
+      "id": "quarterly_match",
+      "label": "3-month plan name contains",
+      "default": "3-month"
+    },
+    {
+      "type": "number",
+      "id": "quarterly_boxes",
+      "label": "Boxes in a 3-month delivery",
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "per_box_text",
+      "label": "Per-box text under 3-month price",
+      "default": "{price} per box"
+    },
+    {
+      "type": "header",
+      "content": "Welcome Kit row (subscriptions)"
+    },
+    {
+      "type": "text",
+      "id": "kit_title",
+      "label": "Title",
+      "default": "Welcome Kit"
+    },
+    {
+      "type": "text",
+      "id": "kit_text",
+      "label": "Text",
+      "default": "Steel shaker, travel tin, 30-day protocol card"
+    },
+    {
+      "type": "text",
+      "id": "kit_free",
+      "label": "Free label",
+      "default": "Free"
+    },
+    {
+      "type": "image_picker",
+      "id": "kit_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Plan offers (marketing text from Theme settings, links to the product page)"
+    },
+    {
+      "type": "text",
+      "id": "up_q_title",
+      "label": "Monthly → 3-Month: title",
+      "default": "Switch to 3‑Month and save {save_quarterly}"
+    },
+    {
+      "type": "textarea",
+      "id": "up_q_text",
+      "label": "Text",
+      "default": "{per_box} per box instead of {monthly}. Same Welcome Kit, pause anytime."
+    },
+    {
+      "type": "text",
+      "id": "up_q_button",
+      "label": "Button",
+      "default": "Switch to 3‑Month"
+    },
+    {
+      "type": "text",
+      "id": "up_o_title",
+      "label": "One-time → Monthly: title",
+      "default": "Subscribe and save {save_onetime} + get the Welcome Kit"
+    },
+    {
+      "type": "textarea",
+      "id": "up_o_text",
+      "label": "Text",
+      "default": "{monthly} per box, Welcome Kit free with your first delivery. Pause or cancel anytime."
+    },
+    {
+      "type": "text",
+      "id": "up_o_button",
+      "label": "Button",
+      "default": "Switch to Monthly"
+    },
+    {
+      "type": "text",
+      "id": "best_value",
+      "label": "3-Month: best-value line",
+      "default": "Best value: you’re saving {save_quarterly}."
+    },
+    {
+      "type": "header",
+      "content": "Lines under the trust list"
+    },
+    {
+      "type": "text",
+      "id": "diy_line",
+      "label": "Monthly only",
+      "default": "Building this yourself: {diy} to start. With CNTDR AM: {start}."
+    },
+    {
+      "type": "text",
+      "id": "best_price_line",
+      "label": "3-Month only",
+      "default": "{per_box} per box — the lowest price per morning."
+    },
+    {
+      "type": "header",
+      "content": "Summary"
+    },
+    {
+      "type": "text",
+      "id": "subtotal_label",
+      "label": "Subtotal label",
+      "default": "Subtotal"
+    },
+    {
+      "type": "text",
+      "id": "shipping_label",
+      "label": "Shipping label",
+      "default": "Shipping (NL & BE)"
+    },
+    {
+      "type": "text",
+      "id": "shipping_value",
+      "label": "Shipping value",
+      "default": "Free"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_other_countries",
+      "label": "Show 'other countries' note (Theme settings → Pricing)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "total_label",
+      "label": "Total label",
+      "default": "Total"
+    },
+    {
+      "type": "text",
+      "id": "renew_monthly",
+      "label": "Renewal line (monthly)",
+      "default": "Renews every 30 days at {price}. Pause or cancel anytime."
+    },
+    {
+      "type": "text",
+      "id": "renew_quarterly",
+      "label": "Renewal line (3-Month)",
+      "default": "Renews every 90 days at {price}. Pause or cancel anytime."
+    },
+    {
+      "type": "text",
+      "id": "checkout_label",
+      "label": "Checkout button",
+      "default": "Checkout — {total}"
+    },
+    {
+      "type": "text",
+      "id": "discount_note",
+      "label": "Discount note",
+      "default": "Discount codes can be added at checkout."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Empty cart"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Heading",
+      "default": "Your morning starts here."
+    },
+    {
+      "type": "textarea",
+      "id": "empty_text",
+      "label": "Text",
+      "default": "One sachet, eight actives, ten seconds. {start} to start."
+    },
+    {
+      "type": "text",
+      "id": "empty_button",
+      "label": "Button",
+      "default": "Start the protocol"
+    },
+    {
+      "type": "product",
+      "id": "empty_product",
+      "label": "Button product"
+    },
+    {
+      "type": "text",
+      "id": "empty_anchor",
+      "label": "Button anchor on product page",
+      "default": "buy"
+    },
+    {
+      "type": "text",
+      "id": "empty_link_label",
+      "label": "Link label",
+      "default": "How it works"
+    },
+    {
+      "type": "text",
+      "id": "empty_link_anchor",
+      "label": "Link: anchor on home page",
+      "default": "routine"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust line",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "{days}-day guarantee on your first box"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "shield",
+          "options": [
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "refresh",
+              "label": "Refresh"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "only_subscription",
+          "label": "Only for subscriptions",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "empty_note",
+      "name": "Empty-cart note",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping in NL & BE"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cart",
+      "blocks": [
+        {
+          "type": "trust",
+          "settings": {
+            "text": "{days}-day guarantee on your first box",
+            "icon": "shield",
+            "only_subscription": false
+          }
+        },
+        {
+          "type": "trust",
+          "settings": {
+            "text": "Pause or cancel anytime",
+            "icon": "refresh",
+            "only_subscription": true
+          }
+        },
+        {
+          "type": "trust",
+          "settings": {
+            "text": "Secure checkout",
+            "icon": "lock",
+            "only_subscription": false
+          }
+        },
+        {
+          "type": "empty_note",
+          "settings": {
+            "text": "Free shipping in NL & BE"
+          }
+        },
+        {
+          "type": "empty_note",
+          "settings": {
+            "text": "{days}-day guarantee on your first box"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

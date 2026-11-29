@@ -39,5 +39,12 @@
     "sold_out": "Sold out",
     "show_image": "Show image {{ n }}",
     "variant": "Option"
+  },
+  "cart": {
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "quantity": "Quantity for {{ product }}",
+    "updated": "Cart updated",
+    "error": "Could not update the cart. Reloading…"
   }
 }

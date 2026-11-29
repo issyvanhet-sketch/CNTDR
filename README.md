@@ -40,3 +40,11 @@ Set in Shopify admin:
 - Anchors on this page: `#buy`, `#facts`, `#guarantee`, `#reviews`, `#benefits`, `#math`, `#faq`.
 - Reviews and the rating row stay hidden until Theme settings → Verified content → Average rating is filled; review blocks stay empty until real reviews exist.
 - Theme settings → Shipping: dispatch line and delivery days (empty = hidden everywhere, incl. FAQ items).
+
+## Round 4 – Cart (templates/cart.json)
+- Cart page = section main-cart: lines from `cart.items`, selling plan name from `item.selling_plan_allocation.selling_plan.name`, prices from the cart (`item.final_line_price`, `cart.total_price`).
+- Works without JS (`{% form 'cart' %}` with `updates[]`, remove links, "Update cart" button). `assets/cart.js` only adds +/- buttons and updates without reload; it also updates the header counter (`[data-cart-count]`).
+- No footer on the cart page (check in layout/theme.liquid: `template.name == 'cart'`).
+- Plan type is detected by the plan name (settings "monthly" / "3-month"). The "€175" line shows only for monthly, "{per_box} per box — the lowest price per morning." only for 3-month. These lines and the upgrade offers are marketing text (tokens from Theme settings).
+- Upgrade buttons link to the product page (they do not change the cart).
+- Empty cart: button goes to the product picked in "Empty cart → Button product".

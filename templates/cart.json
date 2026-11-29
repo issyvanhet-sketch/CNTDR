@@ -1,0 +1,99 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "title": "Your cart",
+        "count_one": "1 item",
+        "count_other": "{count} items",
+        "show_shipping_bar": true,
+        "one_time_label": "One‑Time Purchase · 30 sachets",
+        "remove_label": "Remove",
+        "change_plan_label": "Change plan",
+        "plan_anchor": "buy",
+        "max_qty": 10,
+        "update_label": "Update cart",
+        "monthly_match": "monthly",
+        "quarterly_match": "3-month",
+        "quarterly_boxes": 3,
+        "per_box_text": "{price} per box",
+        "kit_title": "Welcome Kit",
+        "kit_text": "Steel shaker, travel tin, 30-day protocol card",
+        "kit_free": "Free",
+        "up_q_title": "Switch to 3‑Month and save {save_quarterly}",
+        "up_q_text": "{per_box} per box instead of {monthly}. Same Welcome Kit, pause anytime.",
+        "up_q_button": "Switch to 3‑Month",
+        "up_o_title": "Subscribe and save {save_onetime} + get the Welcome Kit",
+        "up_o_text": "{monthly} per box, Welcome Kit free with your first delivery. Pause or cancel anytime.",
+        "up_o_button": "Switch to Monthly",
+        "best_value": "Best value: you’re saving {save_quarterly}.",
+        "diy_line": "Building this yourself: {diy} to start. With CNTDR AM: {start}.",
+        "best_price_line": "{per_box} per box — the lowest price per morning.",
+        "subtotal_label": "Subtotal",
+        "shipping_label": "Shipping (NL & BE)",
+        "shipping_value": "Free",
+        "show_other_countries": true,
+        "total_label": "Total",
+        "renew_monthly": "Renews every 30 days at {price}. Pause or cancel anytime.",
+        "renew_quarterly": "Renews every 90 days at {price}. Pause or cancel anytime.",
+        "checkout_label": "Checkout — {total}",
+        "discount_note": "Discount codes can be added at checkout.",
+        "show_payments": true,
+        "empty_heading": "Your morning starts here.",
+        "empty_text": "One sachet, eight actives, ten seconds. {start} to start.",
+        "empty_button": "Start the protocol",
+        "empty_anchor": "buy",
+        "empty_link_label": "How it works",
+        "empty_link_anchor": "routine"
+      },
+      "blocks": {
+        "trust-1": {
+          "type": "trust",
+          "settings": {
+            "text": "{days}-day guarantee on your first box",
+            "icon": "shield",
+            "only_subscription": false
+          }
+        },
+        "trust-2": {
+          "type": "trust",
+          "settings": {
+            "text": "Pause or cancel anytime",
+            "icon": "refresh",
+            "only_subscription": true
+          }
+        },
+        "trust-3": {
+          "type": "trust",
+          "settings": {
+            "text": "Secure checkout",
+            "icon": "lock",
+            "only_subscription": false
+          }
+        },
+        "empty_note-4": {
+          "type": "empty_note",
+          "settings": {
+            "text": "Free shipping in NL & BE"
+          }
+        },
+        "empty_note-5": {
+          "type": "empty_note",
+          "settings": {
+            "text": "{days}-day guarantee on your first box"
+          }
+        }
+      },
+      "block_order": [
+        "trust-1",
+        "trust-2",
+        "trust-3",
+        "empty_note-4",
+        "empty_note-5"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

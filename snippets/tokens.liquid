@@ -1,7 +1,7 @@
 {%- comment -%}
   Replaces price/marketing tokens in a text with values from Theme settings.
   Usage: {% capture t %}{% render 'tokens', text: block.settings.text %}{% endcapture %}
-  Tokens: {monthly} {quarterly} {onetime} {start} {diy} {per_box} {days} {min_days} {date} {discount} {ml} {shipping} {dispatch} {delivery} {lab_name} {lab_batch} {lab_date}
+  Tokens: {monthly} {quarterly} {onetime} {start} {diy} {per_box} {days} {min_days} {date} {discount} {ml} {shipping} {dispatch} {delivery} {lab_name} {lab_batch} {lab_date} {save_quarterly} {save_onetime}
   Marketing text only — product and cart pages use variant / selling plan prices.
 {%- endcomment -%}
 {%- liquid
@@ -36,6 +36,30 @@
         render 'price', amount: settings.start_diy
       endcapture
       assign out = out | replace: '{diy}', p
+    endif
+    if out contains '{save_quarterly}'
+      assign sq_boxes = 3.0
+      if settings.sachets_monthly > 0
+        assign sq_boxes = settings.sachets_quarterly | times: 1.0 | divided_by: settings.sachets_monthly
+      endif
+      assign sq_amount = settings.price_monthly | times: sq_boxes | minus: settings.price_quarterly
+      if sq_amount < 0
+        assign sq_amount = 0
+      endif
+      capture p
+        render 'price', amount: sq_amount
+      endcapture
+      assign out = out | replace: '{save_quarterly}', p
+    endif
+    if out contains '{save_onetime}'
+      assign so_amount = settings.price_onetime | minus: settings.price_monthly
+      if so_amount < 0
+        assign so_amount = 0
+      endif
+      capture p
+        render 'price', amount: so_amount
+      endcapture
+      assign out = out | replace: '{save_onetime}', p
     endif
     if out contains '{per_box}'
       assign boxes = 3.0

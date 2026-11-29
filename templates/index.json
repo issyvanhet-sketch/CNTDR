@@ -510,8 +510,40 @@
         "review_count_line": ""
       },
       "disabled": true,
-      "blocks": {},
-      "block_order": []
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "",
+            "name": "",
+            "role": ""
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "",
+            "name": "",
+            "role": ""
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "",
+            "name": "",
+            "role": ""
+          }
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3"
+      ]
     },
     "founding-members": {
       "type": "founding-members",
