@@ -10,7 +10,8 @@
     "cart": "Cart",
     "language": "Language",
     "payment_methods": "Payment methods",
-    "helpful_links": "Helpful links"
+    "helpful_links": "Helpful links",
+    "rating": "{{ count }} out of 5 stars"
   },
   "buttons": {
     "add_to_cart": "Add to cart",

@@ -1,0 +1,96 @@
+{%- assign s = section.settings -%}
+<section class="sec sec--si">
+  <div class="sec__in nl">
+    {%- if s.heading != blank -%}<h2 class="h2 h2--serif nl__h">{{ s.heading }}</h2>{%- endif -%}
+    <div class="nl__body">
+      {%- if s.discount_text != blank and settings.newsletter_discount != blank -%}<div class="nl__disc">{% render 'tokens', text: s.discount_text %}</div>{%- endif -%}
+      {%- form 'customer', id: 'newsletter-form', class: 'nl__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="nl__msg" role="status">{{ s.success }}</p>
+        {%- else -%}
+          {%- if form.errors -%}<p class="nl__msg nl__msg--err" role="alert">{{ s.error }}</p>{%- endif -%}
+          <label for="nl-email-{{ section.id }}" class="sr-only">{{ s.email_label }}</label>
+          <input id="nl-email-{{ section.id }}" class="nl__input" type="email" name="contact[email]" required placeholder="{{ s.placeholder }}" autocomplete="email">
+          <button type="submit" class="btn nl__btn">{{ s.button_label | default: 'Join' }}</button>
+        {%- endif -%}
+      {%- endform -%}
+      {%- if s.note != blank -%}<span class="nl__note">{{ s.note }}</span>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.nl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(24px,4vw,64px);align-items:center}
+.nl__h{max-width:20ch}
+.nl__body{display:flex;flex-direction:column;gap:10px}
+.nl__disc{font-weight:500;font-size:var(--sup)}
+.nl__form{display:flex;flex-wrap:wrap;gap:10px}
+.nl__input{flex:1 1 240px;min-height:52px;padding:0 16px;border:1px solid var(--gr);border-radius:var(--rb);background:var(--ww);font-family:var(--sg);font-size:var(--btn);color:var(--gr)}
+.nl__btn{padding:0 30px}
+.nl__msg{margin:0;font-weight:500}
+.nl__msg--err{color:#9b2c2c}
+.nl__note{font-size:var(--lab);color:var(--soft)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Newsletter signup",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Launch updates and protocol notes"
+    },
+    {
+      "type": "text",
+      "id": "discount_text",
+      "label": "Discount line",
+      "default": "Get {discount}% off your first order",
+      "info": "Shown only when Theme settings → Verified content → Newsletter discount is filled in."
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email field label",
+      "default": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder",
+      "default": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Join"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under form",
+      "default": "Unsubscribe anytime."
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Success message",
+      "default": "Thanks — you’re on the list."
+    },
+    {
+      "type": "text",
+      "id": "error",
+      "label": "Error message",
+      "default": "Please enter a valid email address."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter signup"
+    }
+  ]
+}
+{% endschema %}

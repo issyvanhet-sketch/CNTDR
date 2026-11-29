@@ -1,0 +1,625 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "settings": {
+        "anchor": "top",
+        "eyebrow": "The complete morning protocol",
+        "heading": "Own the Morning.",
+        "text": "One sachet to win the first hours of your day. Focus, energy and power for the people who want the most from their day — and their body.",
+        "primary_label": "Start the protocol",
+        "primary_anchor": "buy",
+        "secondary_label": "See what’s inside",
+        "secondary_anchor": "ingredients",
+        "note": "For founders, athletes, runners and everyone who starts early with a plan."
+      },
+      "blocks": {
+        "check-1": {
+          "type": "check",
+          "settings": {
+            "text": "Sharper focus for your first deep-work block"
+          }
+        },
+        "check-2": {
+          "type": "check",
+          "settings": {
+            "text": "Stronger in short, hard training sessions"
+          }
+        },
+        "check-3": {
+          "type": "check",
+          "settings": {
+            "text": "Less tiredness, more drive — your full daily magnesium"
+          }
+        },
+        "fact-4": {
+          "type": "fact",
+          "settings": {
+            "text": "30 sachets"
+          }
+        },
+        "fact-5": {
+          "type": "fact",
+          "settings": {
+            "text": "{start} to start — not {diy} in loose tubs"
+          }
+        },
+        "fact-6": {
+          "type": "fact",
+          "settings": {
+            "text": "Free shipping in NL & BE"
+          }
+        }
+      },
+      "block_order": [
+        "check-1",
+        "check-2",
+        "check-3",
+        "fact-4",
+        "fact-5",
+        "fact-6"
+      ]
+    },
+    "trust-bar": {
+      "type": "trust-bar",
+      "settings": {
+        "lab_label": "Third‑party tested"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "Every dose listed"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "Sachets, not scoops"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "Citrus flavour, no added sugar"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "text": "No maltodextrin"
+          }
+        },
+        "item-5": {
+          "type": "item",
+          "settings": {
+            "text": "Pause or cancel anytime"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4",
+        "item-5"
+      ]
+    },
+    "positioning": {
+      "type": "positioning",
+      "settings": {
+        "eyebrow": "Positioning",
+        "text": "Built for the ambitious — founders, athletes, runners. The people who want the most from their day and their body, and want the first decision of it already made."
+      },
+      "blocks": {
+        "line-1": {
+          "type": "line",
+          "settings": {
+            "text": "Not a pre‑workout.",
+            "emphasis": false
+          }
+        },
+        "line-2": {
+          "type": "line",
+          "settings": {
+            "text": "Not a vitamin gummy.",
+            "emphasis": false
+          }
+        },
+        "line-3": {
+          "type": "line",
+          "settings": {
+            "text": "Not another tub on the shelf.",
+            "emphasis": false
+          }
+        },
+        "line-4": {
+          "type": "line",
+          "settings": {
+            "text": "A morning protocol.",
+            "emphasis": true
+          }
+        }
+      },
+      "block_order": [
+        "line-1",
+        "line-2",
+        "line-3",
+        "line-4"
+      ]
+    },
+    "benefits": {
+      "type": "benefit-cards",
+      "settings": {
+        "anchor": "benefits",
+        "eyebrow": "What it does",
+        "heading": "What your morning gets",
+        "show_claims": true,
+        "claims_heading": "Backed by EU-approved health claims",
+        "claims": "Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*\nMagnesium contributes to a reduction of tiredness and fatigue.\nMagnesium and potassium contribute to normal muscle function.\nMagnesium contributes to normal psychological function.",
+        "footnote": "*Beneficial effect obtained with a daily intake of 3 g of creatine. CNTDR AM contains 5 g per sachet.",
+        "show_research": true
+      },
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Focus",
+            "tags": "Caffeine, L‑Tyrosine, Citicoline",
+            "text": "Locked in for your first deep-work block. Ingredients studied for attention and working memory."
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Energy",
+            "tags": "Caffeine, Taurine, Magnesium",
+            "text": "Alert without the jitters. Magnesium contributes to a reduction of tiredness and fatigue."
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Performance",
+            "tags": "Creatine, Potassium, Magnesium",
+            "text": "Stronger in short, hard sessions. Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*"
+          }
+        },
+        "benefit-4": {
+          "type": "benefit",
+          "settings": {
+            "title": "Hydration",
+            "tags": "Sodium, Potassium, Magnesium",
+            "text": "Start hydrated, not depleted. Electrolytes to replace what the night took."
+          }
+        }
+      },
+      "block_order": [
+        "benefit-1",
+        "benefit-2",
+        "benefit-3",
+        "benefit-4"
+      ]
+    },
+    "math": {
+      "type": "start-cost",
+      "settings": {
+        "anchor": "math",
+        "eyebrow": "The math",
+        "heading_prefix": "Start for",
+        "heading_connector": "Not",
+        "diy_title": "Building it yourself — 7 separate products",
+        "cntdr_title": "CNTDR AM — everything in one sachet",
+        "cntdr_chip": "1 sachet · 10 seconds",
+        "text": "Seven tubs, four moments a day, and a shelf full of leftovers if it’s not for you. Or one box that does it all — pause or cancel anytime.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy",
+        "show_source": true
+      },
+      "blocks": {
+        "product-1": {
+          "type": "product",
+          "settings": {
+            "name": "Creatine"
+          }
+        },
+        "product-2": {
+          "type": "product",
+          "settings": {
+            "name": "L‑Tyrosine"
+          }
+        },
+        "product-3": {
+          "type": "product",
+          "settings": {
+            "name": "Taurine"
+          }
+        },
+        "product-4": {
+          "type": "product",
+          "settings": {
+            "name": "Citicoline"
+          }
+        },
+        "product-5": {
+          "type": "product",
+          "settings": {
+            "name": "Caffeine"
+          }
+        },
+        "product-6": {
+          "type": "product",
+          "settings": {
+            "name": "Electrolytes"
+          }
+        },
+        "product-7": {
+          "type": "product",
+          "settings": {
+            "name": "Magnesium"
+          }
+        }
+      },
+      "block_order": [
+        "product-1",
+        "product-2",
+        "product-3",
+        "product-4",
+        "product-5",
+        "product-6",
+        "product-7"
+      ]
+    },
+    "ingredients": {
+      "type": "ingredient-chips",
+      "settings": {
+        "anchor": "ingredients",
+        "eyebrow": "Eight actives · full disclosure",
+        "heading": "Every dose listed",
+        "badge": "9.2 g per sachet",
+        "show_caffeine": true,
+        "show_research": true,
+        "link_1_label": "Full formula →",
+        "link_1_anchor": "facts",
+        "link_2_label": "The research →",
+        "link_2_url": "/pages/science"
+      },
+      "blocks": {
+        "ingredient-1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Creatine Monohydrate",
+            "dose": "5 g"
+          }
+        },
+        "ingredient-2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g"
+          }
+        },
+        "ingredient-3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Taurine",
+            "dose": "1 g"
+          }
+        },
+        "ingredient-4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Citicoline",
+            "dose": "250 mg"
+          }
+        },
+        "ingredient-5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Caffeine",
+            "dose": "100 mg"
+          }
+        },
+        "ingredient-6": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Sodium Citrate",
+            "dose": "600 mg"
+          }
+        },
+        "ingredient-7": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Potassium Citrate",
+            "dose": "400 mg"
+          }
+        },
+        "ingredient-8": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Magnesium Citrate",
+            "dose": "375 mg · 100% RI"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient-1",
+        "ingredient-2",
+        "ingredient-3",
+        "ingredient-4",
+        "ingredient-5",
+        "ingredient-6",
+        "ingredient-7",
+        "ingredient-8"
+      ]
+    },
+    "routine": {
+      "type": "morning-routine",
+      "settings": {
+        "anchor": "routine",
+        "eyebrow": "The protocol",
+        "heading": "Win the first 180 minutes",
+        "text": "One protocol. No excuses. Take one sachet with water shortly after waking — everything after that is momentum."
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "time": "05:40",
+            "title": "Up",
+            "text": "No phone. Light on, curtains open.",
+            "highlight": false
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "time": "05:45",
+            "title": "CNTDR AM",
+            "text": "One sachet in {ml}water. Ten seconds of stirring, that’s the whole ritual.",
+            "highlight": true
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "time": "06:05",
+            "title": "Train",
+            "text": "Caffeine is kicking in, electrolytes are on board. Run, lift or row.",
+            "highlight": false
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "time": "07:20",
+            "title": "Cold shower, coffee",
+            "text": "Optional. Most people find they need less of it.",
+            "highlight": false
+          }
+        },
+        "step-5": {
+          "type": "step",
+          "settings": {
+            "time": "08:00",
+            "title": "Deep work",
+            "text": "Tyrosine and citicoline behind your first block. Hardest task first.",
+            "highlight": false
+          }
+        },
+        "step-6": {
+          "type": "step",
+          "settings": {
+            "time": "11:00",
+            "title": "Still steady",
+            "text": "Taurine and electrolytes keep the curve level into the afternoon.",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4",
+        "step-5",
+        "step-6"
+      ]
+    },
+    "welcome-kit": {
+      "type": "welcome-kit",
+      "settings": {
+        "anchor": "kit",
+        "glow": true,
+        "eyebrow": "The Welcome Kit",
+        "heading": "Start with intent",
+        "intro": "Included with your first subscription delivery:",
+        "price_text": "From {per_box} per box on the 3‑Month plan",
+        "compare_text": "vs. {diy} to build it yourself",
+        "button_label": "Choose your plan",
+        "button_anchor": "buy",
+        "note_1": "Pause or cancel anytime",
+        "note_2": "Welcome Kit not included with one‑time purchases"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "Steel shaker"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "Travel tin for 7 sachets"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "30‑day protocol card"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
+    },
+    "quality": {
+      "type": "image-text",
+      "settings": {
+        "image_position": "right",
+        "border_top": false,
+        "eyebrow": "Quality",
+        "heading": "What’s on the label is in the sachet",
+        "quote": "",
+        "text": "Every active is listed with its dose, so you can check the label against the formula.",
+        "dynamic": "quality",
+        "lab_line": "Batch {batch} was tested by {lab} on {lab_date}.",
+        "lab_policy_line": "Every batch is tested before release. Reports are published here per batch number.",
+        "origin_template": "Built in the Netherlands by {names}.",
+        "button_label": "Quality & Lab Reports",
+        "link_label": "",
+        "button_url": "/pages/quality"
+      }
+    },
+    "origin": {
+      "type": "image-text",
+      "settings": {
+        "image_position": "left",
+        "border_top": true,
+        "eyebrow": "Origins",
+        "heading": "",
+        "quote": "",
+        "text": "",
+        "dynamic": "origin",
+        "lab_line": "Batch {batch} was tested by {lab} on {lab_date}.",
+        "lab_policy_line": "Every batch is tested before release. Reports are published here per batch number.",
+        "origin_template": "Built in the Netherlands by {names}.",
+        "button_label": "",
+        "link_label": "Our story →",
+        "link_url": "/pages/about"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "rating_value": "",
+        "review_count_line": ""
+      },
+      "disabled": true,
+      "blocks": {},
+      "block_order": []
+    },
+    "founding-members": {
+      "type": "founding-members",
+      "settings": {
+        "eyebrow": "Founding members",
+        "text": "We’re launching with a small group of founding members. Their honest reviews will appear here.",
+        "button_label": "Become a founding member",
+        "button_anchor": ""
+      }
+    },
+    "guarantee": {
+      "type": "guarantee",
+      "settings": {
+        "eyebrow": "Guarantee",
+        "heading": "{days} days to decide",
+        "text": "Try your first box for at least {min_days} days. Not for you? Email us and we refund it — no return shipping, keep the Welcome Kit.",
+        "link_label": "See terms",
+        "link_anchor": "guarantee"
+      }
+    },
+    "faq": {
+      "type": "faq-preview",
+      "settings": {
+        "anchor": "faq",
+        "heading": "Questions",
+        "open_first": true,
+        "link_label": "All questions →",
+        "link_url": "/pages/faq"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "question": "Who is CNTDR AM for?",
+            "answer": "People who want a simple, measured morning routine — founders, athletes and professionals among them. If you are pregnant, breastfeeding, sensitive to caffeine or taking medication, check the ingredients with your doctor first."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "question": "Is it suitable for everyone?",
+            "answer": "Contains caffeine (100 mg per sachet). Not recommended for children or pregnant or breastfeeding women. If you are sensitive to caffeine, take medication or have a medical condition, check with your doctor or pharmacist first. Count coffee and tea in your daily caffeine intake."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "question": "How do the subscriptions work?",
+            "answer": "Monthly: {monthly} for 30 sachets, billed and delivered every 30 days. 3‑Month: {quarterly} for 90 sachets delivered together, billed and delivered every 90 days. The Welcome Kit comes with your first subscription delivery only. One‑time purchases are {onetime} for 30 sachets, with no renewal and no Welcome Kit."
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "question": "What does the 60‑day guarantee cover?",
+            "answer": "Your first order, one box per customer — on the 3‑Month subscription, that is one of the three boxes in your first delivery. Use it for at least {min_days} days, then email us with your order number within {days} days of delivery and we refund that box. No return shipping. The Welcome Kit is yours to keep. Claiming a refund also cancels your subscription."
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Launch updates and protocol notes",
+        "discount_text": "Get {discount}% off your first order",
+        "email_label": "Email address",
+        "placeholder": "Email address",
+        "button_label": "Join",
+        "note": "Unsubscribe anytime.",
+        "success": "Thanks — you’re on the list.",
+        "error": "Please enter a valid email address."
+      }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "One protocol. No excuses.",
+        "heading": "Own tomorrow morning",
+        "text": "{start} to start. Not {diy}. Pause or cancel anytime.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy",
+        "link_label": "{days}‑day guarantee on your first box — see terms",
+        "link_anchor": "guarantee"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust-bar",
+    "positioning",
+    "benefits",
+    "math",
+    "ingredients",
+    "routine",
+    "welcome-kit",
+    "quality",
+    "origin",
+    "reviews",
+    "founding-members",
+    "guarantee",
+    "faq",
+    "newsletter",
+    "cta"
+  ]
+}

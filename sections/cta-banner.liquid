@@ -1,0 +1,88 @@
+{%- assign s = section.settings -%}
+{%- capture button_url %}{% render 'product-link', product: s.button_product, anchor: s.button_anchor %}{% endcapture -%}
+{%- capture link_url %}{% render 'product-link', product: s.link_product, anchor: s.link_anchor %}{% endcapture -%}
+<section class="sec cta">
+  <div class="cta__in">
+    {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="h2 h2--serif cta__h">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<p class="muted cta__text">{% render 'tokens', text: s.text %}</p>{%- endif -%}
+    {%- if s.button_label != blank -%}<a class="btn cta__btn" href="{{ button_url }}">{{ s.button_label }}</a>{%- endif -%}
+    {%- if s.link_label != blank -%}<a class="cta__link" href="{{ link_url }}">{% render 'tokens', text: s.link_label %}</a>{%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.cta{text-align:center}
+.cta__in{max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.4vw,28px)}
+.cta__h{font-size:var(--h1);line-height:1.1}
+.cta__text{max-width:46ch}
+.cta__btn{padding:0 34px}
+.cta__link{font-size:var(--sup);color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.cta__link:hover{color:var(--gr)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "CTA banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "One protocol. No excuses."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Own tomorrow morning"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "{start} to start. Not {diy}. Pause or cancel anytime.",
+      "info": "Tokens: {start} {diy} {monthly} {quarterly} {onetime}"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Start the protocol"
+    },
+    {
+      "type": "product",
+      "id": "button_product",
+      "label": "Button product"
+    },
+    {
+      "type": "text",
+      "id": "button_anchor",
+      "label": "Button anchor on product page",
+      "default": "buy"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "{days}‑day guarantee on your first box — see terms"
+    },
+    {
+      "type": "product",
+      "id": "link_product",
+      "label": "Link product"
+    },
+    {
+      "type": "text",
+      "id": "link_anchor",
+      "label": "Link anchor on product page",
+      "default": "guarantee"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA banner"
+    }
+  ]
+}
+{% endschema %}

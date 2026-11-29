@@ -18,4 +18,13 @@ Note: the stylesheet is `base.css.liquid` so Shopify can resolve the font URLs; 
 Product page and cart always show prices from the product/variant/selling plan (`variant.price`, `selling_plan_allocation.price`), never from theme settings.
 Prices in theme settings are for marketing copy only.
 
-Font files are included (Latin subset, from Fontsource). Both fonts are licensed under the SIL Open Font License 1.1, which allows self-hosting and commercial use.
+## Round 2 – Home page (templates/index.json)
+Sections on the home page: home-hero, trust-bar, positioning, benefit-cards, start-cost, ingredient-chips, morning-routine, welcome-kit, image-text (Quality), image-text (Origins), reviews (disabled until real reviews exist), founding-members, guarantee, faq-preview, newsletter, cta-banner.
+
+Set in the Shopify admin / theme editor:
+- Every button that says "Shop"/"Start the protocol"/"Choose your plan"/"See terms" has a *product* setting. Pick the CNTDR AM product in each (empty = all-products collection). The anchor field (e.g. `buy`, `facts`, `guarantee`) must match an element ID on the product page.
+- Theme settings → Pricing, Start-cost comparison, Guarantee, Legal text: used in marketing copy through tokens `{monthly} {quarterly} {onetime} {start} {diy} {per_box} {days} {min_days} {date} {discount} {ml}` (see snippets/tokens.liquid).
+- Theme settings → Verified content: lab, made-in, standard, water ml, founder names/story, newsletter discount. Empty = line hidden.
+- Pages /pages/science, /pages/quality, /pages/about, /pages/faq must exist (links in image-text, ingredient-chips and faq-preview).
+- Newsletter: uses Shopify's customer form (contact tagged "newsletter"). Enable "Accept marketing"/customer accounts as needed.
+- Reviews section: when real reviews exist, enable it in the editor and remove the Founding members section.

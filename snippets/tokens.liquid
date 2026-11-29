@@ -1,0 +1,62 @@
+{%- comment -%}
+  Replaces price/marketing tokens in a text with values from Theme settings.
+  Usage: {% capture t %}{% render 'tokens', text: block.settings.text %}{% endcapture %}
+  Tokens: {monthly} {quarterly} {onetime} {start} {diy} {per_box} {days} {min_days} {date} {discount} {ml}
+  Marketing text only — product and cart pages use variant / selling plan prices.
+{%- endcomment -%}
+{%- liquid
+  assign out = text
+  if out contains '{'
+    if out contains '{monthly}'
+      capture p
+        render 'price', amount: settings.price_monthly
+      endcapture
+      assign out = out | replace: '{monthly}', p
+    endif
+    if out contains '{quarterly}'
+      capture p
+        render 'price', amount: settings.price_quarterly
+      endcapture
+      assign out = out | replace: '{quarterly}', p
+    endif
+    if out contains '{onetime}'
+      capture p
+        render 'price', amount: settings.price_onetime
+      endcapture
+      assign out = out | replace: '{onetime}', p
+    endif
+    if out contains '{start}'
+      capture p
+        render 'price', amount: settings.start_cntdr
+      endcapture
+      assign out = out | replace: '{start}', p
+    endif
+    if out contains '{diy}'
+      capture p
+        render 'price', amount: settings.start_diy
+      endcapture
+      assign out = out | replace: '{diy}', p
+    endif
+    if out contains '{per_box}'
+      assign boxes = 3.0
+      if settings.sachets_monthly > 0
+        assign boxes = settings.sachets_quarterly | times: 1.0 | divided_by: settings.sachets_monthly
+      endif
+      assign per_box_amount = settings.price_quarterly | divided_by: boxes
+      capture p
+        render 'price', amount: per_box_amount
+      endcapture
+      assign out = out | replace: '{per_box}', p
+    endif
+    assign out = out | replace: '{days}', settings.guarantee_days | replace: '{min_days}', settings.guarantee_min_use_days | replace: '{date}', settings.start_price_date | replace: '{discount}', settings.newsletter_discount
+    if out contains '{ml}'
+      if settings.water_ml != blank
+        assign ml_text = settings.water_ml | append: ' ml of '
+      else
+        assign ml_text = ''
+      endif
+      assign out = out | replace: '{ml}', ml_text
+    endif
+  endif
+  echo out
+-%}

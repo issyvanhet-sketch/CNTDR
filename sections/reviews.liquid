@@ -1,0 +1,143 @@
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 or s.rating_value != blank -%}
+<section class="sec sec--tail">
+  <div class="sec__in rv">
+    {%- if s.rating_value != blank -%}
+      <div class="rv__sum">
+        <div class="rv__score">{{ s.rating_value }}</div>
+        <div class="rv__meta">
+          <div class="rv__stars" aria-hidden="true">★★★★★</div>
+          {%- if s.review_count_line != blank -%}<div class="eb">{{ s.review_count_line }}</div>{%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="rv__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.quote != blank -%}
+            <figure class="card rv__card" {{ block.shopify_attributes }}>
+              <div class="rv__stars rv__stars--sm" role="img" aria-label="{{ 'general.rating' | t: count: block.settings.stars }}">{%- for i in (1..block.settings.stars) -%}★{%- endfor -%}</div>
+              <blockquote class="rv__quote">“{{ block.settings.quote }}”</blockquote>
+              {%- if block.settings.name != blank -%}
+                <figcaption class="rv__by">
+                  <div class="rv__av"><div class="media media--circle">{%- if block.settings.avatar != blank -%}{% render 'media', image: block.settings.avatar, width: 160, sizes: '40px' %}{%- endif -%}</div></div>
+                  <div>{{ block.settings.name }}{%- if block.settings.role != blank -%}<br>{{ block.settings.role }}{%- endif -%}</div>
+                </figcaption>
+              {%- endif -%}
+            </figure>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% stylesheet %}
+.rv{display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)}
+.rv__sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(20px,3vw,48px);align-items:end;border-bottom:1px solid var(--hair);padding-bottom:clamp(24px,3vw,40px)}
+.rv__score{font-family:var(--sf);font-size:clamp(72px,11vw,150px);line-height:1;letter-spacing:-.02em}
+.rv__meta{display:flex;flex-direction:column;gap:12px;max-width:40ch}
+.rv__stars{letter-spacing:.14em}
+.rv__stars--sm{font-size:var(--sup);letter-spacing:.1em}
+.rv__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(268px,100%),1fr));gap:clamp(14px,1.6vw,20px)}
+.rv__card{margin:0;display:flex;flex-direction:column;gap:16px}
+.rv__quote{margin:0;font-size:var(--sup);line-height:1.6}
+.rv__by{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:4px;font-size:var(--lab);font-weight:500;color:var(--soft);line-height:1.4}
+.rv__av{position:relative;width:40px;height:40px;flex:none}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "rating_value",
+      "label": "Average rating",
+      "default": "",
+      "info": "Only enter real, verified numbers. Empty hides the summary."
+    },
+    {
+      "type": "text",
+      "id": "review_count_line",
+      "label": "Review count line",
+      "default": ""
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "default": 5,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "I stopped negotiating with my morning. Sachet, water, out the door by six. The 5‑to‑9 before the 9‑to‑5 is where the company gets built."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Daniel R."
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role / detail",
+          "default": "Founder, SaaS"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Portrait"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "I stopped negotiating with my morning. Sachet, water, out the door by six. The 5‑to‑9 before the 9‑to‑5 is where the company gets built.",
+            "name": "Daniel R.",
+            "role": "Founder, SaaS"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Creatine and electrolytes in one dose I actually take on the road. Threshold sessions feel the same in a hotel gym as they do at home.",
+            "name": "Marije K.",
+            "role": "Marathon, 2:41"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Four bottles gone from my counter. One box, one drawer, no decisions before the first block of deep work.",
+            "name": "Tobias L.",
+            "role": "Head of Ops"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,70 @@
+{%- assign s = section.settings -%}
+{%- capture link_url %}{% render 'product-link', product: s.link_product, anchor: s.link_anchor %}{% endcapture -%}
+<section class="sec sec--si">
+  <div class="sec__in gu">
+    <div class="sec__head">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2 h2--serif gu__h">{% render 'tokens', text: s.heading %}</h2>{%- endif -%}
+    </div>
+    <div class="gu__body">
+      {%- if s.text != blank -%}<p class="muted gu__text">{% render 'tokens', text: s.text %}</p>{%- endif -%}
+      {%- if s.link_label != blank -%}<a class="lnk" href="{{ link_url }}">{{ s.link_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.gu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,3vw,48px);align-items:center}
+.gu__h{max-width:20ch}
+.gu__body{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.gu__text{max-width:48ch}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Guarantee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Guarantee"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "{days} days to decide",
+      "info": "{days} and {min_days} come from Theme settings → Guarantee."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Try your first box for at least {min_days} days. Not for you? Email us and we refund it — no return shipping, keep the Welcome Kit."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "See terms"
+    },
+    {
+      "type": "product",
+      "id": "link_product",
+      "label": "Link product"
+    },
+    {
+      "type": "text",
+      "id": "link_anchor",
+      "label": "Link anchor on product page",
+      "default": "guarantee"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Guarantee"
+    }
+  ]
+}
+{% endschema %}

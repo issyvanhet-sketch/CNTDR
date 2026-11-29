@@ -1,0 +1,11 @@
+{%- comment -%}
+  URL of a product picked in a `product` setting (falls back to the all-products collection), with an optional #anchor.
+  Usage: {% capture url %}{% render 'product-link', product: section.settings.product, anchor: 'buy' %}{% endcapture %}
+{%- endcomment -%}
+{%- liquid
+  assign link_url = product.url | default: routes.all_products_collection_url
+  if anchor != blank
+    assign link_url = link_url | append: '#' | append: anchor | replace: '##', '#'
+  endif
+  echo link_url
+-%}

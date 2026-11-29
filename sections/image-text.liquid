@@ -1,0 +1,202 @@
+{%- assign s = section.settings -%}
+{%- liquid
+  assign has_lab = false
+  if settings.lab_name != blank and settings.lab_batch != blank and settings.lab_date != blank
+    assign has_lab = true
+  endif
+  assign lab_text = ''
+  assign made_text = ''
+  assign origin_text = ''
+  if s.dynamic == 'quality'
+    if has_lab
+      assign lab_text = s.lab_line | replace: '{batch}', settings.lab_batch | replace: '{lab}', settings.lab_name | replace: '{lab_date}', settings.lab_date
+    elsif settings.lab_policy_confirmed
+      assign lab_text = s.lab_policy_line
+    endif
+    if settings.made_in != blank and settings.manufacturing_standard != blank
+      assign made_text = settings.made_in | append: ' · ' | append: settings.manufacturing_standard
+    elsif settings.made_in != blank
+      assign made_text = settings.made_in
+    elsif settings.manufacturing_standard != blank
+      assign made_text = settings.manufacturing_standard
+    endif
+  elsif s.dynamic == 'origin'
+    if settings.founder_story != blank
+      assign origin_text = settings.founder_story
+    elsif settings.founder_names != blank
+      assign origin_text = s.origin_template | replace: '{names}', settings.founder_names
+    endif
+  endif
+-%}
+<section class="{% if s.border_top %}sec sec--tail{% else %}sec{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="sec__in it{% if s.border_top %} it--rule{% endif %}">
+    {%- capture image_html -%}<div class="it__img">{% render 'media', image: s.image, width: 1200, sizes: '(min-width: 1020px) 50vw, 100vw' %}</div>{%- endcapture -%}
+    {%- if s.image_position == 'left' -%}{{ image_html }}{%- endif -%}
+    <div class="it__body">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2 it__h">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.quote != blank -%}<p class="it__quote">{{ s.quote }}</p>{%- endif -%}
+      {%- if origin_text != blank -%}<p class="it__quote">{{ origin_text }}</p>{%- endif -%}
+      {%- if s.text != blank -%}<p class="muted it__text">{{ s.text }}</p>{%- endif -%}
+      {%- if lab_text != blank -%}<p class="muted it__text it__text--sm">{{ lab_text }}</p>{%- endif -%}
+      {%- if made_text != blank -%}<p class="muted it__text it__text--sm">{{ made_text }}</p>{%- endif -%}
+      {%- if s.button_label != blank -%}<div><a class="btn btn--outline btn--sm it__btn" href="{{ s.button_url | default: routes.root_url }}">{{ s.button_label }}</a></div>{%- endif -%}
+      {%- if s.link_label != blank -%}<div><a class="lnk" href="{{ s.link_url | default: routes.root_url }}">{{ s.link_label }}</a></div>{%- endif -%}
+    </div>
+    {%- if s.image_position != 'left' -%}{{ image_html }}{%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.it{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(24px,4vw,64px);align-items:center}
+.it__img{position:relative;height:clamp(260px,32vw,400px)}
+.it__body{display:flex;flex-direction:column;gap:clamp(16px,2vw,22px)}
+.it__h{max-width:20ch}
+.it__quote{margin:0;max-width:44ch;font-family:var(--sf);font-size:clamp(26px,2.8vw,38px);line-height:1.2}
+.it__text{max-width:48ch}
+.it__text--sm{font-size:var(--sup)}
+.it__btn{min-height:48px;padding:0 24px}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "default": "right",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Line above section",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Quality"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What’s on the label is in the sachet"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Large serif text (optional)",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every active is listed with its dose, so you can check the label against the formula."
+    },
+    {
+      "type": "header",
+      "content": "Dynamic lines (from Theme settings → Verified content)"
+    },
+    {
+      "type": "select",
+      "id": "dynamic",
+      "label": "Dynamic content",
+      "default": "quality",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "quality",
+          "label": "Quality: lab + made-in lines"
+        },
+        {
+          "value": "origin",
+          "label": "Origins: founder line"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "lab_line",
+      "label": "Lab line",
+      "default": "Batch {batch} was tested by {lab} on {lab_date}."
+    },
+    {
+      "type": "text",
+      "id": "lab_policy_line",
+      "label": "Lab line when only the policy is confirmed",
+      "default": "Every batch is tested before release. Reports are published here per batch number."
+    },
+    {
+      "type": "text",
+      "id": "origin_template",
+      "label": "Origin line when only founder names are set",
+      "default": "Built in the Netherlands by {names}."
+    },
+    {
+      "type": "header",
+      "content": "Buttons & link"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Outline button label",
+      "default": "Quality & Lab Reports"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Outline button URL"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Text link label",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Text link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
+}
+{% endschema %}

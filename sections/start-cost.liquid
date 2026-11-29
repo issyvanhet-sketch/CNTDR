@@ -1,0 +1,198 @@
+{%- assign s = section.settings -%}
+{%- capture button_url %}{% render 'product-link', product: s.button_product, anchor: s.button_anchor %}{% endcapture -%}
+<section class="sec sec--tail"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="sec__in sc">
+    <div class="sec__head">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      <h2 class="h2 sc__h">{{ s.heading_prefix }} {% render 'price', amount: settings.start_cntdr %}. {{ s.heading_connector }} {% render 'price', amount: settings.start_diy %}.</h2>
+    </div>
+    <div class="sc__grid">
+      <div class="sc__card">
+        <div class="sc__num sc__num--diy">{% render 'price', amount: settings.start_diy %}</div>
+        {%- if s.diy_title != blank -%}<div class="sc__title">{{ s.diy_title }}</div>{%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <div class="chips sc__chips">{%- for block in section.blocks -%}{%- if block.settings.name != blank -%}<span class="chip chip--silver" {{ block.shopify_attributes }}>{{ block.settings.name }}</span>{%- endif -%}{%- endfor -%}</div>
+        {%- endif -%}
+      </div>
+      <div class="sc__card sc__card--main">
+        <div class="sc__num"><span class="hl">{% render 'price', amount: settings.start_cntdr %}</span></div>
+        {%- if s.cntdr_title != blank -%}<div class="sc__title">{{ s.cntdr_title }}</div>{%- endif -%}
+        {%- if s.cntdr_chip != blank -%}<div class="sc__chips"><span class="chip">{{ s.cntdr_chip }}</span></div>{%- endif -%}
+      </div>
+    </div>
+    {%- if s.text != blank -%}<p class="sc__text">{{ s.text }}</p>{%- endif -%}
+    {%- if s.button_label != blank -%}<div><a class="btn" href="{{ button_url }}">{{ s.button_label }}</a></div>{%- endif -%}
+    {%- if s.show_source and settings.start_source_text != blank -%}
+      <p class="sc__src">{{ settings.start_source_text }}{% if settings.start_price_date != blank %} {{ settings.start_price_date }}.{% endif %}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.sc{display:flex;flex-direction:column;gap:clamp(28px,3.4vw,44px)}
+.sc__h{max-width:22ch}
+.sc__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(20px,3vw,48px);align-items:stretch}
+.sc__card{display:flex;flex-direction:column;gap:16px;padding:clamp(20px,2.4vw,32px);border:1px solid var(--hair);border-radius:var(--rc)}
+.sc__card--main{border:2px solid var(--gr);background:var(--ww)}
+.sc__num{font-family:var(--sf);font-size:clamp(72px,11vw,150px);line-height:1;letter-spacing:-.02em}
+.sc__num--diy{color:var(--soft);text-decoration:line-through;text-decoration-thickness:3px}
+.sc__title{font-size:var(--h4);line-height:1.3;max-width:28ch}
+.sc__chips{margin-top:auto}
+.sc__text{margin:0;max-width:62ch;font-size:var(--h4);line-height:1.4}
+.sc__src{margin:0;font-size:var(--lab);color:var(--soft)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Start-cost comparison",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "math",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The math"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading: before CNTDR price",
+      "default": "Start for"
+    },
+    {
+      "type": "text",
+      "id": "heading_connector",
+      "label": "Heading: before DIY price",
+      "default": "Not"
+    },
+    {
+      "type": "header",
+      "content": "Left card (do it yourself)"
+    },
+    {
+      "type": "text",
+      "id": "diy_title",
+      "label": "Title",
+      "default": "Building it yourself — 7 separate products"
+    },
+    {
+      "type": "header",
+      "content": "Right card (CNTDR AM)"
+    },
+    {
+      "type": "text",
+      "id": "cntdr_title",
+      "label": "Title",
+      "default": "CNTDR AM — everything in one sachet"
+    },
+    {
+      "type": "text",
+      "id": "cntdr_chip",
+      "label": "Chip",
+      "default": "1 sachet · 10 seconds"
+    },
+    {
+      "type": "header",
+      "content": "Below"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Seven tubs, four moments a day, and a shelf full of leftovers if it’s not for you. Or one box that does it all — pause or cancel anytime."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Start the protocol"
+    },
+    {
+      "type": "product",
+      "id": "button_product",
+      "label": "Button product"
+    },
+    {
+      "type": "text",
+      "id": "button_anchor",
+      "label": "Button anchor on product page",
+      "default": "buy"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_source",
+      "label": "Show source line (prices from Theme settings → Start-cost comparison)",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Separate product chip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Creatine"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Start-cost comparison",
+      "blocks": [
+        {
+          "type": "product",
+          "settings": {
+            "name": "Creatine"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "name": "L‑Tyrosine"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "name": "Taurine"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "name": "Citicoline"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "name": "Caffeine"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "name": "Electrolytes"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "name": "Magnesium"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

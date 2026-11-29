@@ -1,0 +1,222 @@
+{%- assign s = section.settings -%}
+{%- capture link_1_url %}{% render 'product-link', product: s.link_1_product, anchor: s.link_1_anchor %}{% endcapture -%}
+<section class="sec sec--tail"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="sec__in">
+    <div class="ic__head">
+      <div class="sec__head">
+        {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="h2 ic__h">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+      {%- if s.badge != blank -%}<div class="ic__badge">{{ s.badge }}</div>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="ic__list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.name != blank -%}
+            <li class="ic__item" {{ block.shopify_attributes }}>
+              <span class="ic__name">{{ block.settings.name }}</span>
+              {%- if block.settings.dose != blank -%}<span class="chip">{{ block.settings.dose }}</span>{%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- assign show_caf = false -%}
+    {%- if s.show_caffeine and settings.caffeine_warning != blank -%}{%- assign show_caf = true -%}{%- endif -%}
+    {%- assign show_res = false -%}
+    {%- if s.show_research and settings.research_disclaimer != blank -%}{%- assign show_res = true -%}{%- endif -%}
+    {%- assign show_links = false -%}
+    {%- if s.link_1_label != blank or s.link_2_label != blank -%}{%- assign show_links = true -%}{%- endif -%}
+    {%- if show_caf or show_res or show_links -%}
+      <div class="ic__foot">
+        <div class="ic__notes">
+          {%- if show_caf -%}<span>{{ settings.caffeine_warning }}</span>{%- endif -%}
+          {%- if show_res -%}<span>{{ settings.research_disclaimer }}</span>{%- endif -%}
+        </div>
+        {%- if show_links -%}
+          <div class="ic__links">
+            {%- if s.link_1_label != blank -%}<a class="lnk" href="{{ link_1_url }}">{{ s.link_1_label }}</a>{%- endif -%}
+            {%- if s.link_2_label != blank -%}<a class="lnk" href="{{ s.link_2_url | default: routes.root_url }}">{{ s.link_2_label }}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.ic__head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(28px,3.4vw,44px)}
+.ic__h{max-width:22ch}
+.ic__badge{font-weight:500;font-size:var(--lab);letter-spacing:.14em;text-transform:uppercase;background:var(--li);border-radius:var(--rb);padding:10px 16px}
+.ic__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.ic__item{display:inline-flex;align-items:baseline;gap:10px;border:1px solid var(--hair);border-radius:var(--rc);background:var(--ww);padding:12px 16px}
+.ic__name{font-weight:500;font-size:var(--sup)}
+.ic__item .chip{white-space:nowrap;padding:2px 7px}
+.ic__foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-top:clamp(18px,2.2vw,26px)}
+.ic__notes{display:flex;flex-direction:column;gap:6px;max-width:64ch;font-size:var(--lab);color:var(--soft);line-height:1.6}
+.ic__links{display:flex;flex-wrap:wrap;gap:8px 24px}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ingredient chips",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "ingredients",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Eight actives · full disclosure"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Every dose listed"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge (top right)",
+      "default": "9.2 g per sachet"
+    },
+    {
+      "type": "header",
+      "content": "Notes"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_caffeine",
+      "label": "Show caffeine warning (Theme settings → Legal text)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_research",
+      "label": "Show research disclaimer (Theme settings → Legal text)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Links"
+    },
+    {
+      "type": "text",
+      "id": "link_1_label",
+      "label": "Link 1 label",
+      "default": "Full formula →"
+    },
+    {
+      "type": "product",
+      "id": "link_1_product",
+      "label": "Link 1 product"
+    },
+    {
+      "type": "text",
+      "id": "link_1_anchor",
+      "label": "Link 1 anchor on product page",
+      "default": "facts"
+    },
+    {
+      "type": "text",
+      "id": "link_2_label",
+      "label": "Link 2 label",
+      "default": "The research →"
+    },
+    {
+      "type": "url",
+      "id": "link_2_url",
+      "label": "Link 2 URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Creatine Monohydrate"
+        },
+        {
+          "type": "text",
+          "id": "dose",
+          "label": "Dose",
+          "default": "5 g"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredient chips",
+      "blocks": [
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Creatine Monohydrate",
+            "dose": "5 g"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Taurine",
+            "dose": "1 g"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Citicoline",
+            "dose": "250 mg"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Caffeine",
+            "dose": "100 mg"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Sodium Citrate",
+            "dose": "600 mg"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Potassium Citrate",
+            "dose": "400 mg"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Magnesium Citrate",
+            "dose": "375 mg · 100% RI"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

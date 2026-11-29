@@ -1,0 +1,94 @@
+{%- liquid
+  assign has_lab = false
+  if settings.lab_name != blank and settings.lab_batch != blank and settings.lab_date != blank
+    assign has_lab = true
+  endif
+  assign show_lab = false
+  if has_lab and section.settings.lab_label != blank
+    assign show_lab = true
+  endif
+  assign has_any = false
+  if show_lab or settings.made_in != blank or settings.manufacturing_standard != blank or section.blocks.size > 0
+    assign has_any = true
+  endif
+-%}
+{%- if has_any -%}
+<div class="trust">
+  {%- if show_lab -%}<span>{{ section.settings.lab_label }}</span>{%- endif -%}
+  {%- if settings.made_in != blank -%}<span>{{ settings.made_in }}</span>{%- endif -%}
+  {%- if settings.manufacturing_standard != blank -%}<span>{{ settings.manufacturing_standard }}</span>{%- endif -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.text != blank -%}<span {{ block.shopify_attributes }}>{{ block.settings.text }}</span>{%- endif -%}
+  {%- endfor -%}
+</div>
+{%- endif -%}
+
+{% stylesheet %}
+.trust{background:var(--si);padding:15px var(--pad);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;font-family:var(--sg);font-weight:500;font-size:var(--lab);letter-spacing:.14em;text-transform:uppercase}
+.trust span+span::before{content:"\2022";margin:0 clamp(16px,3vw,36px);color:rgba(25,28,24,.35)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "lab_label",
+      "label": "Label when lab data is filled in (Theme settings → Verified content)",
+      "default": "Third‑party tested"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Every dose listed"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust bar",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "text": "Every dose listed"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Sachets, not scoops"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Citrus flavour, no added sugar"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "No maltodextrin"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Pause or cancel anytime"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

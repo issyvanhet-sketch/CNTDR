@@ -1,0 +1,184 @@
+{%- assign s = section.settings -%}
+<section class="sec"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="sec__in bc">
+    {%- if s.eyebrow != blank or s.heading != blank -%}
+      <div class="sec__head">
+        {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="h2 bc__h">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="bc__grid">
+        {%- for block in section.blocks -%}
+          <div class="card bc__card" {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}<h3 class="bc__title">{{ block.settings.title }}</h3>{%- endif -%}
+            {%- if block.settings.tags != blank -%}
+              <div class="chips">{%- assign tags = block.settings.tags | split: ',' -%}{%- for tag in tags -%}{%- assign tag = tag | strip -%}{%- if tag != blank -%}<span class="chip">{{ tag }}</span>{%- endif -%}{%- endfor -%}</div>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}<p class="bc__text">{{ block.settings.text }}</p>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if s.show_claims and s.claims != blank -%}
+      <details class="bc__claims">
+        <summary><span>{{ s.claims_heading }}</span><span class="bc__sign" aria-hidden="true"></span></summary>
+        <div class="bc__claims-body">
+          {%- assign claim_lines = s.claims | newline_to_br | split: '<br />' -%}
+          {%- for line in claim_lines -%}{%- assign line = line | strip -%}{%- if line != blank -%}<span>{{ line }}</span>{%- endif -%}{%- endfor -%}
+        </div>
+      </details>
+    {%- endif -%}
+    {%- assign show_res = false -%}
+    {%- if s.show_research and settings.research_disclaimer != blank -%}{%- assign show_res = true -%}{%- endif -%}
+    {%- if s.footnote != blank or show_res -%}
+      <div class="bc__notes">
+        {%- if s.footnote != blank -%}<span>{{ s.footnote }}</span>{%- endif -%}
+        {%- if show_res -%}<span>{{ settings.research_disclaimer }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.bc{display:flex;flex-direction:column;gap:clamp(28px,3.4vw,44px)}
+.bc__h{max-width:22ch}
+.bc__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:clamp(14px,1.6vw,20px)}
+.bc__card{display:flex;flex-direction:column;gap:16px}
+.bc__title{font-family:var(--sf);font-weight:400;font-size:clamp(32px,3vw,42px);line-height:1.05}
+.bc__text{margin:0;font-size:var(--sup);color:var(--soft)}
+.bc__claims{border:1px solid var(--hair);border-radius:var(--rc);background:var(--ww)}
+.bc__claims summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;min-height:52px;font-weight:500;font-size:var(--sup)}
+.bc__claims summary::-webkit-details-marker{display:none}
+.bc__sign{color:var(--soft);font-size:var(--h4)}
+.bc__sign::before{content:"+"}
+.bc__claims[open] .bc__sign::before{content:"\2212"}
+.bc__claims-body{padding:0 20px 18px;display:flex;flex-direction:column;gap:10px;font-size:var(--sup)}
+.bc__notes{display:flex;flex-direction:column;gap:6px;font-size:var(--lab);color:var(--soft);line-height:1.6}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Benefit cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "benefits",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "What it does"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What your morning gets"
+    },
+    {
+      "type": "header",
+      "content": "Health claims (accordion)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_claims",
+      "label": "Show claims accordion",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "claims_heading",
+      "label": "Accordion title",
+      "default": "Backed by EU-approved health claims"
+    },
+    {
+      "type": "textarea",
+      "id": "claims",
+      "label": "Claims (one per line)",
+      "default": "Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*\nMagnesium contributes to a reduction of tiredness and fatigue.\nMagnesium and potassium contribute to normal muscle function.\nMagnesium contributes to normal psychological function."
+    },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "Footnote",
+      "default": "*Beneficial effect obtained with a daily intake of 3 g of creatine. CNTDR AM contains 5 g per sachet."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_research",
+      "label": "Show research disclaimer (Theme settings → Legal text)",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Focus"
+        },
+        {
+          "type": "text",
+          "id": "tags",
+          "label": "Ingredient chips (comma separated)",
+          "default": "Caffeine, L‑Tyrosine, Citicoline"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Locked in for your first deep-work block. Ingredients studied for attention and working memory."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Benefit cards",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Focus",
+            "tags": "Caffeine, L‑Tyrosine, Citicoline",
+            "text": "Locked in for your first deep-work block. Ingredients studied for attention and working memory."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Energy",
+            "tags": "Caffeine, Taurine, Magnesium",
+            "text": "Alert without the jitters. Magnesium contributes to a reduction of tiredness and fatigue."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Performance",
+            "tags": "Creatine, Potassium, Magnesium",
+            "text": "Stronger in short, hard sessions. Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Hydration",
+            "tags": "Sodium, Potassium, Magnesium",
+            "text": "Start hydrated, not depleted. Electrolytes to replace what the night took."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

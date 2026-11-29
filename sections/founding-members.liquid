@@ -1,0 +1,59 @@
+{%- assign s = section.settings -%}
+{%- capture button_url %}{% render 'product-link', product: s.button_product, anchor: s.button_anchor %}{% endcapture -%}
+<section class="sec sec--tail">
+  <div class="sec__in fm">
+    <div class="fm__body">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      {%- if s.text != blank -%}<p class="fm__text">{{ s.text }}</p>{%- endif -%}
+    </div>
+    {%- if s.button_label != blank -%}<div><a class="btn btn--outline" href="{{ button_url }}">{{ s.button_label }}</a></div>{%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,3vw,48px);align-items:center}
+.fm__body{display:flex;flex-direction:column;gap:14px}
+.fm__text{margin:0;max-width:40ch;font-family:var(--sf);font-size:clamp(26px,2.8vw,38px);line-height:1.2}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Founding members",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Founding members"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We’re launching with a small group of founding members. Their honest reviews will appear here."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Become a founding member"
+    },
+    {
+      "type": "product",
+      "id": "button_product",
+      "label": "Button product"
+    },
+    {
+      "type": "text",
+      "id": "button_anchor",
+      "label": "Button anchor on product page",
+      "default": ""
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founding members"
+    }
+  ]
+}
+{% endschema %}

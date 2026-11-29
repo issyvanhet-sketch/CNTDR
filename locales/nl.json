@@ -10,7 +10,8 @@
     "cart": "Winkelwagen",
     "language": "Taal",
     "payment_methods": "Betaalmethoden",
-    "helpful_links": "Handige links"
+    "helpful_links": "Handige links",
+    "rating": "{{ count }} van de 5 sterren"
   },
   "buttons": {
     "add_to_cart": "In winkelwagen",

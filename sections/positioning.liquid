@@ -1,0 +1,95 @@
+{%- assign s = section.settings -%}
+<section class="sec sec--si">
+  <div class="sec__in pos">
+    {%- if s.eyebrow != blank -%}<div class="eb pos__eb">{{ s.eyebrow }}</div>{%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.text != blank -%}
+        <div class="pos__line{% if block.settings.emphasis %} pos__line--em{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if s.text != blank -%}<p class="muted pos__text">{{ s.text }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.pos{display:flex;flex-direction:column;gap:6px}
+.pos__eb{margin-bottom:14px}
+.pos__line{font-family:var(--sf);font-size:clamp(30px,4.6vw,60px);line-height:1.15;color:var(--soft)}
+.pos__line--em{color:var(--gr);margin-top:clamp(12px,1.6vw,20px)}
+.pos__text{margin:clamp(20px,2.6vw,30px) 0 0;max-width:52ch}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Positioning statement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Positioning"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text under statement",
+      "default": "Built for the ambitious — founders, athletes, runners. The people who want the most from their day and their body, and want the first decision of it already made."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Line",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Not a pre‑workout."
+        },
+        {
+          "type": "checkbox",
+          "id": "emphasis",
+          "label": "Emphasised line (dark, with space above)",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Positioning statement",
+      "blocks": [
+        {
+          "type": "line",
+          "settings": {
+            "text": "Not a pre‑workout.",
+            "emphasis": false
+          }
+        },
+        {
+          "type": "line",
+          "settings": {
+            "text": "Not a vitamin gummy.",
+            "emphasis": false
+          }
+        },
+        {
+          "type": "line",
+          "settings": {
+            "text": "Not another tub on the shelf.",
+            "emphasis": false
+          }
+        },
+        {
+          "type": "line",
+          "settings": {
+            "text": "A morning protocol.",
+            "emphasis": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
