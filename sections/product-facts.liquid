@@ -1,0 +1,471 @@
+{%- assign s = section.settings -%}
+{%- liquid
+  assign has_lab = false
+  if settings.lab_name != blank and settings.lab_batch != blank and settings.lab_date != blank
+    assign has_lab = true
+  endif
+  assign row_count = 0
+  assign ing_count = 0
+  assign cert_count = 0
+  for block in section.blocks
+    if block.type == 'row'
+      assign row_count = row_count | plus: 1
+    elsif block.type == 'ingredient'
+      assign ing_count = ing_count | plus: 1
+    elsif block.type == 'cert' and block.settings.image != blank
+      assign cert_count = cert_count | plus: 1
+    endif
+  endfor
+  assign show_caf = false
+  if s.show_caffeine and settings.caffeine_warning != blank
+    assign show_caf = true
+  endif
+  assign show_res = false
+  if s.show_research and settings.research_disclaimer != blank
+    assign show_res = true
+  endif
+-%}
+<section class="sec sec--si"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="sec__in pf">
+    <div class="pf__head">
+      <div class="sec__head">
+        {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="h2 pf__h">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+      {%- if s.badge != blank -%}<div class="pf__badge">{{ s.badge }}</div>{%- endif -%}
+    </div>
+    <div class="pf__cols">
+      <div class="pf__left">
+        {%- if row_count > 0 -%}
+          <div class="pf__table">
+            <div class="pf__t-head"><span class="pf__t-title">{{ s.table_title }}</span><span class="pf__t-meta">{{ s.table_meta }}</span></div>
+            <div class="pf__cols3 pf__cols3--h"><span>{{ s.col_active }}</span><span>{{ s.col_amount }}</span><span>{{ s.col_ri }}</span></div>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'row' -%}
+                <div class="pf__cols3 pf__row" {{ block.shopify_attributes }}><span>{{ block.settings.name }}</span><span>{{ block.settings.dose }}</span><span class="muted">{{ block.settings.ri }}</span></div>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if s.other != blank -%}<p class="pf__other">{{ s.other }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if show_caf -%}<p class="pf__caf">{{ settings.caffeine_warning }}</p>{%- endif -%}
+        {%- if has_lab -%}
+          <div class="pf__lab">
+            {%- if s.lab_title != blank -%}<div class="eb">{{ s.lab_title }}</div>{%- endif -%}
+            <div class="pf__lab-g"><span class="muted">{{ s.lab_l1 }}</span><span>{{ settings.lab_name }}</span><span class="muted">{{ s.lab_l2 }}</span><span>{{ settings.lab_batch }}</span><span class="muted">{{ s.lab_l3 }}</span><span>{{ settings.lab_date }}</span></div>
+            {%- if settings.lab_report_url != blank and s.lab_link_label != blank -%}<a class="lnk" href="{{ settings.lab_report_url }}" target="_blank" rel="noopener">{{ s.lab_link_label }}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if cert_count > 0 -%}
+          <div class="pf__certs">
+            {%- if s.certs_title != blank -%}<div class="eb">{{ s.certs_title }}</div>{%- endif -%}
+            <div class="pf__cert-g">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'cert' and block.settings.image != blank -%}<div class="pf__cert" {{ block.shopify_attributes }}><div class="media">{% render 'media', image: block.settings.image, width: 300, sizes: '160px' %}</div></div>{%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if ing_count > 0 -%}
+        <div class="pf__ings">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'ingredient' -%}
+              <div class="pf__ing" {{ block.shopify_attributes }}>
+                <div class="pf__ing-img"><div class="media" style="border-radius:var(--rb)">{% render 'media', image: block.settings.image, width: 300, sizes: '96px' %}</div></div>
+                <div class="pf__ing-b">
+                  <div class="pf__ing-h"><h3>{{ block.settings.name }}</h3>{%- if block.settings.dose != blank -%}<span class="chip">{{ block.settings.dose }}</span>{%- endif -%}</div>
+                  {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+                  {%- if block.settings.link_url != blank and s.ing_link_label != blank -%}<a class="lnk" href="{{ block.settings.link_url }}">{{ s.ing_link_label }}</a>{%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if show_res -%}<span class="pf__note">{{ settings.research_disclaimer }}</span>{%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.pf{display:flex;flex-direction:column;gap:clamp(28px,3.4vw,44px)}
+.pf__head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.pf__h{max-width:22ch}
+.pf__badge{font-weight:500;font-size:var(--lab);letter-spacing:.14em;text-transform:uppercase;background:var(--li);border-radius:var(--rb);padding:10px 16px}
+.pf__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.pf__left{display:flex;flex-direction:column;gap:clamp(16px,2vw,22px)}
+.pf__table{background:var(--ww);border:1px solid var(--hair);border-radius:var(--rc);padding:clamp(20px,2.4vw,30px)}
+.pf__t-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--gr)}
+.pf__t-title{font-size:var(--h4)}
+.pf__t-meta{font-size:var(--sup);font-variant-numeric:tabular-nums}
+.pf__cols3{display:grid;grid-template-columns:1fr auto 64px;gap:10px}
+.pf__cols3 span:nth-child(n+2){text-align:right}
+.pf__cols3--h{padding:10px 0;border-bottom:1px solid var(--hair);font-size:var(--lab);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.pf__row{padding:13px 0;border-bottom:1px solid var(--hair2);align-items:baseline;font-size:var(--sup);font-variant-numeric:tabular-nums}
+.pf__other{margin:16px 0 0;font-size:var(--lab);color:var(--soft);line-height:1.6}
+.pf__caf{margin:0;font-size:var(--lab);line-height:1.6}
+.pf__lab{background:var(--ww);border:1px solid var(--hair);border-radius:var(--rc);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.pf__lab-g{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:var(--sup)}
+.pf__certs{display:flex;flex-direction:column;gap:10px}
+.pf__cert-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.pf__cert{position:relative;aspect-ratio:3/2;border-radius:var(--rb);overflow:hidden;background:var(--ww);border:1px solid var(--hair)}
+.pf__ings{display:flex;flex-direction:column;gap:clamp(10px,1.2vw,14px)}
+.pf__ing{border:1px solid var(--hair);border-radius:var(--rc);background:var(--ww);display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:12px;align-items:start}
+.pf__ing-img{position:relative;width:96px;height:96px}
+.pf__ing-b{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pf__ing-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pf__ing-h h3{font-size:var(--h4);line-height:1.25}
+.pf__ing-b p{margin:0;font-size:var(--sup);color:var(--soft)}
+.pf__ing-b .lnk{align-self:flex-start}
+.pf__note{font-size:var(--lab);color:var(--soft);line-height:1.6}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product facts",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "facts",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Eight actives · full disclosure"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What’s inside"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "9.2 g per sachet"
+    },
+    {
+      "type": "header",
+      "content": "Facts table"
+    },
+    {
+      "type": "text",
+      "id": "table_title",
+      "label": "Table title",
+      "default": "Per sachet"
+    },
+    {
+      "type": "text",
+      "id": "table_meta",
+      "label": "Table meta",
+      "default": "9.2 g · 30 per box"
+    },
+    {
+      "type": "text",
+      "id": "col_active",
+      "label": "Column: active",
+      "default": "Active"
+    },
+    {
+      "type": "text",
+      "id": "col_amount",
+      "label": "Column: amount",
+      "default": "Amount"
+    },
+    {
+      "type": "text",
+      "id": "col_ri",
+      "label": "Column: % RI",
+      "default": "% RI"
+    },
+    {
+      "type": "textarea",
+      "id": "other",
+      "label": "Other ingredients",
+      "default": "Other ingredients: natural citrus flavour, malic acid, steviol glycosides. No sugar, no dyes, no maltodextrin. % RI = reference intake for an average adult; — where none is established."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_caffeine",
+      "label": "Show caffeine warning (Theme settings → Legal text)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_research",
+      "label": "Show research disclaimer (Theme settings → Legal text)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Lab box (needs Theme settings → Verified content)"
+    },
+    {
+      "type": "text",
+      "id": "lab_title",
+      "label": "Title",
+      "default": "Laboratory testing"
+    },
+    {
+      "type": "text",
+      "id": "lab_l1",
+      "label": "Label: laboratory",
+      "default": "Laboratory"
+    },
+    {
+      "type": "text",
+      "id": "lab_l2",
+      "label": "Label: batch",
+      "default": "Batch"
+    },
+    {
+      "type": "text",
+      "id": "lab_l3",
+      "label": "Label: test date",
+      "default": "Test date"
+    },
+    {
+      "type": "text",
+      "id": "lab_link_label",
+      "label": "Report link label",
+      "default": "View lab report"
+    },
+    {
+      "type": "header",
+      "content": "Certifications"
+    },
+    {
+      "type": "text",
+      "id": "certs_title",
+      "label": "Title",
+      "default": "Certifications"
+    },
+    {
+      "type": "text",
+      "id": "ing_link_label",
+      "label": "Ingredient link label",
+      "default": "See the research →"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Facts table row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Active",
+          "default": "Creatine Monohydrate"
+        },
+        {
+          "type": "text",
+          "id": "dose",
+          "label": "Amount",
+          "default": "5 g"
+        },
+        {
+          "type": "text",
+          "id": "ri",
+          "label": "% RI",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "type": "ingredient",
+      "name": "Ingredient card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Creatine Monohydrate"
+        },
+        {
+          "type": "text",
+          "id": "dose",
+          "label": "Dose",
+          "default": "5 g"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "The most studied supplement in sports science, at the full research dose. Power for short, hard efforts — and studied for mental performance on short sleep."
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Research link"
+        }
+      ]
+    },
+    {
+      "type": "cert",
+      "name": "Certification logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product facts",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "name": "Creatine Monohydrate",
+            "dose": "5 g",
+            "ri": "—"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g",
+            "ri": "—"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "name": "Taurine",
+            "dose": "1 g",
+            "ri": "—"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "name": "Citicoline (CDP‑Choline)",
+            "dose": "250 mg",
+            "ri": "—"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "name": "Caffeine (anhydrous)",
+            "dose": "100 mg",
+            "ri": "—"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "name": "Sodium (as citrate)",
+            "dose": "600 mg",
+            "ri": "—"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "name": "Potassium (as citrate)",
+            "dose": "400 mg",
+            "ri": "20%"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "name": "Magnesium (as citrate)",
+            "dose": "375 mg",
+            "ri": "100%"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Creatine Monohydrate",
+            "dose": "5 g",
+            "text": "The most studied supplement in sports science, at the full research dose. Power for short, hard efforts — and studied for mental performance on short sleep.",
+            "link_url": "/pages/science#creatine"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g",
+            "text": "The building block for dopamine and noradrenaline. Studied for focus and working memory under pressure.",
+            "link_url": "/pages/science#l-tyrosine"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Taurine",
+            "dose": "1 g",
+            "text": "Pairs with caffeine for steady energy instead of a spike. Linked to hydration and endurance.",
+            "link_url": "/pages/science#taurine"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Citicoline",
+            "dose": "250 mg",
+            "text": "A highly bioavailable choline source. Studied for attention and focus across long work blocks.",
+            "link_url": "/pages/science#citicoline"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Caffeine",
+            "dose": "100 mg",
+            "text": "One coffee's worth, for alertness from the first minute. Paired with taurine and L‑tyrosine to keep it smooth.",
+            "link_url": "/pages/science#caffeine"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Sodium Citrate",
+            "dose": "600 mg",
+            "text": "Replaces what a night's sleep and your training take out. Hydration from the first glass.",
+            "link_url": "/pages/science#sodium"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Potassium Citrate",
+            "dose": "400 mg",
+            "text": "Sodium's counterweight. Contributes to normal muscle function.",
+            "link_url": "/pages/science#potassium"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Magnesium Citrate",
+            "dose": "375 mg · 100% RI",
+            "text": "Contributes to a reduction of tiredness and fatigue and to normal psychological function. Your full daily intake in one sachet.",
+            "link_url": "/pages/science#magnesium"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+{%- comment -%}
+  One-line shipping summary from Theme settings → Pricing / Shipping:
+  "Free shipping in NL & BE · Other countries calculated at checkout · <dispatch line> · <delivery sentence>"
+{%- endcomment -%}
+{%- liquid
+  assign parts = ''
+  if settings.free_shipping_text != blank
+    assign parts = settings.free_shipping_text
+  endif
+  if settings.shipping_other_text != blank
+    if parts != blank
+      assign parts = parts | append: ' · '
+    endif
+    assign parts = parts | append: settings.shipping_other_text
+  endif
+  if settings.dispatch_line != blank
+    if parts != blank
+      assign parts = parts | append: ' · '
+    endif
+    assign parts = parts | append: settings.dispatch_line
+  endif
+  if settings.delivery_days != blank and settings.delivery_text != blank
+    if parts != blank
+      assign parts = parts | append: ' · '
+    endif
+    assign parts = parts | append: settings.delivery_text | replace: '{delivery_days}', settings.delivery_days
+  endif
+  echo parts
+-%}

@@ -28,3 +28,15 @@ Set in the Shopify admin / theme editor:
 - Pages /pages/science, /pages/quality, /pages/about, /pages/faq must exist (links in image-text, ingredient-chips and faq-preview).
 - Newsletter: uses Shopify's customer form (contact tagged "newsletter"). Enable "Accept marketing"/customer accounts as needed.
 - Reviews section: when real reviews exist, enable it in the editor and remove the Founding members section.
+
+## Round 3 – Product page (templates/product.json)
+Sections: main-product (buy box), trust-bar, benefit-cards, product-facts, start-cost, audience-cards, comparison-table, steps-grid (×2), product-reviews, guarantee, faq-preview, cta-banner, newsletter.
+Prices in the buy box come only from the product: `variant.price` (one-time) and `selling_plan_allocation.price` (subscriptions). Theme-setting prices are only used in marketing text (tokens).
+
+Set in Shopify admin:
+- Create the product (one variant, 30 sachets) and assign it the template "product" (default).
+- Subscriptions: add a subscription app and a selling plan group with a monthly plan and a 3-month plan. In main-product, the "Subscription plan details" blocks are matched by a word in the plan name (default `monthly` and `3-month`); one-time purchase is the plain variant (keep "Require selling plan" off).
+- Saving text uses the compare-at price of the selling plan allocation (set the price adjustment in the subscription app).
+- Anchors on this page: `#buy`, `#facts`, `#guarantee`, `#reviews`, `#benefits`, `#math`, `#faq`.
+- Reviews and the rating row stay hidden until Theme settings → Verified content → Average rating is filled; review blocks stay empty until real reviews exist.
+- Theme settings → Shipping: dispatch line and delivery days (empty = hidden everywhere, incl. FAQ items).

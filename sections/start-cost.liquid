@@ -1,5 +1,6 @@
 {%- assign s = section.settings -%}
-{%- capture button_url %}{% render 'product-link', product: s.button_product, anchor: s.button_anchor %}{% endcapture -%}
+{%- assign button_product = s.button_product | default: product -%}
+{%- capture button_url %}{% render 'product-link', product: button_product, anchor: s.button_anchor %}{% endcapture -%}
 <section class="sec sec--tail"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="sec__in sc">
     <div class="sec__head">
@@ -21,7 +22,7 @@
       </div>
     </div>
     {%- if s.text != blank -%}<p class="sc__text">{{ s.text }}</p>{%- endif -%}
-    {%- if s.button_label != blank -%}<div><a class="btn" href="{{ button_url }}">{{ s.button_label }}</a></div>{%- endif -%}
+    {%- if s.button_label != blank -%}<div><a class="btn" href="{{ button_url }}">{% render 'tokens', text: s.button_label %}</a></div>{%- endif -%}
     {%- if s.show_source and settings.start_source_text != blank -%}
       <p class="sc__src">{{ settings.start_source_text }}{% if settings.start_price_date != blank %} {{ settings.start_price_date }}.{% endif %}</p>
     {%- endif -%}

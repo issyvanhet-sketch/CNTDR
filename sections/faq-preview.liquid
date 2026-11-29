@@ -1,14 +1,23 @@
 {%- assign s = section.settings -%}
+{%- assign has_lab = false -%}
+{%- if settings.lab_name != blank and settings.lab_batch != blank and settings.lab_date != blank -%}{%- assign has_lab = true -%}{%- endif -%}
+{%- assign has_ship = false -%}
+{%- if settings.dispatch_line != blank and settings.delivery_days != blank -%}{%- assign has_ship = true -%}{%- endif -%}
 <section class="sec"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="sec__in fq">
     {%- if s.heading != blank -%}<h2 class="h2 fq__h">{{ s.heading }}</h2>{%- endif -%}
     {%- if section.blocks.size > 0 -%}
       <div class="fq__list">
+        {%- assign n = 0 -%}
         {%- for block in section.blocks -%}
-          {%- if block.settings.question != blank -%}
-            <details class="fq__item" name="faq-{{ section.id }}"{% if forloop.first and s.open_first %} open{% endif %} {{ block.shopify_attributes }}>
+          {%- assign visible = true -%}
+          {%- if block.settings.condition == 'shipping' and has_ship == false -%}{%- assign visible = false -%}{%- endif -%}
+          {%- if block.settings.condition == 'lab' and has_lab == false -%}{%- assign visible = false -%}{%- endif -%}
+          {%- if block.settings.question != blank and visible -%}
+            {%- assign n = n | plus: 1 -%}
+            <details class="fq__item" name="faq-{{ section.id }}"{% if n == 1 and s.open_first %} open{% endif %} {{ block.shopify_attributes }}>
               <summary>
-                <span class="fq__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                <span class="fq__num">{% if n < 10 %}0{% endif %}{{ n }}</span>
                 <span class="fq__q">{{ block.settings.question }}</span>
                 <span class="fq__sign" aria-hidden="true"></span>
               </summary>
@@ -92,7 +101,27 @@
           "id": "answer",
           "label": "Answer",
           "default": "People who want a simple, measured morning routine — founders, athletes and professionals among them. If you are pregnant, breastfeeding, sensitive to caffeine or taking medication, check the ingredients with your doctor first.",
-          "info": "Tokens: {monthly} {quarterly} {onetime} {days} {min_days}"
+          "info": "Tokens: {monthly} {quarterly} {onetime} {days} {min_days} {dispatch} {delivery} {shipping} {lab_name} {lab_batch} {lab_date}"
+        },
+        {
+          "type": "select",
+          "id": "condition",
+          "label": "Show when",
+          "default": "always",
+          "options": [
+            {
+              "value": "always",
+              "label": "Always"
+            },
+            {
+              "value": "shipping",
+              "label": "Dispatch line + delivery days are set (Theme settings → Shipping)"
+            },
+            {
+              "value": "lab",
+              "label": "Lab data is set (Theme settings → Verified content)"
+            }
+          ]
         }
       ]
     }
@@ -105,28 +134,32 @@
           "type": "item",
           "settings": {
             "question": "Who is CNTDR AM for?",
-            "answer": "People who want a simple, measured morning routine — founders, athletes and professionals among them. If you are pregnant, breastfeeding, sensitive to caffeine or taking medication, check the ingredients with your doctor first."
+            "answer": "People who want a simple, measured morning routine — founders, athletes and professionals among them. If you are pregnant, breastfeeding, sensitive to caffeine or taking medication, check the ingredients with your doctor first.",
+            "condition": "always"
           }
         },
         {
           "type": "item",
           "settings": {
             "question": "Is it suitable for everyone?",
-            "answer": "Contains caffeine (100 mg per sachet). Not recommended for children or pregnant or breastfeeding women. If you are sensitive to caffeine, take medication or have a medical condition, check with your doctor or pharmacist first. Count coffee and tea in your daily caffeine intake."
+            "answer": "Contains caffeine (100 mg per sachet). Not recommended for children or pregnant or breastfeeding women. If you are sensitive to caffeine, take medication or have a medical condition, check with your doctor or pharmacist first. Count coffee and tea in your daily caffeine intake.",
+            "condition": "always"
           }
         },
         {
           "type": "item",
           "settings": {
             "question": "How do the subscriptions work?",
-            "answer": "Monthly: {monthly} for 30 sachets, billed and delivered every 30 days. 3‑Month: {quarterly} for 90 sachets delivered together, billed and delivered every 90 days. The Welcome Kit comes with your first subscription delivery only. One‑time purchases are {onetime} for 30 sachets, with no renewal and no Welcome Kit."
+            "answer": "Monthly: {monthly} for 30 sachets, billed and delivered every 30 days. 3‑Month: {quarterly} for 90 sachets delivered together, billed and delivered every 90 days. The Welcome Kit comes with your first subscription delivery only. One‑time purchases are {onetime} for 30 sachets, with no renewal and no Welcome Kit.",
+            "condition": "always"
           }
         },
         {
           "type": "item",
           "settings": {
             "question": "What does the 60‑day guarantee cover?",
-            "answer": "Your first order, one box per customer — on the 3‑Month subscription, that is one of the three boxes in your first delivery. Use it for at least {min_days} days, then email us with your order number within {days} days of delivery and we refund that box. No return shipping. The Welcome Kit is yours to keep. Claiming a refund also cancels your subscription."
+            "answer": "Your first order, one box per customer — on the 3‑Month subscription, that is one of the three boxes in your first delivery. Use it for at least {min_days} days, then email us with your order number within {days} days of delivery and we refund that box. No return shipping. The Welcome Kit is yours to keep. Claiming a refund also cancels your subscription.",
+            "condition": "always"
           }
         }
       ]

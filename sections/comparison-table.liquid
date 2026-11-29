@@ -1,0 +1,145 @@
+{%- assign s = section.settings -%}
+<section class="sec sec--tail">
+  <div class="sec__in ct">
+    <div class="ct__body">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2 ct__h">{{ s.heading }}</h2>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="ct__table" role="table">
+          <div class="ct__row ct__row--h" role="row"><span role="columnheader">{{ s.col_1 }}</span><span role="columnheader">{{ s.col_2 }}</span><span role="columnheader">{{ s.col_3 }}</span></div>
+          {%- for block in section.blocks -%}
+            <div class="ct__row" role="row" {{ block.shopify_attributes }}><span class="ct__l" role="cell">{{ block.settings.label }}</span><span class="muted" role="cell">{{ block.settings.a }}</span><span role="cell">{{ block.settings.b }}</span></div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if s.note != blank -%}<p class="ct__note">{{ s.note }}</p>{%- endif -%}
+    </div>
+    <div class="ct__img">{% render 'media', image: s.image, width: 1200, sizes: '(min-width: 1020px) 50vw, 100vw' %}</div>
+  </div>
+</section>
+
+{% stylesheet %}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(28px,4vw,64px);align-items:center}
+.ct__body{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,28px)}
+.ct__h{max-width:20ch}
+.ct__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 0;border-bottom:1px solid var(--hair2);align-items:start;font-size:var(--sup)}
+.ct__row--h{padding:0 0 10px;border-bottom:1px solid var(--hair);font-size:var(--lab);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.ct__l{font-weight:500}
+.ct__note{margin:0;font-size:var(--sup);color:var(--soft);max-width:48ch}
+.ct__img{position:relative;height:clamp(340px,42vw,560px);border-radius:var(--rc);overflow:hidden;background:linear-gradient(200deg,#E7EEDA,var(--si));padding:clamp(14px,2vw,26px)}
+.ct__img .media{border-radius:8px;background:transparent}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Comparison table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why sachets"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Measured once, before it reaches you"
+    },
+    {
+      "type": "text",
+      "id": "col_1",
+      "label": "Column 1 header",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "col_2",
+      "label": "Column 2 header",
+      "default": "Tub and scoop"
+    },
+    {
+      "type": "text",
+      "id": "col_3",
+      "label": "Column 3 header (highlighted)",
+      "default": "CNTDR sachet"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note below table",
+      "default": "No jars, no scoops, no guessing whether you already took it."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Table row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Each morning"
+        },
+        {
+          "type": "text",
+          "id": "a",
+          "label": "Column 2",
+          "default": "Scoop, level, repeat"
+        },
+        {
+          "type": "text",
+          "id": "b",
+          "label": "Column 3",
+          "default": "Tear and pour"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison table",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "label": "Each morning",
+            "a": "Scoop, level, repeat",
+            "b": "Tear and pour"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "label": "Travelling",
+            "a": "Carry the tub or portion it out",
+            "b": "One sachet in your bag"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "label": "Serving size",
+            "a": "Depends on the scoop",
+            "b": "One measured serving"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "label": "What’s left",
+            "a": "Guess from the tub",
+            "b": "Count the sachets"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

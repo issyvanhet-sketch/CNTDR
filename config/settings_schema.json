@@ -346,6 +346,45 @@
         "id": "newsletter_discount",
         "label": "Newsletter discount (%)",
         "info": "Number only, e.g. 10. Empty hides the discount line."
+      },
+      {
+        "type": "url",
+        "id": "lab_report_url",
+        "label": "Lab report URL"
+      },
+      {
+        "type": "text",
+        "id": "rating_value",
+        "label": "Average rating",
+        "info": "Only real, verified numbers. Empty hides ratings on the product page."
+      },
+      {
+        "type": "text",
+        "id": "review_count_line",
+        "label": "Review count line"
+      }
+    ]
+  },
+  {
+    "name": "Shipping",
+    "settings": [
+      {
+        "type": "text",
+        "id": "dispatch_line",
+        "label": "Dispatch line",
+        "info": "e.g. Ships within 24 hours. Leave empty until confirmed."
+      },
+      {
+        "type": "text",
+        "id": "delivery_days",
+        "label": "Delivery days in NL & BE",
+        "info": "e.g. 1–3. Leave empty until confirmed."
+      },
+      {
+        "type": "text",
+        "id": "delivery_text",
+        "label": "Delivery sentence",
+        "default": "Delivery in NL & BE usually takes {delivery_days} working days."
       }
     ]
   }

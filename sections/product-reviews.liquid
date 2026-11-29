@@ -1,0 +1,226 @@
+{%- assign s = section.settings -%}
+{%- liquid
+  assign review_count = 0
+  assign photo_count = 0
+  for block in section.blocks
+    if block.type == 'review' and block.settings.quote != blank
+      assign review_count = review_count | plus: 1
+    elsif block.type == 'photo' and block.settings.image != blank
+      assign photo_count = photo_count | plus: 1
+    endif
+  endfor
+  assign has_summary = false
+  if settings.rating_value != blank
+    assign has_summary = true
+  endif
+-%}
+{%- if has_summary or review_count > 0 or photo_count > 0 -%}
+<section class="sec sec--tail" id="reviews">
+  <div class="sec__in prv">
+    {%- if has_summary -%}
+      <div class="prv__sum">
+        <div class="prv__score-w">
+          <div class="prv__score">{{ settings.rating_value }}</div>
+          <div class="prv__stars" aria-hidden="true">★★★★★</div>
+          {%- if settings.review_count_line != blank -%}<div class="prv__count">{{ settings.review_count_line }}</div>{%- endif -%}
+        </div>
+        {%- if s.bar_5 != blank or s.bar_4 != blank or s.bar_3 != blank or s.bar_2 != blank -%}
+          <div class="prv__bars">
+            {%- for i in (2..5) reversed -%}
+              {%- case i -%}
+                {%- when 5 -%}{%- assign pct = s.bar_5 -%}
+                {%- when 4 -%}{%- assign pct = s.bar_4 -%}
+                {%- when 3 -%}{%- assign pct = s.bar_3 -%}
+                {%- when 2 -%}{%- assign pct = s.bar_2 -%}
+              {%- endcase -%}
+              {%- if pct != blank -%}
+                {%- assign pct_n = pct | plus: 0 -%}
+                <div class="prv__bar"><span>{{ s.bar_label | replace: '{n}', i }}</span><span class="prv__track"><span class="prv__fill" style="width:{{ pct_n }}%"></span></span><span class="prv__pct">{{ pct_n }}%</span></div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if photo_count > 0 -%}
+      <div class="prv__ugc">
+        <div class="prv__ugc-h">{%- if s.ugc_title != blank -%}<div class="eb">{{ s.ugc_title }}</div>{%- endif -%}{%- if s.ugc_tag != blank -%}<span class="prv__tag">{{ s.ugc_tag }}</span>{%- endif -%}</div>
+        <div class="prv__strip" data-ugc>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'photo' and block.settings.image != blank -%}<div class="prv__photo" {{ block.shopify_attributes }}><div class="media" style="border-radius:var(--rb)">{% render 'media', image: block.settings.image, width: 600, sizes: '200px' %}</div></div>{%- endif -%}
+          {%- endfor -%}
+        </div>
+        <div class="prv__arrows" data-ugc-arrows hidden>
+          <button type="button" data-ugc-prev aria-label="{{ 'general.previous' | t }}">←</button>
+          <button type="button" data-ugc-next aria-label="{{ 'general.next' | t }}">→</button>
+        </div>
+      </div>
+    {%- endif -%}
+    {%- if review_count > 0 -%}
+      <div class="prv__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'review' and block.settings.quote != blank -%}
+            <figure class="card prv__card" {{ block.shopify_attributes }}>
+              <div class="prv__ch"><span class="prv__cs" role="img" aria-label="{{ 'general.rating' | t: count: block.settings.stars }}">{%- for i in (1..block.settings.stars) -%}★{%- endfor -%}</span>{%- if s.verified_label != blank -%}<span class="prv__ver">{{ s.verified_label }}</span>{%- endif -%}</div>
+              <blockquote class="prv__q">“{{ block.settings.quote }}”</blockquote>
+              {%- if block.settings.name != blank -%}
+                <figcaption class="prv__by">
+                  <div class="prv__av"><div class="media media--circle">{%- if block.settings.avatar != blank -%}{% render 'media', image: block.settings.avatar, width: 160, sizes: '40px' %}{%- endif -%}</div></div>
+                  <div>{{ block.settings.name }}{%- if block.settings.role != blank -%}<br>{{ block.settings.role }}{%- endif -%}</div>
+                </figcaption>
+              {%- endif -%}
+            </figure>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% stylesheet %}
+.prv{display:flex;flex-direction:column;gap:clamp(28px,3.4vw,48px)}
+.prv__sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(20px,3vw,48px);align-items:center}
+.prv__score-w{display:flex;flex-direction:column;gap:10px}
+.prv__score{font-family:var(--sf);font-size:clamp(64px,9vw,120px);line-height:1;letter-spacing:-.02em}
+.prv__stars{letter-spacing:.14em}
+.prv__count{font-size:var(--sup);color:var(--soft)}
+.prv__bars{display:flex;flex-direction:column;gap:8px}
+.prv__bar{display:grid;grid-template-columns:52px 1fr 44px;gap:12px;align-items:center;font-size:var(--lab);color:var(--soft)}
+.prv__track{height:8px;border-radius:4px;background:var(--si);display:block;position:relative;overflow:hidden}
+.prv__fill{position:absolute;inset:0 auto 0 0;background:var(--gr);border-radius:4px;display:block}
+.prv__pct{text-align:right;font-variant-numeric:tabular-nums}
+.prv__ugc{display:flex;flex-direction:column;gap:14px}
+.prv__ugc-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.prv__tag{font-size:var(--lab);color:var(--soft)}
+.prv__strip{display:flex;gap:clamp(8px,1vw,12px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.prv__strip::-webkit-scrollbar{display:none}
+.prv__photo{position:relative;flex:0 0 calc((100% - 5 * clamp(8px,1vw,12px)) / 6);min-width:150px;aspect-ratio:4/5;border-radius:var(--rb);overflow:hidden;background:var(--si);scroll-snap-align:start}
+.prv__arrows{display:flex;justify-content:flex-end;gap:8px}
+.prv__arrows button{cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:var(--ww);color:var(--gr);font-size:18px}
+.prv__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(268px,100%),1fr));gap:clamp(14px,1.6vw,20px)}
+.prv__card{margin:0;display:flex;flex-direction:column;gap:14px}
+.prv__ch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.prv__cs{font-size:var(--sup);letter-spacing:.1em}
+.prv__ver{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.prv__q{margin:0;font-size:var(--sup);line-height:1.6}
+.prv__by{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:4px;font-size:var(--lab);color:var(--soft);line-height:1.4}
+.prv__av{position:relative;width:40px;height:40px;flex:none}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "bar_5",
+      "label": "Share of 5-star reviews (%)",
+      "default": "",
+      "info": "Only real numbers (e.g. 84). Empty = bar hidden. Shown together with an average rating (Theme settings → Verified content)."
+    },
+    {
+      "type": "text",
+      "id": "bar_4",
+      "label": "Share of 4-star reviews (%)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "bar_3",
+      "label": "Share of 3-star reviews (%)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "bar_2",
+      "label": "Share of 2-star reviews (%)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "bar_label",
+      "label": "Bar label",
+      "default": "{n} star"
+    },
+    {
+      "type": "text",
+      "id": "verified_label",
+      "label": "Label on reviews",
+      "default": "Verified"
+    },
+    {
+      "type": "header",
+      "content": "Community photos"
+    },
+    {
+      "type": "text",
+      "id": "ugc_title",
+      "label": "Title",
+      "default": "From the community"
+    },
+    {
+      "type": "text",
+      "id": "ugc_tag",
+      "label": "Tag line",
+      "default": "Tag @cntdrprotocol"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "default": 5,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role / detail",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Portrait"
+        }
+      ]
+    },
+    {
+      "type": "photo",
+      "name": "Community photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product reviews"
+    }
+  ]
+}
+{% endschema %}

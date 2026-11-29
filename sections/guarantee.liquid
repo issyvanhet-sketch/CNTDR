@@ -1,29 +1,58 @@
 {%- assign s = section.settings -%}
-{%- capture link_url %}{% render 'product-link', product: s.link_product, anchor: s.link_anchor %}{% endcapture -%}
-<section class="sec sec--si">
+{%- assign link_product = s.link_product | default: product -%}
+{%- capture link_url %}{% render 'product-link', product: link_product, anchor: s.link_anchor %}{% endcapture -%}
+<section class="sec sec--si"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="sec__in gu">
-    <div class="sec__head">
+    <div class="{% if section.blocks.size > 0 %}gu__col{% else %}sec__head{% endif %}">
       {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="h2 h2--serif gu__h">{% render 'tokens', text: s.heading %}</h2>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        {%- if s.text != blank -%}<p class="muted gu__text gu__text--sm">{% render 'tokens', text: s.text %}</p>{%- endif -%}
+        {%- if s.fine_print != blank -%}<p class="muted gu__fine">{% render 'tokens', text: s.fine_print %}</p>{%- endif -%}
+        {%- if s.link_label != blank -%}<a class="lnk" href="{{ link_url }}">{{ s.link_label }}</a>{%- endif -%}
+      {%- endif -%}
     </div>
-    <div class="gu__body">
-      {%- if s.text != blank -%}<p class="muted gu__text">{% render 'tokens', text: s.text %}</p>{%- endif -%}
-      {%- if s.link_label != blank -%}<a class="lnk" href="{{ link_url }}">{{ s.link_label }}</a>{%- endif -%}
-    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="gu__tiles">
+        {%- for block in section.blocks -%}
+          <div class="gu__tile" {{ block.shopify_attributes }}><span class="gu__val">{% render 'tokens', text: block.settings.value %}</span><span class="gu__lab">{{ block.settings.label }}</span></div>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="gu__body">
+        {%- if s.text != blank -%}<p class="muted gu__text">{% render 'tokens', text: s.text %}</p>{%- endif -%}
+        {%- if s.fine_print != blank -%}<p class="muted gu__fine">{% render 'tokens', text: s.fine_print %}</p>{%- endif -%}
+        {%- if s.link_label != blank -%}<a class="lnk" href="{{ link_url }}">{{ s.link_label }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
 {% stylesheet %}
 .gu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,3vw,48px);align-items:center}
 .gu__h{max-width:20ch}
+.gu__col{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
 .gu__body{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .gu__text{max-width:48ch}
+.gu__text--sm{font-size:var(--sup);max-width:46ch}
+.gu__fine{margin:0;max-width:52ch;font-size:var(--lab);line-height:1.5}
+.gu__tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px}
+.gu__tile{background:var(--ww);border-radius:var(--rc);padding:20px;display:flex;flex-direction:column;gap:6px}
+.gu__val{font-family:var(--sf);font-size:32px;line-height:1}
+.gu__lab{font-size:var(--lab);color:var(--soft)}
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Guarantee",
   "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
     {
       "type": "text",
       "id": "eyebrow",
@@ -44,6 +73,12 @@
       "default": "Try your first box for at least {min_days} days. Not for you? Email us and we refund it — no return shipping, keep the Welcome Kit."
     },
     {
+      "type": "textarea",
+      "id": "fine_print",
+      "label": "Fine print (optional)",
+      "default": ""
+    },
+    {
       "type": "text",
       "id": "link_label",
       "label": "Link label",
@@ -59,6 +94,26 @@
       "id": "link_anchor",
       "label": "Link anchor on product page",
       "default": "guarantee"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Highlight tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "60"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Days to decide"
+        }
+      ]
     }
   ],
   "presets": [

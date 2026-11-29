@@ -11,7 +11,9 @@
     "language": "Language",
     "payment_methods": "Payment methods",
     "helpful_links": "Helpful links",
-    "rating": "{{ count }} out of 5 stars"
+    "rating": "{{ count }} out of 5 stars",
+    "previous": "Previous",
+    "next": "Next"
   },
   "buttons": {
     "add_to_cart": "Add to cart",
@@ -32,5 +34,10 @@
   "errors": {
     "required": "This field is required.",
     "email": "Please enter a valid email address."
+  },
+  "product": {
+    "sold_out": "Sold out",
+    "show_image": "Show image {{ n }}",
+    "variant": "Option"
   }
 }

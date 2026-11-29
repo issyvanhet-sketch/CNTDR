@@ -1,0 +1,867 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "breadcrumb_home": "Home",
+        "badge": "30 sachets",
+        "glow": true,
+        "eyebrow": "The complete morning protocol",
+        "subtitle": "Morning protocol drink · 30 sachets · Natural citrus",
+        "text": "Your morning stack in one sachet: creatine, electrolytes, caffeine, L-tyrosine, taurine, citicoline and magnesium. Built for focus, energy and performance from the first hour. Natural citrus flavour.",
+        "plans_label": "Choose your plan",
+        "default_plan": "monthly",
+        "due_subscription": "{price} due today",
+        "due_onetime": "{price}, one‑time payment",
+        "cta_subscribe": "Start my protocol, {price}",
+        "cta_onetime": "Add to cart, {price}",
+        "per_sachet_text": "{price} per sachet",
+        "kit_included": "Included with your first subscription delivery",
+        "kit_excluded": "Not included with one‑time purchases",
+        "show_shipping": true,
+        "diy_line": "Building this yourself: {diy} to start. With CNTDR AM: {start}.",
+        "guarantee_trust": "{days}‑day guarantee on your first box",
+        "lab_title": "We test every batch",
+        "lab_link_label": "View lab reports",
+        "kit_title": "Welcome Kit",
+        "kit_text": "Steel shaker, travel tin for 7 sachets and the 30‑day protocol card.",
+        "guarantee_text": "{days}‑day guarantee on your first box — see terms",
+        "guarantee_anchor": "guarantee",
+        "show_payments": true,
+        "show_sticky": true
+      },
+      "blocks": {
+        "check-1": {
+          "type": "check",
+          "settings": {
+            "text": "Sharper focus for your first deep-work block"
+          }
+        },
+        "check-2": {
+          "type": "check",
+          "settings": {
+            "text": "Stronger in short, hard training sessions"
+          }
+        },
+        "check-3": {
+          "type": "check",
+          "settings": {
+            "text": "Less tiredness, more drive — your full daily magnesium"
+          }
+        },
+        "plan-4": {
+          "type": "plan",
+          "settings": {
+            "match": "3-month",
+            "badge": "Best value",
+            "qty": "3 boxes, 90 sachets delivered together",
+            "terms": "Billed and delivered every 90 days",
+            "boxes": 3,
+            "sachets": 90,
+            "unit_label": "per box",
+            "saving_text": "Save {saving} vs buying one‑time",
+            "then_text": "Then {price} every {days} days",
+            "interval_days": 90,
+            "guarantee_text": "{days}‑day guarantee on your first box (1 of 3) — see terms",
+            "sticky_diy": false
+          }
+        },
+        "plan-5": {
+          "type": "plan",
+          "settings": {
+            "match": "monthly",
+            "badge": "",
+            "qty": "1 box, 30 sachets",
+            "terms": "Billed and delivered every 30 days",
+            "boxes": 1,
+            "sachets": 30,
+            "unit_label": "per box",
+            "saving_text": "Save {saving} vs buying one‑time",
+            "then_text": "Then {price} every {days} days",
+            "interval_days": 30,
+            "guarantee_text": "",
+            "sticky_diy": true
+          }
+        },
+        "one_time-6": {
+          "type": "one_time",
+          "settings": {
+            "name": "One‑Time Purchase",
+            "qty": "1 box, 30 sachets",
+            "terms": "No automatic renewal",
+            "sachets": 30,
+            "unit_label": "one‑time",
+            "kit_text": "Welcome Kit not included"
+          }
+        },
+        "detail-7": {
+          "type": "detail",
+          "settings": {
+            "title": "Shipping",
+            "text": "Free shipping to the Netherlands and Belgium. For other countries, shipping is calculated at checkout. {dispatch} {delivery}"
+          }
+        },
+        "detail-8": {
+          "type": "detail",
+          "settings": {
+            "title": "Subscription terms",
+            "text": "{plans} The Welcome Kit comes with your first subscription delivery only."
+          }
+        }
+      },
+      "block_order": [
+        "check-1",
+        "check-2",
+        "check-3",
+        "plan-4",
+        "plan-5",
+        "one_time-6",
+        "detail-7",
+        "detail-8"
+      ]
+    },
+    "trust-bar": {
+      "type": "trust-bar",
+      "settings": {
+        "lab_label": ""
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "30 sachets per box"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "One serving per sachet"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "Monthly, 3‑Month or one‑time"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "text": "Free shipping in NL & BE"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
+    },
+    "benefits": {
+      "type": "benefit-cards",
+      "settings": {
+        "anchor": "benefits",
+        "eyebrow": "What it does",
+        "heading": "What your morning gets",
+        "show_claims": true,
+        "claims_heading": "Backed by EU-approved health claims",
+        "claims": "Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*\nMagnesium contributes to a reduction of tiredness and fatigue.\nMagnesium and potassium contribute to normal muscle function.\nMagnesium contributes to normal psychological function.",
+        "footnote": "*Beneficial effect obtained with a daily intake of 3 g of creatine. CNTDR AM contains 5 g per sachet.",
+        "show_research": true
+      },
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Focus",
+            "tags": "Caffeine, L‑Tyrosine, Citicoline",
+            "text": "Locked in for your first deep-work block. Ingredients studied for attention and working memory."
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Energy",
+            "tags": "Caffeine, Taurine, Magnesium",
+            "text": "Alert without the jitters. Magnesium contributes to a reduction of tiredness and fatigue."
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Performance",
+            "tags": "Creatine, Potassium, Magnesium",
+            "text": "Stronger in short, hard sessions. Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*"
+          }
+        },
+        "benefit-4": {
+          "type": "benefit",
+          "settings": {
+            "title": "Hydration",
+            "tags": "Sodium, Potassium, Magnesium",
+            "text": "Start hydrated, not depleted. Electrolytes to replace what the night took."
+          }
+        }
+      },
+      "block_order": [
+        "benefit-1",
+        "benefit-2",
+        "benefit-3",
+        "benefit-4"
+      ]
+    },
+    "facts": {
+      "type": "product-facts",
+      "settings": {
+        "anchor": "facts",
+        "eyebrow": "Eight actives · full disclosure",
+        "heading": "What’s inside",
+        "badge": "9.2 g per sachet",
+        "table_title": "Per sachet",
+        "table_meta": "9.2 g · 30 per box",
+        "col_active": "Active",
+        "col_amount": "Amount",
+        "col_ri": "% RI",
+        "other": "Other ingredients: natural citrus flavour, malic acid, steviol glycosides. No sugar, no dyes, no maltodextrin. % RI = reference intake for an average adult; — where none is established.",
+        "show_caffeine": true,
+        "show_research": true,
+        "lab_title": "Laboratory testing",
+        "lab_l1": "Laboratory",
+        "lab_l2": "Batch",
+        "lab_l3": "Test date",
+        "lab_link_label": "View lab report",
+        "certs_title": "Certifications",
+        "ing_link_label": "See the research →"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "name": "Creatine Monohydrate",
+            "dose": "5 g",
+            "ri": "—"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g",
+            "ri": "—"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "name": "Taurine",
+            "dose": "1 g",
+            "ri": "—"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "name": "Citicoline (CDP‑Choline)",
+            "dose": "250 mg",
+            "ri": "—"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "name": "Caffeine (anhydrous)",
+            "dose": "100 mg",
+            "ri": "—"
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "name": "Sodium (as citrate)",
+            "dose": "600 mg",
+            "ri": "—"
+          }
+        },
+        "row-7": {
+          "type": "row",
+          "settings": {
+            "name": "Potassium (as citrate)",
+            "dose": "400 mg",
+            "ri": "20%"
+          }
+        },
+        "row-8": {
+          "type": "row",
+          "settings": {
+            "name": "Magnesium (as citrate)",
+            "dose": "375 mg",
+            "ri": "100%"
+          }
+        },
+        "ingredient-9": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Creatine Monohydrate",
+            "dose": "5 g",
+            "text": "The most studied supplement in sports science, at the full research dose. Power for short, hard efforts — and studied for mental performance on short sleep.",
+            "link_url": "/pages/science#creatine"
+          }
+        },
+        "ingredient-10": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g",
+            "text": "The building block for dopamine and noradrenaline. Studied for focus and working memory under pressure.",
+            "link_url": "/pages/science#l-tyrosine"
+          }
+        },
+        "ingredient-11": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Taurine",
+            "dose": "1 g",
+            "text": "Pairs with caffeine for steady energy instead of a spike. Linked to hydration and endurance.",
+            "link_url": "/pages/science#taurine"
+          }
+        },
+        "ingredient-12": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Citicoline",
+            "dose": "250 mg",
+            "text": "A highly bioavailable choline source. Studied for attention and focus across long work blocks.",
+            "link_url": "/pages/science#citicoline"
+          }
+        },
+        "ingredient-13": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Caffeine",
+            "dose": "100 mg",
+            "text": "One coffee's worth, for alertness from the first minute. Paired with taurine and L‑tyrosine to keep it smooth.",
+            "link_url": "/pages/science#caffeine"
+          }
+        },
+        "ingredient-14": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Sodium Citrate",
+            "dose": "600 mg",
+            "text": "Replaces what a night's sleep and your training take out. Hydration from the first glass.",
+            "link_url": "/pages/science#sodium"
+          }
+        },
+        "ingredient-15": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Potassium Citrate",
+            "dose": "400 mg",
+            "text": "Sodium's counterweight. Contributes to normal muscle function.",
+            "link_url": "/pages/science#potassium"
+          }
+        },
+        "ingredient-16": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Magnesium Citrate",
+            "dose": "375 mg · 100% RI",
+            "text": "Contributes to a reduction of tiredness and fatigue and to normal psychological function. Your full daily intake in one sachet.",
+            "link_url": "/pages/science#magnesium"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "row-6",
+        "row-7",
+        "row-8",
+        "ingredient-9",
+        "ingredient-10",
+        "ingredient-11",
+        "ingredient-12",
+        "ingredient-13",
+        "ingredient-14",
+        "ingredient-15",
+        "ingredient-16"
+      ]
+    },
+    "math": {
+      "type": "start-cost",
+      "settings": {
+        "anchor": "math",
+        "eyebrow": "The math",
+        "heading_prefix": "Start for",
+        "heading_connector": "Not",
+        "diy_title": "Building it yourself — 7 separate products",
+        "cntdr_title": "CNTDR AM — everything in one sachet",
+        "cntdr_chip": "1 sachet · 10 seconds",
+        "text": "Seven tubs, four moments a day, and a shelf full of leftovers if it’s not for you. Or one box that does it all — pause or cancel anytime.",
+        "button_label": "Start for {start}",
+        "button_anchor": "buy",
+        "show_source": true
+      },
+      "blocks": {
+        "product-1": {
+          "type": "product",
+          "settings": {
+            "name": "Creatine"
+          }
+        },
+        "product-2": {
+          "type": "product",
+          "settings": {
+            "name": "L‑Tyrosine"
+          }
+        },
+        "product-3": {
+          "type": "product",
+          "settings": {
+            "name": "Taurine"
+          }
+        },
+        "product-4": {
+          "type": "product",
+          "settings": {
+            "name": "Citicoline"
+          }
+        },
+        "product-5": {
+          "type": "product",
+          "settings": {
+            "name": "Caffeine"
+          }
+        },
+        "product-6": {
+          "type": "product",
+          "settings": {
+            "name": "Electrolytes"
+          }
+        },
+        "product-7": {
+          "type": "product",
+          "settings": {
+            "name": "Magnesium"
+          }
+        }
+      },
+      "block_order": [
+        "product-1",
+        "product-2",
+        "product-3",
+        "product-4",
+        "product-5",
+        "product-6",
+        "product-7"
+      ]
+    },
+    "who": {
+      "type": "audience-cards",
+      "settings": {
+        "eyebrow": "Who it’s for",
+        "heading": "Built for people whose first hours decide the day",
+        "founder_quote": "",
+        "founder_name": "",
+        "founder_role": ""
+      },
+      "blocks": {
+        "person-1": {
+          "type": "person",
+          "settings": {
+            "label": "Founders",
+            "title": "Deep work before the inbox opens",
+            "text": "One measured serving to start the working day, without measuring powders at the counter."
+          }
+        },
+        "person-2": {
+          "type": "person",
+          "settings": {
+            "label": "Athletes",
+            "title": "Training is one part of the morning",
+            "text": "A single sachet at the start of the day — hydrated and ready, at home or at the gym."
+          }
+        },
+        "person-3": {
+          "type": "person",
+          "settings": {
+            "label": "Runners",
+            "title": "Out the door before the city wakes",
+            "text": "Hydrated, alert and fuelled for the early miles — without seven products on the counter."
+          }
+        },
+        "person-4": {
+          "type": "person",
+          "settings": {
+            "label": "Professionals",
+            "title": "A routine that travels",
+            "text": "Sachets fit in a bag, so the same morning serving works at home, in the office or on the road."
+          }
+        }
+      },
+      "block_order": [
+        "person-1",
+        "person-2",
+        "person-3",
+        "person-4"
+      ]
+    },
+    "why-sachets": {
+      "type": "comparison-table",
+      "settings": {
+        "eyebrow": "Why sachets",
+        "heading": "Measured once, before it reaches you",
+        "col_1": "",
+        "col_2": "Tub and scoop",
+        "col_3": "CNTDR sachet",
+        "note": "No jars, no scoops, no guessing whether you already took it."
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Each morning",
+            "a": "Scoop, level, repeat",
+            "b": "Tear and pour"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Travelling",
+            "a": "Carry the tub or portion it out",
+            "b": "One sachet in your bag"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Serving size",
+            "a": "Depends on the scoop",
+            "b": "One measured serving"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "What’s left",
+            "a": "Guess from the tub",
+            "b": "Count the sachets"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "how-to": {
+      "type": "steps-grid",
+      "settings": {
+        "eyebrow": "Three steps",
+        "heading": "How to take it",
+        "size": "large"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "label": "01",
+            "title": "Tear the sachet",
+            "text": "One sachet is one measured serving — nothing to weigh or scoop."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "label": "02",
+            "title": "Mix with water",
+            "text": "Add the contents to {ml}water and stir until dissolved. Natural citrus flavour."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "label": "03",
+            "title": "Make it routine",
+            "text": "Drink it as part of your morning. Follow the serving advice on the pack."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ]
+    },
+    "first-30-days": {
+      "type": "steps-grid",
+      "settings": {
+        "eyebrow": "What to expect",
+        "heading": "Your first 30 days",
+        "size": "medium"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "label": "Day 1",
+            "title": "",
+            "text": "First sachet. Alert, hydrated, ritual started."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "label": "Day 7",
+            "title": "",
+            "text": "The routine runs on autopilot. Mornings start faster."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "label": "Day 21",
+            "title": "",
+            "text": "Creatine and magnesium levels built up. This is where it compounds — and the {days}-day guarantee is there if it’s not for you."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "label": "Day 30",
+            "title": "",
+            "text": "Your next box arrives automatically on a subscription. Pause, skip or cancel anytime."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "bar_5": "",
+        "bar_4": "",
+        "bar_3": "",
+        "bar_2": "",
+        "bar_label": "{n} star",
+        "verified_label": "Verified",
+        "ugc_title": "From the community",
+        "ugc_tag": "Tag @cntdrprotocol"
+      }
+    },
+    "guarantee": {
+      "type": "guarantee",
+      "settings": {
+        "anchor": "guarantee",
+        "eyebrow": "Guarantee",
+        "heading": "Try it for {days} days. If your mornings aren’t better, we refund your first box.",
+        "text": "Not for you? Email us and we refund your first box — no return shipping, keep the Welcome Kit.",
+        "fine_print": "* First order only, one box per customer. Use it for at least {min_days} days; claim within {days} days of delivery by email with your order number. On the 3‑Month subscription the guarantee covers one of the three boxes in your first delivery. The Welcome Kit is yours to keep and is not refunded. A claim cancels the subscription. Your statutory EU rights are not affected.",
+        "link_label": "",
+        "link_anchor": "guarantee"
+      },
+      "blocks": {
+        "stat-1": {
+          "type": "stat",
+          "settings": {
+            "value": "{days}",
+            "label": "Days to decide"
+          }
+        },
+        "stat-2": {
+          "type": "stat",
+          "settings": {
+            "value": "0",
+            "label": "Return shipping"
+          }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": {
+            "value": "Keep",
+            "label": "The Welcome Kit"
+          }
+        },
+        "stat-4": {
+          "type": "stat",
+          "settings": {
+            "value": "1 email",
+            "label": "That’s all it takes"
+          }
+        }
+      },
+      "block_order": [
+        "stat-1",
+        "stat-2",
+        "stat-3",
+        "stat-4"
+      ]
+    },
+    "faq": {
+      "type": "faq-preview",
+      "settings": {
+        "anchor": "faq",
+        "heading": "Questions",
+        "open_first": true,
+        "link_label": ""
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "question": "Who is CNTDR AM for?",
+            "answer": "People who want a simple, measured morning routine — founders, athletes and professionals among them. If you are pregnant, breastfeeding, sensitive to caffeine or taking medication, check the ingredients with your doctor first.",
+            "condition": "always"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "question": "Is it suitable for everyone?",
+            "answer": "Contains caffeine (100 mg per sachet). Not recommended for children or pregnant or breastfeeding women. If you are sensitive to caffeine, take medication or have a medical condition, check with your doctor or pharmacist first. Count coffee and tea in your daily caffeine intake.",
+            "condition": "always"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "question": "What will I notice?",
+            "answer": "Most people notice the caffeine and the ritual from day one. Creatine and magnesium build up over consistent daily use — give it at least three weeks.",
+            "condition": "always"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "question": "What does it taste like?",
+            "answer": "Natural citrus. Sweetened with steviol glycosides, no added sugar.",
+            "condition": "always"
+          }
+        },
+        "item-5": {
+          "type": "item",
+          "settings": {
+            "question": "Why sachets instead of a tub?",
+            "answer": "Each sachet is one measured serving, sealed and easy to carry. No scoops, no measuring, and you can always count how many servings are left.",
+            "condition": "always"
+          }
+        },
+        "item-6": {
+          "type": "item",
+          "settings": {
+            "question": "Can I combine it with other supplements?",
+            "answer": "Check the ingredient list against anything else you take, especially products containing caffeine or creatine. If in doubt, ask your doctor or pharmacist.",
+            "condition": "always"
+          }
+        },
+        "item-7": {
+          "type": "item",
+          "settings": {
+            "question": "How do the subscriptions work?",
+            "answer": "Monthly: {monthly} for 30 sachets, billed and delivered every 30 days. 3‑Month: {quarterly} for 90 sachets delivered together, billed and delivered every 90 days. The Welcome Kit comes with your first subscription delivery only. One‑time purchases are {onetime} for 30 sachets, with no renewal and no Welcome Kit.",
+            "condition": "always"
+          }
+        },
+        "item-8": {
+          "type": "item",
+          "settings": {
+            "question": "How do I pause or cancel?",
+            "answer": "Log in to your account and pause, skip or cancel before your next billing date. Or email us and we'll do it for you.",
+            "condition": "always"
+          }
+        },
+        "item-9": {
+          "type": "item",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "{dispatch} {delivery}",
+            "condition": "shipping"
+          }
+        },
+        "item-10": {
+          "type": "item",
+          "settings": {
+            "question": "What does the 60‑day guarantee cover?",
+            "answer": "Your first order, one box per customer — on the 3‑Month subscription, that is one of the three boxes in your first delivery. Use it for at least {min_days} days, then email us with your order number within {days} days of delivery and we refund that box. No return shipping. The Welcome Kit is yours to keep. Claiming a refund also cancels your subscription.",
+            "condition": "always"
+          }
+        },
+        "item-11": {
+          "type": "item",
+          "settings": {
+            "question": "How is it tested?",
+            "answer": "Batch {lab_batch} was tested by {lab_name} on {lab_date}.",
+            "condition": "lab"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4",
+        "item-5",
+        "item-6",
+        "item-7",
+        "item-8",
+        "item-9",
+        "item-10",
+        "item-11"
+      ]
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "One protocol. No excuses.",
+        "heading": "Own tomorrow morning",
+        "text": "{start} to start. Not {diy}. Pause or cancel anytime.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy",
+        "note": "{shipping}",
+        "link_label": "Change plan",
+        "link_anchor": "buy"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Launch updates and protocol notes",
+        "discount_text": "Get {discount}% off your first order",
+        "email_label": "Email address",
+        "placeholder": "Email address",
+        "button_label": "Join",
+        "note": "Unsubscribe anytime.",
+        "success": "Thanks — you’re on the list.",
+        "error": "Please enter a valid email address."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "trust-bar",
+    "benefits",
+    "facts",
+    "math",
+    "who",
+    "why-sachets",
+    "how-to",
+    "first-30-days",
+    "reviews",
+    "guarantee",
+    "faq",
+    "cta",
+    "newsletter"
+  ]
+}

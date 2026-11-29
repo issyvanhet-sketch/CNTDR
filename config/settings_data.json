@@ -48,6 +48,12 @@
     "water_ml": "",
     "founder_names": "",
     "founder_story": "",
-    "newsletter_discount": ""
+    "newsletter_discount": "",
+    "lab_report_url": "",
+    "rating_value": "",
+    "review_count_line": "",
+    "dispatch_line": "",
+    "delivery_days": "",
+    "delivery_text": "Delivery in NL & BE usually takes {delivery_days} working days."
   }
 }

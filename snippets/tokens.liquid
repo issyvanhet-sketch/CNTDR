@@ -1,7 +1,7 @@
 {%- comment -%}
   Replaces price/marketing tokens in a text with values from Theme settings.
   Usage: {% capture t %}{% render 'tokens', text: block.settings.text %}{% endcapture %}
-  Tokens: {monthly} {quarterly} {onetime} {start} {diy} {per_box} {days} {min_days} {date} {discount} {ml}
+  Tokens: {monthly} {quarterly} {onetime} {start} {diy} {per_box} {days} {min_days} {date} {discount} {ml} {shipping} {dispatch} {delivery} {lab_name} {lab_batch} {lab_date}
   Marketing text only — product and cart pages use variant / selling plan prices.
 {%- endcomment -%}
 {%- liquid
@@ -49,6 +49,27 @@
       assign out = out | replace: '{per_box}', p
     endif
     assign out = out | replace: '{days}', settings.guarantee_days | replace: '{min_days}', settings.guarantee_min_use_days | replace: '{date}', settings.start_price_date | replace: '{discount}', settings.newsletter_discount
+    assign out = out | replace: '{lab_name}', settings.lab_name | replace: '{lab_batch}', settings.lab_batch | replace: '{lab_date}', settings.lab_date
+    if out contains '{shipping}'
+      capture p
+        render 'shipping-line'
+      endcapture
+      assign out = out | replace: '{shipping}', p
+    endif
+    if out contains '{dispatch}'
+      assign p = ''
+      if settings.dispatch_line != blank
+        assign p = settings.dispatch_line | append: '.'
+      endif
+      assign out = out | replace: '{dispatch}', p
+    endif
+    if out contains '{delivery}'
+      assign p = ''
+      if settings.delivery_days != blank and settings.delivery_text != blank
+        assign p = settings.delivery_text | replace: '{delivery_days}', settings.delivery_days
+      endif
+      assign out = out | replace: '{delivery}', p
+    endif
     if out contains '{ml}'
       if settings.water_ml != blank
         assign ml_text = settings.water_ml | append: ' ml of '

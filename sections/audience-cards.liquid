@@ -1,0 +1,165 @@
+{%- assign s = section.settings -%}
+{%- assign founder_line = '' -%}
+{%- if s.founder_name != blank and s.founder_role != blank -%}{%- assign founder_line = s.founder_name | append: ' · ' | append: s.founder_role -%}
+{%- elsif s.founder_name != blank -%}{%- assign founder_line = s.founder_name -%}
+{%- elsif s.founder_role != blank -%}{%- assign founder_line = s.founder_role -%}{%- endif -%}
+<section class="sec sec--tail">
+  <div class="sec__in ac">
+    <div class="sec__head">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2 ac__h">{{ s.heading }}</h2>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="ac__grid">
+        {%- for block in section.blocks -%}
+          <div class="ac__card" {{ block.shopify_attributes }}>
+            <div class="ac__img"><div class="media">{% render 'media', image: block.settings.image, width: 800, sizes: '(min-width: 1020px) 25vw, (min-width: 768px) 50vw, 100vw' %}</div></div>
+            {%- if block.settings.label != blank -%}<div class="eb">{{ block.settings.label }}</div>{%- endif -%}
+            {%- if block.settings.title != blank -%}<h3 class="ac__t">{{ block.settings.title }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p class="ac__p">{{ block.settings.text }}</p>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if s.founder_quote != blank -%}
+      <div class="ac__founder">
+        <div class="ac__fimg"><div class="media media--circle">{% if s.founder_image != blank %}{% render 'media', image: s.founder_image, width: 200, sizes: '72px' %}{% endif %}</div></div>
+        <div>
+          <p class="ac__q">“{{ s.founder_quote }}”</p>
+          {%- if founder_line != blank -%}<div class="ac__by">{{ founder_line }}</div>{%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.ac{display:flex;flex-direction:column;gap:clamp(28px,3.4vw,44px)}
+.ac__h{max-width:22ch}
+.ac__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(14px,2vw,28px)}
+.ac__card{display:flex;flex-direction:column;gap:14px}
+.ac__img{position:relative;aspect-ratio:4/3}
+.ac__t{font-size:var(--h4);line-height:1.25}
+.ac__p{margin:0;font-size:var(--sup);color:var(--soft)}
+.ac__founder{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;border-top:1px solid var(--hair);padding-top:clamp(20px,2.4vw,32px)}
+.ac__fimg{position:relative;width:72px;height:72px}
+.ac__q{margin:0;font-family:var(--sf);font-size:clamp(24px,2.6vw,34px);line-height:1.2;max-width:40ch}
+.ac__by{margin-top:10px;font-size:var(--lab);color:var(--soft)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Audience cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Who it’s for"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built for people whose first hours decide the day"
+    },
+    {
+      "type": "header",
+      "content": "Founder quote (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "founder_image",
+      "label": "Portrait"
+    },
+    {
+      "type": "textarea",
+      "id": "founder_quote",
+      "label": "Quote",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "founder_name",
+      "label": "Name",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "founder_role",
+      "label": "Role",
+      "default": ""
+    }
+  ],
+  "blocks": [
+    {
+      "type": "person",
+      "name": "Audience card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Founders"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Deep work before the inbox opens"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "One measured serving to start the working day, without measuring powders at the counter."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Audience cards",
+      "blocks": [
+        {
+          "type": "person",
+          "settings": {
+            "label": "Founders",
+            "title": "Deep work before the inbox opens",
+            "text": "One measured serving to start the working day, without measuring powders at the counter."
+          }
+        },
+        {
+          "type": "person",
+          "settings": {
+            "label": "Athletes",
+            "title": "Training is one part of the morning",
+            "text": "A single sachet at the start of the day — hydrated and ready, at home or at the gym."
+          }
+        },
+        {
+          "type": "person",
+          "settings": {
+            "label": "Runners",
+            "title": "Out the door before the city wakes",
+            "text": "Hydrated, alert and fuelled for the early miles — without seven products on the counter."
+          }
+        },
+        {
+          "type": "person",
+          "settings": {
+            "label": "Professionals",
+            "title": "A routine that travels",
+            "text": "Sachets fit in a bag, so the same morning serving works at home, in the office or on the road."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
