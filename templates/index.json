@@ -11,7 +11,8 @@
         "primary_anchor": "buy",
         "secondary_label": "See what’s inside",
         "secondary_anchor": "ingredients",
-        "note": "For founders, athletes, runners and everyone who starts early with a plan."
+        "note": "For founders, athletes, runners and everyone who starts early with a plan.",
+        "primary_product": "cntdr-am"
       },
       "blocks": {
         "check-1": {
@@ -214,7 +215,8 @@
         "text": "Seven tubs, four moments a day, and a shelf full of leftovers if it’s not for you. Or one box that does it all — pause or cancel anytime.",
         "button_label": "Start the protocol",
         "button_anchor": "buy",
-        "show_source": true
+        "show_source": true,
+        "button_product": "cntdr-am"
       },
       "blocks": {
         "product-1": {
@@ -282,7 +284,8 @@
         "link_1_label": "Full formula →",
         "link_1_anchor": "facts",
         "link_2_label": "The research →",
-        "link_2_url": "/pages/science"
+        "link_2_url": "/pages/science",
+        "link_1_product": "cntdr-am"
       },
       "blocks": {
         "ingredient-1": {
@@ -439,7 +442,8 @@
         "button_label": "Choose your plan",
         "button_anchor": "buy",
         "note_1": "Pause or cancel anytime",
-        "note_2": "Welcome Kit not included with one‑time purchases"
+        "note_2": "Welcome Kit not included with one‑time purchases",
+        "button_product": "cntdr-am"
       },
       "blocks": {
         "item-1": {
@@ -551,7 +555,8 @@
         "eyebrow": "Founding members",
         "text": "We’re launching with a small group of founding members. Their honest reviews will appear here.",
         "button_label": "Become a founding member",
-        "button_anchor": ""
+        "button_anchor": "",
+        "button_product": "cntdr-am"
       }
     },
     "guarantee": {
@@ -563,7 +568,8 @@
         "text": "Try your first box for at least {min_days} days. Not for you? Email us and we refund it — no return shipping, keep the Welcome Kit.",
         "fine_print": "",
         "link_label": "See terms",
-        "link_anchor": "guarantee"
+        "link_anchor": "guarantee",
+        "link_product": "cntdr-am"
       }
     },
     "faq": {
@@ -639,7 +645,9 @@
         "button_anchor": "buy",
         "note": "",
         "link_label": "{days}‑day guarantee on your first box — see terms",
-        "link_anchor": "guarantee"
+        "link_anchor": "guarantee",
+        "button_product": "cntdr-am",
+        "link_product": "cntdr-am"
       }
     }
   },

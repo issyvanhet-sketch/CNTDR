@@ -387,7 +387,8 @@
         "text": "Every active is backed by research. 14 sources, 4 EU-approved claims.",
         "button_label": "Explore the science →",
         "button_anchor": "buy",
-        "button_url": "/pages/science"
+        "button_url": "/pages/science",
+        "button_product": "cntdr-am"
       }
     },
     "cta": {
@@ -400,7 +401,9 @@
         "button_anchor": "buy",
         "note": "",
         "link_label": "{days}‑day guarantee on your first box — see terms",
-        "link_anchor": "guarantee"
+        "link_anchor": "guarantee",
+        "button_product": "cntdr-am",
+        "link_product": "cntdr-am"
       }
     },
     "newsletter": {

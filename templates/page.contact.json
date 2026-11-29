@@ -154,7 +154,8 @@
         "button_anchor": "buy",
         "subtext": "",
         "subtext_fallback": "",
-        "button_source": "partnerships"
+        "button_source": "partnerships",
+        "button_product": "cntdr-am"
       }
     },
     "cta": {
@@ -167,7 +168,9 @@
         "button_anchor": "buy",
         "note": "",
         "link_label": "",
-        "link_anchor": "guarantee"
+        "link_anchor": "guarantee",
+        "button_product": "cntdr-am",
+        "link_product": "cntdr-am"
       }
     },
     "newsletter": {

@@ -5,10 +5,23 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "message-1": { "type": "message", "settings": { "text": "Free shipping in NL & BE" } },
-        "message-2": { "type": "message", "settings": { "text": "Welcome Kit with your first subscription delivery" } }
+        "message-1": {
+          "type": "message",
+          "settings": {
+            "text": "Free shipping in NL & BE"
+          }
+        },
+        "message-2": {
+          "type": "message",
+          "settings": {
+            "text": "Welcome Kit with your first subscription delivery"
+          }
+        }
       },
-      "block_order": ["message-1", "message-2"],
+      "block_order": [
+        "message-1",
+        "message-2"
+      ],
       "settings": {}
     },
     "header": {
@@ -21,9 +34,13 @@
         "cta_label": "Shop CNTDR AM",
         "show_language_switcher": true,
         "show_cart": true,
-        "sticky": true
+        "sticky": true,
+        "shop_product": "cntdr-am"
       }
     }
   },
-  "order": ["announcement-bar", "header"]
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
 }

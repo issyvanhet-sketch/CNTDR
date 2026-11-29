@@ -606,7 +606,8 @@
       "settings": {
         "text": "Eight researched actives. One sachet.",
         "button_label": "Start the protocol",
-        "button_anchor": "buy"
+        "button_anchor": "buy",
+        "button_product": "cntdr-am"
       }
     },
     "approved": {
@@ -709,7 +710,8 @@
         "text": "Seven tubs, four moments a day, and a shelf full of leftovers if it’s not for you. Or one box that does it all — pause or cancel anytime.",
         "button_label": "Start the protocol",
         "button_anchor": "buy",
-        "show_source": true
+        "show_source": true,
+        "button_product": "cntdr-am"
       },
       "blocks": {
         "product-1": {
@@ -819,7 +821,9 @@
         "button_anchor": "buy",
         "note": "",
         "link_label": "{days}‑day guarantee on your first box — see terms",
-        "link_anchor": "guarantee"
+        "link_anchor": "guarantee",
+        "button_product": "cntdr-am",
+        "link_product": "cntdr-am"
       }
     },
     "newsletter": {

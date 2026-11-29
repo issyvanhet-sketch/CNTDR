@@ -404,7 +404,8 @@
         "text": "Seven tubs, four moments a day, and a shelf full of leftovers if it’s not for you. Or one box that does it all — pause or cancel anytime.",
         "button_label": "Start for {start}",
         "button_anchor": "buy",
-        "show_source": true
+        "show_source": true,
+        "button_product": "cntdr-am"
       },
       "blocks": {
         "product-1": {
@@ -670,7 +671,8 @@
         "text": "Not for you? Email us and we refund your first box — no return shipping, keep the Welcome Kit.",
         "fine_print": "* First order only, one box per customer. Use it for at least {min_days} days; claim within {days} days of delivery by email with your order number. On the 3‑Month subscription the guarantee covers one of the three boxes in your first delivery. The Welcome Kit is yours to keep and is not refunded. A claim cancels the subscription. Your statutory EU rights are not affected.",
         "link_label": "",
-        "link_anchor": "guarantee"
+        "link_anchor": "guarantee",
+        "link_product": "cntdr-am"
       },
       "blocks": {
         "stat-1": {
@@ -831,7 +833,9 @@
         "button_anchor": "buy",
         "note": "{shipping}",
         "link_label": "Change plan",
-        "link_anchor": "buy"
+        "link_anchor": "buy",
+        "button_product": "cntdr-am",
+        "link_product": "cntdr-am"
       }
     },
     "newsletter": {

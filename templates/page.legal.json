@@ -23,7 +23,8 @@
         "cta_label": "Start the protocol",
         "cta_anchor": "buy",
         "contact_url": "/pages/contact",
-        "faq_url": "/pages/faq"
+        "faq_url": "/pages/faq",
+        "cta_product": "cntdr-am"
       },
       "blocks": {
         "link-1": {

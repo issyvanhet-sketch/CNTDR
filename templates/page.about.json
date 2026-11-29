@@ -200,7 +200,9 @@
         "button_anchor": "buy",
         "note": "",
         "link_label": "{days}‑day guarantee on your first box — see terms",
-        "link_anchor": "guarantee"
+        "link_anchor": "guarantee",
+        "button_product": "cntdr-am",
+        "link_product": "cntdr-am"
       }
     },
     "newsletter": {

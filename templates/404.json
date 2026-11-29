@@ -3,12 +3,41 @@
     "main": {
       "type": "main-404",
       "blocks": {
-        "link-science": { "type": "link", "settings": { "label": "Science", "link": "/pages/science" } },
-        "link-quality": { "type": "link", "settings": { "label": "Quality", "link": "/pages/quality" } },
-        "link-faq": { "type": "link", "settings": { "label": "FAQ", "link": "/pages/faq" } },
-        "link-contact": { "type": "link", "settings": { "label": "Contact", "link": "/pages/contact" } }
+        "link-science": {
+          "type": "link",
+          "settings": {
+            "label": "Science",
+            "link": "/pages/science"
+          }
+        },
+        "link-quality": {
+          "type": "link",
+          "settings": {
+            "label": "Quality",
+            "link": "/pages/quality"
+          }
+        },
+        "link-faq": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "link": "/pages/faq"
+          }
+        },
+        "link-contact": {
+          "type": "link",
+          "settings": {
+            "label": "Contact",
+            "link": "/pages/contact"
+          }
+        }
       },
-      "block_order": ["link-science", "link-quality", "link-faq", "link-contact"],
+      "block_order": [
+        "link-science",
+        "link-quality",
+        "link-faq",
+        "link-contact"
+      ],
       "settings": {
         "eyebrow": "Error 404",
         "code": "404",
@@ -16,9 +45,12 @@
         "text": "The page you're looking for doesn't exist or has moved. Your morning doesn't have to.",
         "primary_label": "Back to home",
         "primary_link": "/",
-        "secondary_label": "Shop CNTDR AM"
+        "secondary_label": "Shop CNTDR AM",
+        "shop_product": "cntdr-am"
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

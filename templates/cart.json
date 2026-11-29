@@ -44,7 +44,9 @@
         "empty_button": "Start the protocol",
         "empty_anchor": "buy",
         "empty_link_label": "How it works",
-        "empty_link_anchor": "routine"
+        "empty_link_anchor": "routine",
+        "plan_product": "cntdr-am",
+        "empty_product": "cntdr-am"
       },
       "blocks": {
         "trust-1": {

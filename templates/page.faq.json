@@ -124,7 +124,8 @@
             "note": "*Beneficial effect obtained with a daily intake of 3 g of creatine. CNTDR AM contains 5 g per sachet.",
             "condition": "always",
             "open": false,
-            "link_url": "/pages/science"
+            "link_url": "/pages/science",
+            "link_product": "cntdr-am"
           }
         },
         "question-11": {
@@ -138,7 +139,8 @@
             "link_anchor": "facts",
             "note": "",
             "condition": "always",
-            "open": false
+            "open": false,
+            "link_product": "cntdr-am"
           }
         },
         "question-12": {
@@ -335,7 +337,8 @@
             "note": "",
             "condition": "always",
             "open": false,
-            "link_url": "/policies/refund-policy"
+            "link_url": "/policies/refund-policy",
+            "link_product": "cntdr-am"
           }
         },
         "question-26": {
@@ -378,7 +381,8 @@
             "note": "",
             "condition": "lab_policy_on",
             "open": false,
-            "link_url": "/pages/quality"
+            "link_url": "/pages/quality",
+            "link_product": "cntdr-am"
           }
         },
         "question-29": {
@@ -393,7 +397,8 @@
             "note": "",
             "condition": "lab_policy_off",
             "open": false,
-            "link_url": "/pages/quality"
+            "link_url": "/pages/quality",
+            "link_product": "cntdr-am"
           }
         },
         "question-30": {
@@ -408,7 +413,8 @@
             "note": "",
             "condition": "made_set",
             "open": false,
-            "link_url": "/pages/quality"
+            "link_url": "/pages/quality",
+            "link_product": "cntdr-am"
           }
         }
       },
@@ -454,7 +460,8 @@
         "subtext": "We usually reply within {response_time}.",
         "subtext_fallback": "We reply as fast as we can.",
         "button_source": "custom",
-        "button_url": "/pages/contact"
+        "button_url": "/pages/contact",
+        "button_product": "cntdr-am"
       }
     },
     "cta": {
@@ -467,7 +474,9 @@
         "button_anchor": "buy",
         "note": "",
         "link_label": "{days}‑day guarantee on your first box — see terms",
-        "link_anchor": "guarantee"
+        "link_anchor": "guarantee",
+        "button_product": "cntdr-am",
+        "link_product": "cntdr-am"
       }
     },
     "newsletter": {
