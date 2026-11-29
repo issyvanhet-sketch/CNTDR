@@ -1,0 +1,67 @@
+{%- comment -%}
+  Outputs 'true' when the condition matches the Theme settings → Verified content, otherwise nothing.
+  Usage: {% capture ok %}{% render 'verified-condition', key: block.settings.condition %}{% endcapture %}{% if ok != blank %}…{% endif %}
+  Keys: always, made_both, made_only, standard_only, made_none, standard_set, lab_named, lab_confirmed, lab_none, lab_no_standard, nothing_verified
+{%- endcomment -%}
+{%- liquid
+  assign has_made = false
+  if settings.made_in != blank
+    assign has_made = true
+  endif
+  assign has_std = false
+  if settings.manufacturing_standard != blank
+    assign has_std = true
+  endif
+  assign has_lab = false
+  if settings.lab_name != blank
+    assign has_lab = true
+  endif
+  assign lab_ok = has_lab
+  if settings.lab_policy_confirmed
+    assign lab_ok = true
+  endif
+  assign ok = false
+  case key
+    when 'made_both'
+      if has_made and has_std
+        assign ok = true
+      endif
+    when 'made_only'
+      if has_made and has_std == false
+        assign ok = true
+      endif
+    when 'standard_only'
+      if has_std and has_made == false
+        assign ok = true
+      endif
+    when 'made_none'
+      if has_made == false and has_std == false
+        assign ok = true
+      endif
+    when 'standard_set'
+      assign ok = has_std
+    when 'lab_named'
+      assign ok = has_lab
+    when 'lab_confirmed'
+      if settings.lab_policy_confirmed and has_lab == false
+        assign ok = true
+      endif
+    when 'lab_none'
+      if lab_ok == false
+        assign ok = true
+      endif
+    when 'lab_no_standard'
+      if has_lab and has_std == false
+        assign ok = true
+      endif
+    when 'nothing_verified'
+      if has_lab == false and has_std == false
+        assign ok = true
+      endif
+    else
+      assign ok = true
+  endcase
+  if ok
+    echo 'true'
+  endif
+-%}

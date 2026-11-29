@@ -8,11 +8,15 @@
     {%- if section.blocks.size > 0 -%}
       <div class="sg__grid">
         {%- for block in section.blocks -%}
+          {%- capture ok %}{% render 'verified-condition', key: block.settings.condition %}{% endcapture -%}
+          {%- if ok != blank -%}
           <div class="sg__step" {{ block.shopify_attributes }}>
             {%- if block.settings.label != blank -%}<div class="sg__n sg__n--{{ s.size }}">{{ block.settings.label }}</div>{%- endif -%}
             {%- if block.settings.title != blank -%}<h3 class="sg__t">{{ block.settings.title }}</h3>{%- endif -%}
             {%- if block.settings.text != blank -%}<p class="sg__p">{% render 'tokens', text: block.settings.text %}</p>{%- endif -%}
+            {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}<a class="lnk sg__lk" href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>{%- endif -%}
           </div>
+          {%- endif -%}
         {%- endfor -%}
       </div>
     {%- endif -%}
@@ -28,6 +32,7 @@
 .sg__n--medium{font-size:clamp(34px,4vw,52px)}
 .sg__t{font-size:var(--h4)}
 .sg__p{margin:0;font-size:var(--sup);color:var(--soft)}
+.sg__lk{align-self:flex-start}
 {% endstylesheet %}
 
 {% schema %}
@@ -85,7 +90,70 @@
           "id": "text",
           "label": "Text",
           "default": "One sachet is one measured serving — nothing to weigh or scoop.",
-          "info": "Tokens: {ml} {days} {min_days} {monthly} {quarterly} {onetime}"
+          "info": "Tokens: {ml} {days} {min_days} {monthly} {quarterly} {onetime} {made_place} {standard} {lab_name}"
+        },
+        {
+          "type": "select",
+          "id": "condition",
+          "label": "Show when",
+          "default": "always",
+          "options": [
+            {
+              "value": "always",
+              "label": "Always"
+            },
+            {
+              "value": "made_both",
+              "label": "Made-in and standard are set"
+            },
+            {
+              "value": "made_only",
+              "label": "Only made-in is set"
+            },
+            {
+              "value": "standard_only",
+              "label": "Only standard is set"
+            },
+            {
+              "value": "made_none",
+              "label": "Neither made-in nor standard is set"
+            },
+            {
+              "value": "standard_set",
+              "label": "Standard is set"
+            },
+            {
+              "value": "lab_named",
+              "label": "Lab name is set"
+            },
+            {
+              "value": "lab_confirmed",
+              "label": "Lab policy confirmed, no lab name"
+            },
+            {
+              "value": "lab_none",
+              "label": "No lab name, policy not confirmed"
+            },
+            {
+              "value": "lab_no_standard",
+              "label": "Lab name set, no standard"
+            },
+            {
+              "value": "nothing_verified",
+              "label": "No lab name and no standard"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": ""
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
         }
       ]
     }

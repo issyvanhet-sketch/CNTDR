@@ -48,3 +48,18 @@ Set in Shopify admin:
 - Plan type is detected by the plan name (settings "monthly" / "3-month"). The "€175" line shows only for monthly, "{per_box} per box — the lowest price per morning." only for 3-month. These lines and the upgrade offers are marketing text (tokens from Theme settings).
 - Upgrade buttons link to the product page (they do not change the cart).
 - Empty cart: button goes to the product picked in "Empty cart → Button product".
+
+## Round 5 – Science & Quality (templates/page.science.json, templates/page.quality.json)
+Create two pages in Shopify admin → Online Store → Pages: "Science" (handle `science`, template `page.science`) and "Quality & Lab Reports" (handle `quality`, template `page.quality`). The page content itself stays empty; everything is in the theme editor.
+
+Science: page-hero, science-strip (sticky formula chips), science-goals, science-ingredients, link-strip, science-claims, info-cards ×2, start-cost, cta-banner, newsletter.
+- Ingredients and sources are blocks of one section. A *Source* block belongs to one or more ingredients through "Ingredient keys" (e.g. `sodium, potassium`). Empty link = text only. Goal keys on an ingredient must match the Goal key of a goal card. The formula strip has its own blocks (name, dose, key).
+- `assets/science.js` only adds the goal filter and opens an ingredient from the strip / URL hash. Without JS all ingredients stay available as accordions.
+- The four EU claims are blocks of science-claims; paste them exactly as authorised.
+- Stat numbers in the hero (8 / 4 / 14) are plain text, update them if you add or remove ingredients, claims or sources.
+
+Quality: page-hero, info-cards (pillars), quality-tests, info-cards (brands, disabled), lab-report, steps-grid (process), chip-list, link-strip, cta-banner, newsletter.
+- Nothing is invented. Lab, batch, test date, made-in and standard come from Theme settings → Verified content; the lab report is Theme settings → Lab report URL (PDF). Empty = hidden.
+- Cards and steps have a "Show when" setting that depends on those theme settings (see snippets/verified-condition.liquid); step 03 (Tested / Consistent) follows `lab_policy_confirmed` and the lab name.
+- Quality tests are hidden until you tick "Confirmed" on a test block. The brands section (Creapure, Cognizin) is disabled until you have confirmed you use them.
+- Extra tokens: `{made_in} {made_place} {standard}`.

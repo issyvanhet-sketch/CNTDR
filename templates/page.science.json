@@ -1,0 +1,852 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Science",
+        "heading": "Eight actives. Zero guesswork.",
+        "text": "Every ingredient in CNTDR AM is chosen for what it does to your focus, energy and performance — backed by peer-reviewed research and EU-approved health claims. Read every source yourself.",
+        "text_lab": "",
+        "show_made_in": false,
+        "show_standard": false
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "num": "01",
+            "text": "Pick an ingredient"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "num": "02",
+            "text": "See what it does"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "num": "03",
+            "text": "Read the proof"
+          }
+        },
+        "stat-4": {
+          "type": "stat",
+          "settings": {
+            "value": "8",
+            "label": "Researched actives",
+            "highlight": false
+          }
+        },
+        "stat-5": {
+          "type": "stat",
+          "settings": {
+            "value": "4",
+            "label": "EU-approved health claims",
+            "highlight": true
+          }
+        },
+        "stat-6": {
+          "type": "stat",
+          "settings": {
+            "value": "14",
+            "label": "Scientific sources",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "stat-4",
+        "stat-5",
+        "stat-6"
+      ]
+    },
+    "formula-strip": {
+      "type": "science-strip",
+      "settings": {
+        "aria": "Ingredients"
+      },
+      "blocks": {
+        "chip-1": {
+          "type": "chip",
+          "settings": {
+            "name": "Creatine Monohydrate",
+            "dose": "5 g",
+            "anchor": "creatine"
+          }
+        },
+        "chip-2": {
+          "type": "chip",
+          "settings": {
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g",
+            "anchor": "l-tyrosine"
+          }
+        },
+        "chip-3": {
+          "type": "chip",
+          "settings": {
+            "name": "Taurine",
+            "dose": "1 g",
+            "anchor": "taurine"
+          }
+        },
+        "chip-4": {
+          "type": "chip",
+          "settings": {
+            "name": "Citicoline",
+            "dose": "250 mg",
+            "anchor": "citicoline"
+          }
+        },
+        "chip-5": {
+          "type": "chip",
+          "settings": {
+            "name": "Caffeine",
+            "dose": "100 mg",
+            "anchor": "caffeine"
+          }
+        },
+        "chip-6": {
+          "type": "chip",
+          "settings": {
+            "name": "Sodium",
+            "dose": "600 mg",
+            "anchor": "sodium"
+          }
+        },
+        "chip-7": {
+          "type": "chip",
+          "settings": {
+            "name": "Potassium",
+            "dose": "400 mg",
+            "anchor": "potassium"
+          }
+        },
+        "chip-8": {
+          "type": "chip",
+          "settings": {
+            "name": "Magnesium",
+            "dose": "375 mg",
+            "anchor": "magnesium"
+          }
+        }
+      },
+      "block_order": [
+        "chip-1",
+        "chip-2",
+        "chip-3",
+        "chip-4",
+        "chip-5",
+        "chip-6",
+        "chip-7",
+        "chip-8"
+      ]
+    },
+    "goals": {
+      "type": "science-goals",
+      "settings": {
+        "anchor": "goals",
+        "eyebrow": "What it does",
+        "heading": "What your morning gets",
+        "all_label": "All",
+        "filter_hint": "Pick a goal to filter the ingredients below.",
+        "footnote": "*Beneficial effect obtained with a daily intake of 3 g of creatine. CNTDR AM contains 5 g per sachet."
+      },
+      "blocks": {
+        "goal-1": {
+          "type": "goal",
+          "settings": {
+            "key": "focus",
+            "title": "Focus",
+            "chips": "Caffeine, L‑Tyrosine, Citicoline, Creatine",
+            "text": "Sharper, longer. Ingredients shown to support attention, working memory and mental performance under pressure."
+          }
+        },
+        "goal-2": {
+          "type": "goal",
+          "settings": {
+            "key": "energy",
+            "title": "Energy",
+            "chips": "Caffeine, Taurine, Magnesium",
+            "text": "Alert from the first minute, steady into the afternoon. Magnesium contributes to a reduction of tiredness and fatigue."
+          }
+        },
+        "goal-3": {
+          "type": "goal",
+          "settings": {
+            "key": "performance",
+            "title": "Performance",
+            "chips": "Creatine, Taurine, Potassium, Magnesium",
+            "text": "Stronger in short, hard sessions and longer endurance. Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*"
+          }
+        },
+        "goal-4": {
+          "type": "goal",
+          "settings": {
+            "key": "hydration",
+            "title": "Hydration",
+            "chips": "Sodium, Potassium, Magnesium",
+            "text": "Start hydrated, not depleted. The electrolytes your morning needs, in one glass."
+          }
+        },
+        "legend-5": {
+          "type": "legend",
+          "settings": {
+            "text": "EU-approved claim",
+            "eu": true
+          }
+        },
+        "legend-6": {
+          "type": "legend",
+          "settings": {
+            "text": "Position stand",
+            "eu": false
+          }
+        },
+        "legend-7": {
+          "type": "legend",
+          "settings": {
+            "text": "Meta-analysis",
+            "eu": false
+          }
+        },
+        "legend-8": {
+          "type": "legend",
+          "settings": {
+            "text": "Systematic review",
+            "eu": false
+          }
+        },
+        "legend-9": {
+          "type": "legend",
+          "settings": {
+            "text": "Clinical trial",
+            "eu": false
+          }
+        }
+      },
+      "block_order": [
+        "goal-1",
+        "goal-2",
+        "goal-3",
+        "goal-4",
+        "legend-5",
+        "legend-6",
+        "legend-7",
+        "legend-8",
+        "legend-9"
+      ]
+    },
+    "ingredients": {
+      "type": "science-ingredients",
+      "settings": {
+        "anchor": "ingredients",
+        "eyebrow": "The proof",
+        "heading": "Eight ingredients. Every one earns its place.",
+        "why_label": "Why it’s in the protocol",
+        "study_link_label": "Read the study →",
+        "reg_label": "Listed in the EU register of health claims →",
+        "show_caffeine": true
+      },
+      "blocks": {
+        "ingredient-1": {
+          "type": "ingredient",
+          "settings": {
+            "key": "creatine",
+            "name": "Creatine Monohydrate",
+            "dose": "5 g",
+            "hl_chip": "167% of EU-claim dose",
+            "goals": "focus, performance",
+            "goal_chips": "Performance, Focus",
+            "hl": "#1",
+            "hl_label": "The most researched sports supplement in the world",
+            "why": "Power for your body and fuel for your brain — dosed well above the EU-claim threshold.",
+            "chips": "5 g — 167% of the EU-claim dose, Body + brain, Builds up daily",
+            "warn": false,
+            "open": true
+          }
+        },
+        "ingredient-2": {
+          "type": "ingredient",
+          "settings": {
+            "key": "l-tyrosine",
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g",
+            "hl_chip": "Pressure-proof",
+            "goals": "focus",
+            "goal_chips": "Focus",
+            "hl": "Pressure-proof",
+            "hl_label": "Built for your most demanding mornings",
+            "why": "The raw material for dopamine and noradrenaline — the neurotransmitters behind drive and focus.",
+            "chips": "Dopamine precursor, Working memory, High-pressure days",
+            "warn": false,
+            "open": false
+          }
+        },
+        "ingredient-3": {
+          "type": "ingredient",
+          "settings": {
+            "key": "taurine",
+            "name": "Taurine",
+            "dose": "1 g",
+            "hl_chip": "Endurance in 1 dose",
+            "goals": "energy, performance",
+            "goal_chips": "Energy, Performance",
+            "hl": "1 dose",
+            "hl_label": "Shown to improve endurance from a single serving",
+            "why": "Caffeine’s natural partner — for energy that stays smooth and endurance that lasts.",
+            "chips": "Endurance, Caffeine partner, Works from day one",
+            "warn": false,
+            "open": false
+          }
+        },
+        "ingredient-4": {
+          "type": "ingredient",
+          "settings": {
+            "key": "citicoline",
+            "name": "Citicoline (CDP‑Choline)",
+            "dose": "250 mg",
+            "hl_chip": "Clinical dose",
+            "goals": "focus",
+            "goal_chips": "Focus",
+            "hl": "250 mg",
+            "hl_label": "The exact dose used in the clinical study",
+            "why": "Premium, highly bioavailable choline for attention that holds through long work blocks.",
+            "chips": "Clinical dose, Attention, Results in 28 days",
+            "warn": false,
+            "open": false
+          }
+        },
+        "ingredient-5": {
+          "type": "ingredient",
+          "settings": {
+            "key": "caffeine",
+            "name": "Caffeine",
+            "dose": "100 mg",
+            "hl_chip": "Alert from minute 1",
+            "goals": "focus, energy",
+            "goal_chips": "Focus, Energy",
+            "hl": "Minute 1",
+            "hl_label": "Alertness from the first sip",
+            "why": "The world’s most proven performance ingredient — one coffee’s worth, smoothed by taurine and L‑tyrosine.",
+            "chips": "Alertness, Attention & vigilance, Smooth, not jittery",
+            "warn": true,
+            "open": false
+          }
+        },
+        "ingredient-6": {
+          "type": "ingredient",
+          "settings": {
+            "key": "sodium",
+            "name": "Sodium (as citrate)",
+            "dose": "600 mg",
+            "hl_chip": "Full morning hydration",
+            "goals": "hydration",
+            "goal_chips": "Hydration",
+            "hl": "600 mg",
+            "hl_label": "More sodium than a typical electrolyte stick",
+            "why": "Replaces what the night took, so your body and brain start fully hydrated.",
+            "chips": "Morning hydration, Training-ready, Citrate form",
+            "warn": false,
+            "open": false
+          }
+        },
+        "ingredient-7": {
+          "type": "ingredient",
+          "settings": {
+            "key": "potassium",
+            "name": "Potassium (as citrate)",
+            "dose": "400 mg · 20% RI",
+            "hl_chip": "EU-approved",
+            "goals": "hydration, performance",
+            "goal_chips": "Hydration, Performance",
+            "hl": "EU-approved",
+            "hl_label": "For normal muscle function",
+            "why": "Sodium’s partner in a complete electrolyte balance — and approved for your muscles.",
+            "chips": "Muscle function, Electrolyte balance, 20% RI",
+            "warn": false,
+            "open": false,
+            "reg_url": "https://eur-lex.europa.eu/eli/reg/2012/432/oj"
+          }
+        },
+        "ingredient-8": {
+          "type": "ingredient",
+          "settings": {
+            "key": "magnesium",
+            "name": "Magnesium (as citrate)",
+            "dose": "375 mg · 100% RI",
+            "hl_chip": "100% RI",
+            "goals": "energy, performance, hydration",
+            "goal_chips": "Energy, Performance, Hydration",
+            "hl": "100%",
+            "hl_label": "Your full daily magnesium in one sachet",
+            "why": "The mineral with three EU-approved claims for energy, mind and muscles — fully dosed.",
+            "chips": "3 EU-approved claims, Less tiredness, 100% RI",
+            "warn": false,
+            "open": false,
+            "reg_url": "https://eur-lex.europa.eu/eli/reg/2012/432/oj"
+          }
+        },
+        "study-9": {
+          "type": "study",
+          "settings": {
+            "label": "EU-approved claim",
+            "eu": true,
+            "title": "Increases physical performance in successive bursts of short-term, high intensity exercise.",
+            "authors": "EFSA NDA Panel, EFSA Journal",
+            "year": "2011",
+            "design": "Scientific opinion",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.2903/j.efsa.2011.2303"
+          }
+        },
+        "study-10": {
+          "type": "study",
+          "settings": {
+            "label": "Position stand",
+            "eu": false,
+            "title": "Proven to increase high-intensity performance and training adaptations — with an excellent safety record.",
+            "authors": "Kreider et al., Journal of the International Society of Sports Nutrition",
+            "year": "2017",
+            "design": "Expert position stand",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.1186/s12970-017-0173-z"
+          }
+        },
+        "study-11": {
+          "type": "study",
+          "settings": {
+            "label": "Meta-analysis",
+            "eu": false,
+            "title": "Shown to improve memory, attention time and information processing speed in adults.",
+            "authors": "Xu et al., Frontiers in Nutrition",
+            "year": "2024",
+            "design": "Meta-analysis of randomised controlled trials",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.3389/fnut.2024.1424972"
+          }
+        },
+        "study-12": {
+          "type": "study",
+          "settings": {
+            "label": "Clinical trial",
+            "eu": false,
+            "title": "Creatine boosted cognitive performance in sleep-deprived people — the effect peaked within hours.",
+            "authors": "Gordji-Nejad et al., Scientific Reports",
+            "year": "2024",
+            "design": "Double-blind, randomised crossover",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.1038/s41598-024-54249-9"
+          }
+        },
+        "study-13": {
+          "type": "study",
+          "settings": {
+            "label": "Systematic review",
+            "eu": false,
+            "title": "Short-term memory and reasoning improved with creatine in healthy adults.",
+            "authors": "Avgerinos et al., Experimental Gerontology",
+            "year": "2018",
+            "design": "Review of 6 RCTs, 281 participants",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.1016/j.exger.2018.04.013"
+          }
+        },
+        "study-14": {
+          "type": "study",
+          "settings": {
+            "label": "Systematic review",
+            "eu": false,
+            "title": "An effective cognitive enhancer exactly when it matters: under stress and high mental demand.",
+            "authors": "Jongkees et al., Journal of Psychiatric Research",
+            "year": "2015",
+            "design": "Review of human studies",
+            "ingredients": "l-tyrosine",
+            "link": "https://doi.org/10.1016/j.jpsychires.2015.08.014"
+          }
+        },
+        "study-15": {
+          "type": "study",
+          "settings": {
+            "label": "Clinical trial",
+            "eu": false,
+            "title": "Tyrosine improved working-memory performance on demanding tasks.",
+            "authors": "Colzato et al., Frontiers in Behavioral Neuroscience",
+            "year": "2013",
+            "design": "Double-blind, placebo-controlled",
+            "ingredients": "l-tyrosine",
+            "link": "https://doi.org/10.3389/fnbeh.2013.00200"
+          }
+        },
+        "study-16": {
+          "type": "study",
+          "settings": {
+            "label": "Meta-analysis",
+            "eu": false,
+            "title": "A single dose of taurine improved endurance performance.",
+            "authors": "Waldron et al., Sports Medicine",
+            "year": "2018",
+            "design": "Meta-analysis of 10 studies",
+            "ingredients": "taurine",
+            "link": "https://doi.org/10.1007/s40279-018-0896-2"
+          }
+        },
+        "study-17": {
+          "type": "study",
+          "settings": {
+            "label": "Clinical trial",
+            "eu": false,
+            "title": "Taurine combined with caffeine boosted mental performance and mood.",
+            "authors": "Seidl et al., Amino Acids",
+            "year": "2000",
+            "design": "Placebo-controlled",
+            "ingredients": "taurine",
+            "link": "https://doi.org/10.1007/s007260070013"
+          }
+        },
+        "study-18": {
+          "type": "study",
+          "settings": {
+            "label": "Clinical trial",
+            "eu": false,
+            "title": "250 mg citicoline daily led to fewer attention errors than placebo after 28 days.",
+            "authors": "McGlade et al., Food and Nutrition Sciences",
+            "year": "2012",
+            "design": "Double-blind, randomised, placebo-controlled",
+            "ingredients": "citicoline",
+            "link": "https://doi.org/10.4236/fns.2012.36103"
+          }
+        },
+        "study-19": {
+          "type": "study",
+          "settings": {
+            "label": "Position stand",
+            "eu": false,
+            "title": "Proven to improve cognitive function, including attention and vigilance, in most people.",
+            "authors": "Guest et al., Journal of the International Society of Sports Nutrition",
+            "year": "2021",
+            "design": "Expert position stand",
+            "ingredients": "caffeine",
+            "link": "https://doi.org/10.1186/s12970-020-00383-4"
+          }
+        },
+        "study-20": {
+          "type": "study",
+          "settings": {
+            "label": "Position stand",
+            "eu": false,
+            "title": "Starting well hydrated is key — and drinks with electrolytes can outperform water alone.",
+            "authors": "Sawka et al. (ACSM), Medicine & Science in Sports & Exercise",
+            "year": "2007",
+            "design": "Position stand",
+            "ingredients": "sodium, potassium",
+            "link": "https://doi.org/10.1249/mss.0b013e31802ca597"
+          }
+        },
+        "study-21": {
+          "type": "study",
+          "settings": {
+            "label": "EU-approved claim",
+            "eu": true,
+            "title": "Potassium contributes to normal muscle function.",
+            "authors": "Regulation (EU) No 432/2012",
+            "year": "",
+            "design": "EU register of health claims",
+            "ingredients": "potassium",
+            "link": "https://eur-lex.europa.eu/eli/reg/2012/432/oj"
+          }
+        },
+        "study-22": {
+          "type": "study",
+          "settings": {
+            "label": "EU-approved claim",
+            "eu": true,
+            "title": "Magnesium contributes to a reduction of tiredness and fatigue, to normal psychological function and to normal muscle function.",
+            "authors": "EFSA NDA Panel, EFSA Journal",
+            "year": "2010",
+            "design": "Scientific opinion",
+            "ingredients": "magnesium",
+            "link": "https://doi.org/10.2903/j.efsa.2010.1807"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient-1",
+        "ingredient-2",
+        "ingredient-3",
+        "ingredient-4",
+        "ingredient-5",
+        "ingredient-6",
+        "ingredient-7",
+        "ingredient-8",
+        "study-9",
+        "study-10",
+        "study-11",
+        "study-12",
+        "study-13",
+        "study-14",
+        "study-15",
+        "study-16",
+        "study-17",
+        "study-18",
+        "study-19",
+        "study-20",
+        "study-21",
+        "study-22"
+      ]
+    },
+    "cta-strip": {
+      "type": "link-strip",
+      "settings": {
+        "text": "Eight researched actives. One sachet.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy"
+      }
+    },
+    "approved": {
+      "type": "science-claims",
+      "settings": {
+        "anchor": "approved",
+        "eyebrow": "EU-approved",
+        "heading": "Not just studied. Approved.",
+        "text": "Four health claims reviewed by the European Food Safety Authority and authorised for use across the EU.",
+        "footnote": "*Beneficial effect obtained with a daily intake of 3 g of creatine. CNTDR AM contains 5 g per sachet.",
+        "link_label": "EU register of health claims →",
+        "link_url": "https://eur-lex.europa.eu/eli/reg/2012/432/oj"
+      },
+      "blocks": {
+        "claim-1": {
+          "type": "claim",
+          "settings": {
+            "text": "Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*"
+          }
+        },
+        "claim-2": {
+          "type": "claim",
+          "settings": {
+            "text": "Magnesium contributes to a reduction of tiredness and fatigue."
+          }
+        },
+        "claim-3": {
+          "type": "claim",
+          "settings": {
+            "text": "Magnesium and potassium contribute to normal muscle function."
+          }
+        },
+        "claim-4": {
+          "type": "claim",
+          "settings": {
+            "text": "Magnesium contributes to normal psychological function."
+          }
+        }
+      },
+      "block_order": [
+        "claim-1",
+        "claim-2",
+        "claim-3",
+        "claim-4"
+      ]
+    },
+    "synergy": {
+      "type": "info-cards",
+      "settings": {
+        "anchor": "synergy",
+        "style": "plain",
+        "eyebrow": "The formula",
+        "heading": "Why one sachet beats seven tubs"
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Built to work together",
+            "text": "Caffeine for alertness, taurine and L‑tyrosine to keep it smooth, citicoline and creatine to carry your focus.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Dosed with intent",
+            "text": "Creatine above the EU-claim dose, citicoline at the clinical dose, magnesium at 100% RI.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "One moment, every morning",
+            "text": "No four separate moments a day. One sachet, ten seconds, done.",
+            "link_label": "",
+            "condition": "always"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "start-cost": {
+      "type": "start-cost",
+      "settings": {
+        "anchor": "math",
+        "eyebrow": "The math",
+        "heading_prefix": "Start for",
+        "heading_connector": "Not",
+        "diy_title": "Building it yourself — 7 separate products",
+        "cntdr_title": "CNTDR AM — everything in one sachet",
+        "cntdr_chip": "1 sachet · 10 seconds",
+        "text": "Seven tubs, four moments a day, and a shelf full of leftovers if it’s not for you. Or one box that does it all — pause or cancel anytime.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy",
+        "show_source": true
+      },
+      "blocks": {
+        "product-1": {
+          "type": "product",
+          "settings": {
+            "name": "Creatine"
+          }
+        },
+        "product-2": {
+          "type": "product",
+          "settings": {
+            "name": "L‑Tyrosine"
+          }
+        },
+        "product-3": {
+          "type": "product",
+          "settings": {
+            "name": "Taurine"
+          }
+        },
+        "product-4": {
+          "type": "product",
+          "settings": {
+            "name": "Citicoline"
+          }
+        },
+        "product-5": {
+          "type": "product",
+          "settings": {
+            "name": "Caffeine"
+          }
+        },
+        "product-6": {
+          "type": "product",
+          "settings": {
+            "name": "Electrolytes"
+          }
+        },
+        "product-7": {
+          "type": "product",
+          "settings": {
+            "name": "Magnesium"
+          }
+        }
+      },
+      "block_order": [
+        "product-1",
+        "product-2",
+        "product-3",
+        "product-4",
+        "product-5",
+        "product-6",
+        "product-7"
+      ]
+    },
+    "standard": {
+      "type": "info-cards",
+      "settings": {
+        "anchor": "standard",
+        "style": "plain",
+        "eyebrow": "Our standard",
+        "heading": "Nothing hidden. Everything checkable."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Full disclosure",
+            "text": "Every active and every dose on the label. No proprietary blends.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Proof you can check",
+            "text": "Every claim on this page links to the original source.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Tested quality",
+            "text": "",
+            "link_label": "Quality & Lab Reports →",
+            "condition": "always",
+            "link_url": "/pages/quality"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "One protocol. No excuses.",
+        "heading": "Your morning, backed by science.",
+        "text": "{start} to start. Pause or cancel anytime.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy",
+        "note": "",
+        "link_label": "{days}‑day guarantee on your first box — see terms",
+        "link_anchor": "guarantee"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Launch updates and protocol notes",
+        "discount_text": "Get {discount}% off your first order",
+        "email_label": "Email address",
+        "placeholder": "Email address",
+        "button_label": "Join",
+        "note": "Unsubscribe anytime.",
+        "success": "Thanks — you’re on the list.",
+        "error": "Please enter a valid email address."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "formula-strip",
+    "goals",
+    "ingredients",
+    "cta-strip",
+    "approved",
+    "synergy",
+    "start-cost",
+    "standard",
+    "cta",
+    "newsletter"
+  ]
+}

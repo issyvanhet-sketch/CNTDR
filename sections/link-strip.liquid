@@ -1,0 +1,56 @@
+{%- assign s = section.settings -%}
+{%- capture product_url %}{% render 'product-link', product: s.button_product, anchor: s.button_anchor %}{% endcapture -%}
+{%- assign href = s.button_url | default: product_url -%}
+<section class="sec ls">
+  <div class="sec__in ls__in">
+    {%- if s.text != blank -%}<div class="ls__t">{% render 'tokens', text: s.text %}</div>{%- endif -%}
+    {%- if s.button_label != blank -%}<a class="btn" href="{{ href }}">{{ s.button_label }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.ls{padding-top:clamp(28px,3.4vw,44px);padding-bottom:clamp(28px,3.4vw,44px);background:var(--si)}
+.ls__in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.ls__t{font-family:var(--sf);font-size:var(--h3);line-height:1.15}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Link strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Eight researched actives. One sachet."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Start the protocol"
+    },
+    {
+      "type": "product",
+      "id": "button_product",
+      "label": "Button product"
+    },
+    {
+      "type": "text",
+      "id": "button_anchor",
+      "label": "Anchor on product page",
+      "default": "buy"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link (used instead of the product when set)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Link strip"
+    }
+  ]
+}
+{% endschema %}

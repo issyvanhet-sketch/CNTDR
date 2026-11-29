@@ -1,0 +1,129 @@
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+<div class="fs" role="navigation"{% if s.aria != blank %} aria-label="{{ s.aria }}"{% endif %}>
+  <div class="fs__in">
+    {%- for block in section.blocks -%}
+      <a class="fs__chip" href="#{{ block.settings.anchor | handleize }}" {{ block.shopify_attributes }}><span>{{ block.settings.name }}</span>{%- if block.settings.dose != blank -%}<span class="chip">{{ block.settings.dose }}</span>{%- endif -%}</a>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% stylesheet %}
+.fs{position:sticky;top:var(--nv-h,64px);z-index:20;background:var(--ww);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.fs__in{max-width:var(--max);margin:0 auto;padding:10px var(--pad);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.fs__in::-webkit-scrollbar{display:none}
+.fs__chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--hair);border-radius:var(--rb);font-size:var(--sup);white-space:nowrap}
+.fs__chip:hover{border-color:var(--gr)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Formula strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "aria",
+      "label": "Accessible label",
+      "default": "Ingredients"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Ingredient chip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Creatine Monohydrate"
+        },
+        {
+          "type": "text",
+          "id": "dose",
+          "label": "Dose",
+          "default": "5 g"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Ingredient key (links to #key)",
+          "default": "creatine"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Formula strip",
+      "blocks": [
+        {
+          "type": "chip",
+          "settings": {
+            "name": "Creatine Monohydrate",
+            "dose": "5 g",
+            "anchor": "creatine"
+          }
+        },
+        {
+          "type": "chip",
+          "settings": {
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g",
+            "anchor": "l-tyrosine"
+          }
+        },
+        {
+          "type": "chip",
+          "settings": {
+            "name": "Taurine",
+            "dose": "1 g",
+            "anchor": "taurine"
+          }
+        },
+        {
+          "type": "chip",
+          "settings": {
+            "name": "Citicoline",
+            "dose": "250 mg",
+            "anchor": "citicoline"
+          }
+        },
+        {
+          "type": "chip",
+          "settings": {
+            "name": "Caffeine",
+            "dose": "100 mg",
+            "anchor": "caffeine"
+          }
+        },
+        {
+          "type": "chip",
+          "settings": {
+            "name": "Sodium",
+            "dose": "600 mg",
+            "anchor": "sodium"
+          }
+        },
+        {
+          "type": "chip",
+          "settings": {
+            "name": "Potassium",
+            "dose": "400 mg",
+            "anchor": "potassium"
+          }
+        },
+        {
+          "type": "chip",
+          "settings": {
+            "name": "Magnesium",
+            "dose": "375 mg",
+            "anchor": "magnesium"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

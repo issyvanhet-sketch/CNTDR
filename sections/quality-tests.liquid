@@ -1,0 +1,186 @@
+{%- assign s = section.settings -%}
+{%- assign confirmed = 0 -%}
+{%- for block in section.blocks -%}{%- if block.settings.confirmed -%}{%- assign confirmed = confirmed | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign lab_line = '' -%}
+{%- if settings.lab_name != blank -%}
+  {%- assign lab_line = s.lab_template | replace: '{lab_name}', settings.lab_name -%}
+  {%- if s.lab_accreditation != blank -%}{%- assign lab_line = lab_line | append: ' · ' | append: s.lab_accreditation -%}{%- endif -%}
+{%- endif -%}
+{%- assign program_line = '' -%}
+{%- if s.program_name != blank -%}{%- assign program_line = s.program_template | replace: '{program}', s.program_name -%}{%- endif -%}
+{%- if confirmed > 0 -%}
+<section class="sec sec--si"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="sec__in qt">
+    <div class="sec__head">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading }}</h2>{%- endif -%}
+    </div>
+    <div class="qt__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.confirmed -%}
+          <div class="card qt__card" {{ block.shopify_attributes }}><h3 class="qt__t">{{ block.settings.title }}</h3>{%- if block.settings.text != blank -%}<p class="qt__p">{{ block.settings.text }}</p>{%- endif -%}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if lab_line != blank or program_line != blank -%}
+      <div class="qt__row">
+        {%- if lab_line != blank -%}<div class="qt__item"><span>{{ lab_line }}</span>{%- if s.lab_logo != blank -%}<span class="qt__logo"><span class="media">{% render 'media', image: s.lab_logo, width: 300, sizes: '120px' %}</span></span>{%- endif -%}</div>{%- endif -%}
+        {%- if program_line != blank -%}<div class="qt__item"><span class="chip chip--dark">{{ program_line }}</span>{%- if s.program_logo != blank -%}<span class="qt__logo"><span class="media">{% render 'media', image: s.program_logo, width: 300, sizes: '120px' %}</span></span>{%- endif -%}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% stylesheet %}
+.qt{display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}
+.qt__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:clamp(12px,1.6vw,20px)}
+.qt__card{display:flex;flex-direction:column;gap:8px}
+.qt__t{font-size:var(--h4);line-height:1.25}
+.qt__p{margin:0;font-size:var(--sup);color:var(--soft)}
+.qt__row{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.qt__item{display:flex;align-items:center;gap:12px;font-size:var(--sup)}
+.qt__logo{position:relative;display:block;width:96px;height:48px}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Quality tests",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "tests",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Every batch"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tested before it reaches you."
+    },
+    {
+      "type": "header",
+      "content": "Laboratory row (laboratory name comes from Theme settings → Verified content)"
+    },
+    {
+      "type": "text",
+      "id": "lab_template",
+      "label": "Laboratory line",
+      "default": "Tested by {lab_name}"
+    },
+    {
+      "type": "text",
+      "id": "lab_accreditation",
+      "label": "Accreditation (optional)",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "lab_logo",
+      "label": "Laboratory logo"
+    },
+    {
+      "type": "header",
+      "content": "Banned-substance programme (optional)"
+    },
+    {
+      "type": "text",
+      "id": "program_name",
+      "label": "Programme name",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "program_template",
+      "label": "Programme line",
+      "default": "{program} tested — safe for athletes"
+    },
+    {
+      "type": "image_picker",
+      "id": "program_logo",
+      "label": "Programme logo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "test",
+      "name": "Test",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Active ingredients"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Each active is checked against the dose on the label."
+        },
+        {
+          "type": "checkbox",
+          "id": "confirmed",
+          "label": "Confirmed — show on the site",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quality tests",
+      "blocks": [
+        {
+          "type": "test",
+          "settings": {
+            "title": "Active ingredients",
+            "text": "Each active is checked against the dose on the label.",
+            "confirmed": false
+          }
+        },
+        {
+          "type": "test",
+          "settings": {
+            "title": "Heavy metals",
+            "text": "Screened for lead, cadmium, mercury and arsenic.",
+            "confirmed": false
+          }
+        },
+        {
+          "type": "test",
+          "settings": {
+            "title": "Microbiology",
+            "text": "Checked for bacteria, yeasts and moulds.",
+            "confirmed": false
+          }
+        },
+        {
+          "type": "test",
+          "settings": {
+            "title": "Contaminants",
+            "text": "Screened for pesticides and other unwanted residues.",
+            "confirmed": false
+          }
+        },
+        {
+          "type": "test",
+          "settings": {
+            "title": "Banned substances",
+            "text": "Screened for substances on the anti-doping list.",
+            "confirmed": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

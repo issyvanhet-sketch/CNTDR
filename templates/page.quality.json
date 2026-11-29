@@ -1,0 +1,432 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Quality & Lab Reports",
+        "heading": "What’s on the label. In every sachet.",
+        "text": "Every active is listed with its full dose. Every sachet is measured and sealed. No proprietary blends, nothing to hide — here’s exactly what goes in.",
+        "text_lab": "Every active is listed with its full dose. Every sachet is measured and sealed. No proprietary blends, nothing to hide — and the proof is right here.",
+        "show_made_in": true,
+        "show_standard": true
+      },
+      "blocks": {
+        "stat-1": {
+          "type": "stat",
+          "settings": {
+            "value": "8",
+            "label": "Actives, every dose disclosed",
+            "highlight": false
+          }
+        },
+        "stat-2": {
+          "type": "stat",
+          "settings": {
+            "value": "0",
+            "label": "Proprietary blends",
+            "highlight": true
+          }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "Every dose on the label",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "stat-1",
+        "stat-2",
+        "stat-3"
+      ]
+    },
+    "pillars": {
+      "type": "info-cards",
+      "settings": {
+        "anchor": "pillars",
+        "style": "plain",
+        "eyebrow": "Our standard",
+        "heading": "Built to be exact."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Full disclosure",
+            "text": "Every active, every dose, on the label and on this site. You always know exactly what you take.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Clean formula",
+            "text": "No added sugar, no dyes, no maltodextrin. Just eight actives, natural citrus flavour and nothing that doesn’t need to be there.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Measured once, sealed for you",
+            "text": "Each sachet holds one exact serving. No scoops, no guessing, no air and moisture getting into a tub.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "title": "Certified production",
+            "text": "Made in {made_place} in a {standard} certified facility.",
+            "link_label": "",
+            "condition": "made_both"
+          }
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {
+            "title": "Certified production",
+            "text": "Made in a {standard} certified facility.",
+            "link_label": "",
+            "condition": "standard_only"
+          }
+        },
+        "card-6": {
+          "type": "card",
+          "settings": {
+            "title": "Independently tested",
+            "text": "Every batch is tested by {lab_name}.",
+            "link_label": "",
+            "condition": "lab_no_standard"
+          }
+        },
+        "card-7": {
+          "type": "card",
+          "settings": {
+            "title": "No guesswork",
+            "text": "Exact doses, the same formula, every sachet, every batch.",
+            "link_label": "",
+            "condition": "nothing_verified"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5",
+        "card-6",
+        "card-7"
+      ]
+    },
+    "tests": {
+      "type": "quality-tests",
+      "settings": {
+        "anchor": "tests",
+        "eyebrow": "Every batch",
+        "heading": "Tested before it reaches you.",
+        "lab_template": "Tested by {lab_name}",
+        "lab_accreditation": "",
+        "program_name": "",
+        "program_template": "{program} tested — safe for athletes"
+      },
+      "blocks": {
+        "test-1": {
+          "type": "test",
+          "settings": {
+            "title": "Active ingredients",
+            "text": "Each active is checked against the dose on the label.",
+            "confirmed": false
+          }
+        },
+        "test-2": {
+          "type": "test",
+          "settings": {
+            "title": "Heavy metals",
+            "text": "Screened for lead, cadmium, mercury and arsenic.",
+            "confirmed": false
+          }
+        },
+        "test-3": {
+          "type": "test",
+          "settings": {
+            "title": "Microbiology",
+            "text": "Checked for bacteria, yeasts and moulds.",
+            "confirmed": false
+          }
+        },
+        "test-4": {
+          "type": "test",
+          "settings": {
+            "title": "Contaminants",
+            "text": "Screened for pesticides and other unwanted residues.",
+            "confirmed": false
+          }
+        },
+        "test-5": {
+          "type": "test",
+          "settings": {
+            "title": "Banned substances",
+            "text": "Screened for substances on the anti-doping list.",
+            "confirmed": false
+          }
+        }
+      },
+      "block_order": [
+        "test-1",
+        "test-2",
+        "test-3",
+        "test-4",
+        "test-5"
+      ]
+    },
+    "brands": {
+      "type": "info-cards",
+      "settings": {
+        "anchor": "brands",
+        "style": "silver",
+        "eyebrow": "Premium ingredients",
+        "heading": "Branded ingredients. Not generic powders."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Creapure® creatine",
+            "text": "German-made creatine monohydrate, known for its purity and consistency. The benchmark creatine used by athletes worldwide.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Cognizin® citicoline",
+            "text": "The patented citicoline used in the clinical research on attention. Premium, highly bioavailable choline.",
+            "link_label": "See the research →",
+            "condition": "always",
+            "link_url": "/pages/science#citicoline"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2"
+      ],
+      "disabled": true
+    },
+    "reports": {
+      "type": "lab-report",
+      "settings": {
+        "anchor": "reports",
+        "eyebrow": "Lab reports",
+        "heading": "Check your batch.",
+        "intro": "Every box has a batch number. Find yours to see the lab report.",
+        "batch_label": "Batch",
+        "date_label": "Test date",
+        "lab_label": "Laboratory",
+        "button_label": "Download lab report (PDF)",
+        "earlier_title": "Earlier batches"
+      }
+    },
+    "process": {
+      "type": "steps-grid",
+      "settings": {
+        "eyebrow": "The process",
+        "heading": "From raw material to sachet",
+        "size": "large"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "label": "01",
+            "title": "Selected",
+            "text": "Every active chosen for what it does and dosed with the research in mind.",
+            "condition": "always",
+            "link_label": "See the science →",
+            "link_url": "/pages/science"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "label": "02",
+            "title": "Made",
+            "text": "Produced in {made_place} in a {standard} certified facility.",
+            "condition": "made_both"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "label": "02",
+            "title": "Made",
+            "text": "Produced in {made_place}.",
+            "condition": "made_only"
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "label": "02",
+            "title": "Made",
+            "text": "Produced in a {standard} certified facility.",
+            "condition": "standard_only"
+          }
+        },
+        "step-5": {
+          "type": "step",
+          "settings": {
+            "label": "02",
+            "title": "Made",
+            "text": "Blended to one exact formula, every batch.",
+            "condition": "made_none"
+          }
+        },
+        "step-6": {
+          "type": "step",
+          "settings": {
+            "label": "03",
+            "title": "Tested",
+            "text": "Checked by {lab_name} before release.",
+            "condition": "lab_named"
+          }
+        },
+        "step-7": {
+          "type": "step",
+          "settings": {
+            "label": "03",
+            "title": "Tested",
+            "text": "Checked against the label before release.",
+            "condition": "lab_confirmed"
+          }
+        },
+        "step-8": {
+          "type": "step",
+          "settings": {
+            "label": "03",
+            "title": "Consistent",
+            "text": "Same formula, same doses, every sachet, every batch.",
+            "condition": "lab_none"
+          }
+        },
+        "step-9": {
+          "type": "step",
+          "settings": {
+            "label": "04",
+            "title": "Sealed",
+            "text": "Portioned into individual sachets: one exact morning serving, protected until you open it.",
+            "condition": "always"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4",
+        "step-5",
+        "step-6",
+        "step-7",
+        "step-8",
+        "step-9"
+      ]
+    },
+    "not-inside": {
+      "type": "chip-list",
+      "settings": {
+        "anchor": "not-inside",
+        "eyebrow": "What’s not inside",
+        "heading": "Nothing you don’t need.",
+        "icon": "cross",
+        "note": "Other ingredients: natural citrus flavour, malic acid, steviol glycosides."
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "No added sugar"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "No dyes"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "No maltodextrin"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "text": "No proprietary blends"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
+    },
+    "cross-link": {
+      "type": "link-strip",
+      "settings": {
+        "text": "Every active is backed by research. 14 sources, 4 EU-approved claims.",
+        "button_label": "Explore the science →",
+        "button_anchor": "buy",
+        "button_url": "/pages/science"
+      }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "Quality you can check",
+        "heading": "Know what you take. Every morning.",
+        "text": "{start} to start. Pause or cancel anytime.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy",
+        "note": "",
+        "link_label": "{days}‑day guarantee on your first box — see terms",
+        "link_anchor": "guarantee"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Launch updates and protocol notes",
+        "discount_text": "Get {discount}% off your first order",
+        "email_label": "Email address",
+        "placeholder": "Email address",
+        "button_label": "Join",
+        "note": "Unsubscribe anytime.",
+        "success": "Thanks — you’re on the list.",
+        "error": "Please enter a valid email address."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "pillars",
+    "tests",
+    "brands",
+    "reports",
+    "process",
+    "not-inside",
+    "cross-link",
+    "cta",
+    "newsletter"
+  ]
+}

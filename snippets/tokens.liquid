@@ -1,7 +1,7 @@
 {%- comment -%}
   Replaces price/marketing tokens in a text with values from Theme settings.
   Usage: {% capture t %}{% render 'tokens', text: block.settings.text %}{% endcapture %}
-  Tokens: {monthly} {quarterly} {onetime} {start} {diy} {per_box} {days} {min_days} {date} {discount} {ml} {shipping} {dispatch} {delivery} {lab_name} {lab_batch} {lab_date} {save_quarterly} {save_onetime}
+  Tokens: {monthly} {quarterly} {onetime} {start} {diy} {per_box} {days} {min_days} {date} {discount} {ml} {shipping} {dispatch} {delivery} {lab_name} {lab_batch} {lab_date} {made_in} {made_place} {standard} {save_quarterly} {save_onetime}
   Marketing text only — product and cart pages use variant / selling plan prices.
 {%- endcomment -%}
 {%- liquid
@@ -74,6 +74,8 @@
     endif
     assign out = out | replace: '{days}', settings.guarantee_days | replace: '{min_days}', settings.guarantee_min_use_days | replace: '{date}', settings.start_price_date | replace: '{discount}', settings.newsletter_discount
     assign out = out | replace: '{lab_name}', settings.lab_name | replace: '{lab_batch}', settings.lab_batch | replace: '{lab_date}', settings.lab_date
+    assign made_place = settings.made_in | remove_first: 'Made in ' | remove_first: 'made in '
+    assign out = out | replace: '{made_place}', made_place | replace: '{made_in}', settings.made_in | replace: '{standard}', settings.manufacturing_standard
     if out contains '{shipping}'
       capture p
         render 'shipping-line'

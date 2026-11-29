@@ -1,0 +1,256 @@
+{%- assign s = section.settings -%}
+{%- assign hero_text = s.text -%}
+{%- if s.text_lab != blank and settings.lab_batch != blank -%}{%- assign hero_text = s.text_lab -%}{%- endif -%}
+{%- liquid
+  assign step_count = 0
+  assign stat_count = 0
+  assign chip_count = 0
+  for block in section.blocks
+    if block.type == 'step'
+      assign step_count = step_count | plus: 1
+    elsif block.type == 'stat'
+      assign stat_count = stat_count | plus: 1
+    elsif block.type == 'cert' and block.settings.name != blank
+      assign chip_count = chip_count | plus: 1
+    endif
+  endfor
+  if s.show_made_in and settings.made_in != blank
+    assign chip_count = chip_count | plus: 1
+  endif
+  if s.show_standard and settings.manufacturing_standard != blank
+    assign chip_count = chip_count | plus: 1
+  endif
+  assign step_i = 0
+-%}
+<section class="sec ph">
+  <div class="sec__in ph__in">
+    <div class="ph__grid">
+      <div class="ph__body">
+        {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+        {%- if s.heading != blank -%}<h1 class="ph__h">{{ s.heading }}</h1>{%- endif -%}
+        {%- if hero_text != blank -%}<p class="ph__p">{% render 'tokens', text: hero_text %}</p>{%- endif -%}
+        {%- if step_count > 0 -%}
+          <div class="ph__steps">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'step' -%}
+                {%- assign step_i = step_i | plus: 1 -%}
+                <span class="ph__step" {{ block.shopify_attributes }}><span class="ph__sn">{{ block.settings.num }}</span> {{ block.settings.text }}</span>{%- if step_i < step_count -%}<span class="ph__arr" aria-hidden="true">&rarr;</span>{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if chip_count > 0 -%}
+          <div class="ph__chips">
+            {%- if s.show_made_in and settings.made_in != blank -%}<span class="chip chip--dark">{{ settings.made_in }}</span>{%- endif -%}
+            {%- if s.show_standard and settings.manufacturing_standard != blank -%}<span class="chip chip--dark">{{ settings.manufacturing_standard }}</span>{%- endif -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'cert' and block.settings.name != blank -%}
+                <span class="ph__cert" {{ block.shopify_attributes }}><span class="chip chip--dark">{{ block.settings.name }}</span>{%- if block.settings.image != blank -%}<span class="ph__logo"><span class="media">{% render 'media', image: block.settings.image, width: 200, sizes: '80px' %}</span></span>{%- endif -%}</span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="ph__vis"><div class="ph__glow"></div><div class="ph__img"><div class="media">{% render 'media', image: s.image, width: 1200, sizes: '(min-width: 1020px) 45vw, 100vw', loading: 'eager' %}</div></div></div>
+    </div>
+    {%- if stat_count > 0 -%}
+      <div class="ph__stats">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'stat' -%}
+            <div class="ph__stat" {{ block.shopify_attributes }}><div class="ph__v">{%- if block.settings.highlight -%}<span class="hl">{{ block.settings.value }}</span>{%- else -%}{{ block.settings.value }}{%- endif -%}</div><div class="eb">{{ block.settings.label }}</div></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.ph{padding-bottom:clamp(40px,5vw,72px)}
+.ph__in{display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)}
+.ph__grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:1020px){.ph__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.ph__body{display:flex;flex-direction:column;gap:clamp(16px,2vw,24px)}
+.ph__h{font-family:var(--sf);font-weight:400;font-size:var(--h1);line-height:1.05;max-width:16ch}
+.ph__p{margin:0;max-width:56ch;color:var(--soft)}
+.ph__steps{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:var(--sup)}
+.ph__sn{font-family:var(--sf);font-size:20px}
+.ph__arr{color:var(--soft)}
+.ph__chips{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ph__cert{display:inline-flex;align-items:center;gap:8px}
+.ph__logo{position:relative;display:block;width:64px;height:40px}
+.ph__logo .media,.ic__logo .media,.qt__logo .media{display:block}
+.ph__vis{position:relative}
+.ph__glow{position:absolute;inset:8% 8%;background:radial-gradient(closest-side,rgba(195,218,120,.55),rgba(195,218,120,0));filter:blur(8px)}
+.ph__img{position:relative;aspect-ratio:4/3;border-radius:var(--rc);overflow:hidden;background:linear-gradient(200deg,#E7EEDA,var(--si))}
+.ph__stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:clamp(14px,2vw,28px);border-top:1px solid var(--hair);padding-top:clamp(20px,2.4vw,32px)}
+.ph__v{font-family:var(--sf);font-size:clamp(40px,5vw,64px);line-height:1}
+.ph__stat{display:flex;flex-direction:column;gap:8px}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Page hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Science"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Eight actives. Zero guesswork."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every ingredient in CNTDR AM is chosen for what it does to your focus, energy and performance — backed by peer-reviewed research and EU-approved health claims. Read every source yourself."
+    },
+    {
+      "type": "textarea",
+      "id": "text_lab",
+      "label": "Alternative text when a batch is set in Theme settings (optional)",
+      "default": "",
+      "info": "Used instead of the text above when Theme settings → Verified content has a batch number."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Verified chips (from Theme settings → Verified content)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_made_in",
+      "label": "Show 'made in' chip",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_standard",
+      "label": "Show manufacturing-standard chip",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step in the line under the text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "num",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Pick an ingredient"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "8"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Researched actives"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight the value",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "cert",
+      "name": "Certificate logo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page hero",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "num": "01",
+            "text": "Pick an ingredient"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "num": "02",
+            "text": "See what it does"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "num": "03",
+            "text": "Read the proof"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "8",
+            "label": "Researched actives",
+            "highlight": false
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "4",
+            "label": "EU-approved health claims",
+            "highlight": true
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "14",
+            "label": "Scientific sources",
+            "highlight": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

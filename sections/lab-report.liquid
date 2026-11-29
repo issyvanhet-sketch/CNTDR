@@ -1,0 +1,151 @@
+{%- assign s = section.settings -%}
+{%- if settings.lab_batch != blank -%}
+<section class="sec"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="sec__in lr">
+    <div class="sec__head">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.intro != blank -%}<p class="muted lr__intro">{{ s.intro }}</p>{%- endif -%}
+    </div>
+    <div class="lr__grid">
+      {%- if s.image != blank -%}<div class="lr__img"><div class="media">{% render 'media', image: s.image, width: 1000, sizes: '(min-width: 1020px) 45vw, 100vw' %}</div></div>{%- endif -%}
+      <div class="lr__side">
+        <div class="card lr__card">
+          <div class="lr__batch">{{ s.batch_label }} {{ settings.lab_batch }}</div>
+          {%- if settings.lab_date != blank -%}<div class="lr__r"><span class="muted">{{ s.date_label }}</span><span>{{ settings.lab_date }}</span></div>{%- endif -%}
+          {%- if settings.lab_name != blank -%}<div class="lr__r"><span class="muted">{{ s.lab_label }}</span><span>{{ settings.lab_name }}</span></div>{%- endif -%}
+          {%- if settings.lab_report_url != blank and s.button_label != blank -%}<a class="btn" href="{{ settings.lab_report_url }}" target="_blank" rel="noopener">{{ s.button_label }}</a>{%- endif -%}
+        </div>
+        {%- if section.blocks.size > 0 -%}
+          <div class="lr__earlier">
+            {%- if s.earlier_title != blank -%}<div class="eb">{{ s.earlier_title }}</div>{%- endif -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.number != blank -%}
+                <div class="lr__r lr__r--line" {{ block.shopify_attributes }}>
+                  <span>{{ s.batch_label }} {{ block.settings.number }}{%- if block.settings.date != blank %} · {{ block.settings.date }}{%- endif -%}</span>
+                  {%- if block.settings.url != blank and s.button_label != blank -%}<a class="lnk" href="{{ block.settings.url }}" target="_blank" rel="noopener">{{ s.button_label }}</a>{%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% stylesheet %}
+.lr{display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}
+.lr__intro{margin:0;max-width:56ch}
+.lr__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.lr__img{position:relative;aspect-ratio:4/3;border-radius:var(--rc);overflow:hidden;background:var(--si)}
+.lr__side{display:flex;flex-direction:column;gap:20px}
+.lr__card{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.lr__batch{font-family:var(--sf);font-size:var(--h3);line-height:1.1}
+.lr__r{display:flex;gap:16px;justify-content:space-between;width:100%;font-size:var(--sup)}
+.lr__r--line{border-top:1px solid var(--hair2);padding-top:10px;align-items:baseline}
+.lr__earlier{display:flex;flex-direction:column;gap:10px}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Batch lab report",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "reports",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Lab reports"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Check your batch."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Every box has a batch number. Find yours to see the lab report."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (box bottom with the batch number)"
+    },
+    {
+      "type": "header",
+      "content": "Labels (values come from Theme settings → Verified content)"
+    },
+    {
+      "type": "text",
+      "id": "batch_label",
+      "label": "Batch label",
+      "default": "Batch"
+    },
+    {
+      "type": "text",
+      "id": "date_label",
+      "label": "Test date label",
+      "default": "Test date"
+    },
+    {
+      "type": "text",
+      "id": "lab_label",
+      "label": "Laboratory label",
+      "default": "Laboratory"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Download button label",
+      "default": "Download lab report (PDF)"
+    },
+    {
+      "type": "text",
+      "id": "earlier_title",
+      "label": "Title above earlier batches",
+      "default": "Earlier batches"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "batch",
+      "name": "Earlier batch",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Batch number",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Test date",
+          "default": ""
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Lab report (PDF link)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Batch lab report"
+    }
+  ]
+}
+{% endschema %}

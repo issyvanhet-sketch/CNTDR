@@ -1,0 +1,616 @@
+{%- assign s = section.settings -%}
+<section class="sec si"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="sec__in si__in">
+    <div class="sec__head">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading }}</h2>{%- endif -%}
+    </div>
+    <div class="si__list" data-ib-list>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient' -%}
+          {%- assign ib = block.settings -%}
+          {%- assign key = ib.key | handleize -%}
+          {%- assign needle = ',' | append: key | append: ',' -%}
+          {%- assign goals_attr = ib.goals | replace: ',', ' ' | downcase -%}
+          {%- assign goal_chips = ib.goal_chips | split: ',' -%}
+          {%- assign chips = ib.chips | split: ',' -%}
+          <details class="ib" id="{{ key }}" data-ib data-goals="{{ goals_attr }}"{% if ib.open %} open{% endif %} {{ block.shopify_attributes }}>
+            <summary class="ib__sum">
+              <span class="ib__head">
+                <span class="ib__name">{{ ib.name }}</span>
+                {%- if ib.dose != blank -%}<span class="chip">{{ ib.dose }}</span>{%- endif -%}
+                {%- if ib.hl_chip != blank -%}<span class="chip chip--dark">{{ ib.hl_chip }}</span>{%- endif -%}
+                {%- for c in goal_chips -%}{%- assign c2 = c | strip -%}{%- if c2 != blank -%}<span class="chip chip--silver">{{ c2 }}</span>{%- endif -%}{%- endfor -%}
+              </span>
+              <span class="ib__sign" aria-hidden="true"></span>
+            </summary>
+            <div class="ib__body">
+              <div class="ib__vis">
+                <div class="ib__img"><div class="media">{% render 'media', image: ib.image, width: 800, sizes: '(min-width: 1020px) 30vw, 100vw' %}</div></div>
+                {%- if ib.hl != blank -%}<div class="ib__hl"><span class="hl">{{ ib.hl }}</span></div>{%- endif -%}
+                {%- if ib.hl_label != blank -%}<div class="ib__hll">{{ ib.hl_label }}</div>{%- endif -%}
+              </div>
+              <div class="ib__txt">
+                {%- if ib.why != blank -%}
+                  <div>
+                    {%- if s.why_label != blank -%}<div class="eb">{{ s.why_label }}</div>{%- endif -%}
+                    <p class="ib__why">{{ ib.why }}</p>
+                  </div>
+                {%- endif -%}
+                {%- if chips.size > 0 -%}<div class="chips">{%- for c in chips -%}{%- assign c2 = c | strip -%}{%- if c2 != blank -%}<span class="chip">{{ c2 }}</span>{%- endif -%}{%- endfor -%}</div>{%- endif -%}
+                <div class="ib__studies">
+                  {%- for st in section.blocks -%}
+                    {%- if st.type == 'study' -%}
+                      {%- assign hay = ',' | append: st.settings.ingredients | remove: ' ' | downcase | append: ',' -%}
+                      {%- if hay contains needle -%}
+                        {%- assign src = st.settings.authors -%}
+                        {%- if st.settings.year != blank -%}{%- assign src = src | append: ', ' | append: st.settings.year -%}{%- endif -%}
+                        <div class="sc" {{ st.shopify_attributes }}>
+                          {%- if st.settings.label != blank -%}<span class="chip sc__l{% if st.settings.eu %} chip--eu{% else %} chip--silver{% endif %}">{{ st.settings.label }}</span>{%- endif -%}
+                          {%- if st.settings.title != blank -%}<div class="sc__h">{{ st.settings.title }}</div>{%- endif -%}
+                          {%- if src != blank -%}<div class="sc__s">{{ src }}</div>{%- endif -%}
+                          {%- if st.settings.design != blank -%}<div class="sc__d">{{ st.settings.design }}</div>{%- endif -%}
+                          {%- if st.settings.link != blank and s.study_link_label != blank -%}<a class="lnk" href="{{ st.settings.link }}" target="_blank" rel="noopener">{{ s.study_link_label }}</a>{%- endif -%}
+                        </div>
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+                {%- if ib.reg_url != blank and s.reg_label != blank -%}<a class="lnk" href="{{ ib.reg_url }}" target="_blank" rel="noopener">{{ s.reg_label }}</a>{%- endif -%}
+                {%- if ib.warn and s.show_caffeine and settings.caffeine_warning != blank -%}<div class="ib__warn">{{ settings.caffeine_warning }}</div>{%- endif -%}
+              </div>
+            </div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <script src="{{ 'science.js' | asset_url }}" defer="defer"></script>
+</section>
+
+{% stylesheet %}
+.chip--eu{background:var(--li);border:1px solid var(--gr)}
+.si__in{display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}
+.si__list{display:flex;flex-direction:column;gap:12px}
+.ib{border:1px solid var(--hair);border-radius:var(--rc);background:var(--ww);scroll-margin-top:calc(var(--nv-h,64px) + 72px)}
+.ib[open]{border-color:var(--gr)}
+.ib__sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(14px,1.8vw,20px) clamp(16px,2vw,24px);min-height:56px}
+.ib__sum::-webkit-details-marker{display:none}
+.ib__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.ib__name{font-family:var(--sf);font-size:var(--h3);line-height:1.1;margin-right:4px}
+.ib__sign{flex:none;width:24px;text-align:center;font-size:24px;line-height:1}
+.ib__sign::before{content:"+"}
+.ib[open] .ib__sign::before{content:"\2212"}
+.ib__body{display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,40px);padding:0 clamp(16px,2vw,24px) clamp(20px,2.4vw,28px)}
+@media(min-width:1020px){.ib__body{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+.ib__vis{display:flex;flex-direction:column;gap:10px}
+.ib__img{position:relative;aspect-ratio:4/3;border-radius:var(--rb);overflow:hidden;background:var(--si)}
+.ib__hl{font-family:var(--sf);font-size:clamp(40px,5vw,60px);line-height:1}
+.ib__hll{font-size:var(--sup);color:var(--soft)}
+.ib__txt{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.ib__why{margin:6px 0 0;max-width:56ch}
+.ib__studies{display:grid;gap:10px;width:100%}
+.sc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border:1px solid var(--hair);border-radius:var(--rb)}
+.sc__h{font-weight:500;line-height:1.4}
+.sc__s,.sc__d{font-size:var(--lab);color:var(--soft)}
+.ib__warn{font-size:var(--lab);color:var(--soft);line-height:1.6}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ingredients & sources",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "ingredients",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The proof"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Eight ingredients. Every one earns its place."
+    },
+    {
+      "type": "text",
+      "id": "why_label",
+      "label": "Label above the explanation",
+      "default": "Why it’s in the protocol"
+    },
+    {
+      "type": "text",
+      "id": "study_link_label",
+      "label": "Study link label",
+      "default": "Read the study →"
+    },
+    {
+      "type": "text",
+      "id": "reg_label",
+      "label": "EU register link label",
+      "default": "Listed in the EU register of health claims →"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_caffeine",
+      "label": "Show caffeine warning on ingredients that have it (Theme settings → Legal text)",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "text",
+          "id": "key",
+          "label": "Key (anchor, links studies)",
+          "default": "creatine"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Creatine Monohydrate"
+        },
+        {
+          "type": "text",
+          "id": "dose",
+          "label": "Dose",
+          "default": "5 g"
+        },
+        {
+          "type": "text",
+          "id": "hl_chip",
+          "label": "Highlight chip (header)",
+          "default": "167% of EU-claim dose"
+        },
+        {
+          "type": "text",
+          "id": "goals",
+          "label": "Goal keys (comma-separated, match Goal cards)",
+          "default": "focus, performance"
+        },
+        {
+          "type": "text",
+          "id": "goal_chips",
+          "label": "Goal chips (comma-separated)",
+          "default": "Performance, Focus"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "hl",
+          "label": "Highlight number / word",
+          "default": "#1"
+        },
+        {
+          "type": "text",
+          "id": "hl_label",
+          "label": "Highlight label",
+          "default": "The most researched sports supplement in the world"
+        },
+        {
+          "type": "textarea",
+          "id": "why",
+          "label": "Explanation",
+          "default": "Power for your body and fuel for your brain — dosed well above the EU-claim threshold."
+        },
+        {
+          "type": "text",
+          "id": "chips",
+          "label": "Chips (comma-separated)",
+          "default": "5 g — 167% of the EU-claim dose, Body + brain, Builds up daily"
+        },
+        {
+          "type": "url",
+          "id": "reg_url",
+          "label": "EU register link (optional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "warn",
+          "label": "Show caffeine warning",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "study",
+      "name": "Source / study",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (what it shows)",
+          "default": "Increases physical performance in successive bursts of short-term, high intensity exercise."
+        },
+        {
+          "type": "text",
+          "id": "authors",
+          "label": "Authors and journal",
+          "default": "EFSA NDA Panel, EFSA Journal"
+        },
+        {
+          "type": "text",
+          "id": "year",
+          "label": "Year",
+          "default": "2011"
+        },
+        {
+          "type": "text",
+          "id": "design",
+          "label": "Study design",
+          "default": "Scientific opinion"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label chip",
+          "default": "EU-approved claim"
+        },
+        {
+          "type": "checkbox",
+          "id": "eu",
+          "label": "EU-approved style for the label",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "ingredients",
+          "label": "Ingredient keys (comma-separated)",
+          "default": "creatine"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (empty = text only)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredients & sources",
+      "blocks": [
+        {
+          "type": "ingredient",
+          "settings": {
+            "key": "creatine",
+            "name": "Creatine Monohydrate",
+            "dose": "5 g",
+            "hl_chip": "167% of EU-claim dose",
+            "goals": "focus, performance",
+            "goal_chips": "Performance, Focus",
+            "hl": "#1",
+            "hl_label": "The most researched sports supplement in the world",
+            "why": "Power for your body and fuel for your brain — dosed well above the EU-claim threshold.",
+            "chips": "5 g — 167% of the EU-claim dose, Body + brain, Builds up daily",
+            "warn": false,
+            "open": false
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "key": "l-tyrosine",
+            "name": "L‑Tyrosine",
+            "dose": "1.5 g",
+            "hl_chip": "Pressure-proof",
+            "goals": "focus",
+            "goal_chips": "Focus",
+            "hl": "Pressure-proof",
+            "hl_label": "Built for your most demanding mornings",
+            "why": "The raw material for dopamine and noradrenaline — the neurotransmitters behind drive and focus.",
+            "chips": "Dopamine precursor, Working memory, High-pressure days",
+            "warn": false,
+            "open": false
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "key": "taurine",
+            "name": "Taurine",
+            "dose": "1 g",
+            "hl_chip": "Endurance in 1 dose",
+            "goals": "energy, performance",
+            "goal_chips": "Energy, Performance",
+            "hl": "1 dose",
+            "hl_label": "Shown to improve endurance from a single serving",
+            "why": "Caffeine’s natural partner — for energy that stays smooth and endurance that lasts.",
+            "chips": "Endurance, Caffeine partner, Works from day one",
+            "warn": false,
+            "open": false
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "key": "citicoline",
+            "name": "Citicoline (CDP‑Choline)",
+            "dose": "250 mg",
+            "hl_chip": "Clinical dose",
+            "goals": "focus",
+            "goal_chips": "Focus",
+            "hl": "250 mg",
+            "hl_label": "The exact dose used in the clinical study",
+            "why": "Premium, highly bioavailable choline for attention that holds through long work blocks.",
+            "chips": "Clinical dose, Attention, Results in 28 days",
+            "warn": false,
+            "open": false
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "key": "caffeine",
+            "name": "Caffeine",
+            "dose": "100 mg",
+            "hl_chip": "Alert from minute 1",
+            "goals": "focus, energy",
+            "goal_chips": "Focus, Energy",
+            "hl": "Minute 1",
+            "hl_label": "Alertness from the first sip",
+            "why": "The world’s most proven performance ingredient — one coffee’s worth, smoothed by taurine and L‑tyrosine.",
+            "chips": "Alertness, Attention & vigilance, Smooth, not jittery",
+            "warn": false,
+            "open": false
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "key": "sodium",
+            "name": "Sodium (as citrate)",
+            "dose": "600 mg",
+            "hl_chip": "Full morning hydration",
+            "goals": "hydration",
+            "goal_chips": "Hydration",
+            "hl": "600 mg",
+            "hl_label": "More sodium than a typical electrolyte stick",
+            "why": "Replaces what the night took, so your body and brain start fully hydrated.",
+            "chips": "Morning hydration, Training-ready, Citrate form",
+            "warn": false,
+            "open": false
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "key": "potassium",
+            "name": "Potassium (as citrate)",
+            "dose": "400 mg · 20% RI",
+            "hl_chip": "EU-approved",
+            "goals": "hydration, performance",
+            "goal_chips": "Hydration, Performance",
+            "hl": "EU-approved",
+            "hl_label": "For normal muscle function",
+            "why": "Sodium’s partner in a complete electrolyte balance — and approved for your muscles.",
+            "chips": "Muscle function, Electrolyte balance, 20% RI",
+            "warn": false,
+            "open": false
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "key": "magnesium",
+            "name": "Magnesium (as citrate)",
+            "dose": "375 mg · 100% RI",
+            "hl_chip": "100% RI",
+            "goals": "energy, performance, hydration",
+            "goal_chips": "Energy, Performance, Hydration",
+            "hl": "100%",
+            "hl_label": "Your full daily magnesium in one sachet",
+            "why": "The mineral with three EU-approved claims for energy, mind and muscles — fully dosed.",
+            "chips": "3 EU-approved claims, Less tiredness, 100% RI",
+            "warn": false,
+            "open": false
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "EU-approved claim",
+            "eu": false,
+            "title": "Increases physical performance in successive bursts of short-term, high intensity exercise.",
+            "authors": "EFSA NDA Panel, EFSA Journal",
+            "year": "2011",
+            "design": "Scientific opinion",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.2903/j.efsa.2011.2303"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Position stand",
+            "eu": false,
+            "title": "Proven to increase high-intensity performance and training adaptations — with an excellent safety record.",
+            "authors": "Kreider et al., Journal of the International Society of Sports Nutrition",
+            "year": "2017",
+            "design": "Expert position stand",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.1186/s12970-017-0173-z"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Meta-analysis",
+            "eu": false,
+            "title": "Shown to improve memory, attention time and information processing speed in adults.",
+            "authors": "Xu et al., Frontiers in Nutrition",
+            "year": "2024",
+            "design": "Meta-analysis of randomised controlled trials",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.3389/fnut.2024.1424972"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Clinical trial",
+            "eu": false,
+            "title": "Creatine boosted cognitive performance in sleep-deprived people — the effect peaked within hours.",
+            "authors": "Gordji-Nejad et al., Scientific Reports",
+            "year": "2024",
+            "design": "Double-blind, randomised crossover",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.1038/s41598-024-54249-9"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Systematic review",
+            "eu": false,
+            "title": "Short-term memory and reasoning improved with creatine in healthy adults.",
+            "authors": "Avgerinos et al., Experimental Gerontology",
+            "year": "2018",
+            "design": "Review of 6 RCTs, 281 participants",
+            "ingredients": "creatine",
+            "link": "https://doi.org/10.1016/j.exger.2018.04.013"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Systematic review",
+            "eu": false,
+            "title": "An effective cognitive enhancer exactly when it matters: under stress and high mental demand.",
+            "authors": "Jongkees et al., Journal of Psychiatric Research",
+            "year": "2015",
+            "design": "Review of human studies",
+            "ingredients": "l-tyrosine",
+            "link": "https://doi.org/10.1016/j.jpsychires.2015.08.014"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Clinical trial",
+            "eu": false,
+            "title": "Tyrosine improved working-memory performance on demanding tasks.",
+            "authors": "Colzato et al., Frontiers in Behavioral Neuroscience",
+            "year": "2013",
+            "design": "Double-blind, placebo-controlled",
+            "ingredients": "l-tyrosine",
+            "link": "https://doi.org/10.3389/fnbeh.2013.00200"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Meta-analysis",
+            "eu": false,
+            "title": "A single dose of taurine improved endurance performance.",
+            "authors": "Waldron et al., Sports Medicine",
+            "year": "2018",
+            "design": "Meta-analysis of 10 studies",
+            "ingredients": "taurine",
+            "link": "https://doi.org/10.1007/s40279-018-0896-2"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Clinical trial",
+            "eu": false,
+            "title": "Taurine combined with caffeine boosted mental performance and mood.",
+            "authors": "Seidl et al., Amino Acids",
+            "year": "2000",
+            "design": "Placebo-controlled",
+            "ingredients": "taurine",
+            "link": "https://doi.org/10.1007/s007260070013"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Clinical trial",
+            "eu": false,
+            "title": "250 mg citicoline daily led to fewer attention errors than placebo after 28 days.",
+            "authors": "McGlade et al., Food and Nutrition Sciences",
+            "year": "2012",
+            "design": "Double-blind, randomised, placebo-controlled",
+            "ingredients": "citicoline",
+            "link": "https://doi.org/10.4236/fns.2012.36103"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Position stand",
+            "eu": false,
+            "title": "Proven to improve cognitive function, including attention and vigilance, in most people.",
+            "authors": "Guest et al., Journal of the International Society of Sports Nutrition",
+            "year": "2021",
+            "design": "Expert position stand",
+            "ingredients": "caffeine",
+            "link": "https://doi.org/10.1186/s12970-020-00383-4"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "Position stand",
+            "eu": false,
+            "title": "Starting well hydrated is key — and drinks with electrolytes can outperform water alone.",
+            "authors": "Sawka et al. (ACSM), Medicine & Science in Sports & Exercise",
+            "year": "2007",
+            "design": "Position stand",
+            "ingredients": "sodium, potassium",
+            "link": "https://doi.org/10.1249/mss.0b013e31802ca597"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "EU-approved claim",
+            "eu": false,
+            "title": "Potassium contributes to normal muscle function.",
+            "authors": "Regulation (EU) No 432/2012",
+            "year": "",
+            "design": "EU register of health claims",
+            "ingredients": "potassium",
+            "link": "https://eur-lex.europa.eu/eli/reg/2012/432/oj"
+          }
+        },
+        {
+          "type": "study",
+          "settings": {
+            "label": "EU-approved claim",
+            "eu": false,
+            "title": "Magnesium contributes to a reduction of tiredness and fatigue, to normal psychological function and to normal muscle function.",
+            "authors": "EFSA NDA Panel, EFSA Journal",
+            "year": "2010",
+            "design": "Scientific opinion",
+            "ingredients": "magnesium",
+            "link": "https://doi.org/10.2903/j.efsa.2010.1807"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
