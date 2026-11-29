@@ -1,0 +1,51 @@
+{%- assign s = section.settings -%}
+<section class="sec">
+  <div class="sec__in">
+    <div class="sec__head">
+      <h1 class="h2">{{ s.heading }}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="srch">
+        <label class="sr-only" for="SearchInput">{{ s.heading }}</label>
+        <input id="SearchInput" class="srch__input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ s.placeholder }}">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="btn" type="submit">{{ s.button_label }}</button>
+      </form>
+    </div>
+    {%- if search.performed -%}
+      {%- paginate search.results by 12 -%}
+        {%- if search.results_count > 0 -%}
+          <div class="pgrid">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- else -%}
+                <a class="card pc" href="{{ item.url }}">
+                  <div class="pc__body">
+                    <div class="pc__title">{{ item.title }}</div>
+                    {%- if item.content != blank -%}<p class="muted">{{ item.content | strip_html | truncatewords: 24 }}</p>{%- endif -%}
+                  </div>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- if paginate.pages > 1 -%}
+            <nav class="pager" aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>
+          {%- endif -%}
+        {%- else -%}
+          <p class="lead">{{ s.no_results | replace: '{terms}', search.terms }}</p>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Search" },
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Search products, ingredients, questions" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Search" },
+    { "type": "text", "id": "no_results", "label": "No results text", "info": "{terms} is replaced by the search terms.", "default": "No results for “{terms}”." }
+  ]
+}
+{% endschema %}

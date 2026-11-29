@@ -1,0 +1,16 @@
+{%- comment -%}
+  Simple product card used on collection and search pages.
+  Params: product
+{%- endcomment -%}
+<a class="card pc" href="{{ product.url }}">
+  <div class="media pc__media">
+    {%- render 'media', image: product.featured_image, width: 800, sizes: '(min-width: 768px) 33vw, 100vw' -%}
+  </div>
+  <div class="pc__body">
+    <div class="pc__title">{{ product.title }}</div>
+    <div class="pc__price">
+      {%- if product.price_varies -%}{{ 'general.from' | t }} {% endif -%}
+      {{ product.price_min | money_without_trailing_zeros }}
+    </div>
+  </div>
+</a>

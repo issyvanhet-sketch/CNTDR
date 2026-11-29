@@ -13,7 +13,9 @@
     "helpful_links": "Helpful links",
     "rating": "{{ count }} out of 5 stars",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "from": "From",
+    "pagination": "Pagination"
   },
   "buttons": {
     "add_to_cart": "Add to cart",
@@ -46,5 +48,14 @@
     "quantity": "Quantity for {{ product }}",
     "updated": "Cart updated",
     "error": "Could not update the cart. Reloading…"
+  },
+  "gift_card": {
+    "title": "Your gift card",
+    "initial_value": "Initial value: {{ value }}",
+    "expired": "Expired or disabled",
+    "expires_on": "Valid until {{ date }}",
+    "code": "Gift card code",
+    "shop": "Shop CNTDR AM",
+    "print": "Print"
   }
 }

@@ -13,7 +13,9 @@
     "helpful_links": "Handige links",
     "rating": "{{ count }} van de 5 sterren",
     "previous": "Vorige",
-    "next": "Volgende"
+    "next": "Volgende",
+    "from": "Vanaf",
+    "pagination": "Paginering"
   },
   "buttons": {
     "add_to_cart": "In winkelwagen",
@@ -46,5 +48,14 @@
     "quantity": "Aantal voor {{ product }}",
     "updated": "Winkelwagen bijgewerkt",
     "error": "Winkelwagen bijwerken mislukt. Pagina wordt herladen…"
+  },
+  "gift_card": {
+    "title": "Je cadeaukaart",
+    "initial_value": "Oorspronkelijke waarde: {{ value }}",
+    "expired": "Verlopen of uitgeschakeld",
+    "expires_on": "Geldig tot {{ date }}",
+    "code": "Code cadeaukaart",
+    "shop": "Shop CNTDR AM",
+    "print": "Afdrukken"
   }
 }

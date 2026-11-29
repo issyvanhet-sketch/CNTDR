@@ -142,3 +142,33 @@ main:focus{outline:none}
 .shopify-policy__container{max-width:760px;margin:0 auto;padding:var(--sec) var(--pad)}
 .shopify-policy__title{margin-bottom:clamp(24px,3vw,40px)}
 .shopify-policy__title h1{font-family:var(--sf);font-weight:400;font-size:var(--h1);line-height:1.05}
+
+/* standard templates: collection, search, page, password, gift card */
+.pgrid{display:grid;gap:16px;grid-template-columns:1fr;margin-top:32px}
+@media(min-width:768px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+.pc{display:flex;flex-direction:column;overflow:hidden}
+.pc__media{aspect-ratio:4/5}
+.pc__body{padding:16px 18px;display:grid;gap:4px}
+.pc__title{font-family:var(--sg);font-weight:500;font-size:var(--h4)}
+.pc__price{color:var(--soft);font-size:var(--sup)}
+.pager{margin-top:32px;display:flex;gap:12px;justify-content:center;font-size:var(--sup)}
+.pager .current{font-weight:700}
+.srch{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;max-width:560px}
+.srch__input{flex:1 1 240px;min-height:52px;padding:0 16px;border:1px solid var(--hair);border-radius:var(--rb);background:#fff;font:inherit;color:var(--gr)}
+.srch__input:focus{outline:2px solid var(--gr);outline-offset:1px}
+.pg{max-width:760px}
+.pg__body{margin-top:24px}
+.pw{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center}
+.pw__inner{max-width:560px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.pw__logo{margin-bottom:12px}
+.pw__form{justify-content:center;width:100%}
+.pw__msg{width:100%;font-size:var(--sup)}
+.pw__owner{margin-top:24px}
+.pw__owner summary{cursor:pointer;list-style:none}
+.pw__owner .srch{justify-content:center}
+.gc{max-width:560px;text-align:center;margin:0 auto}
+.gc__card{margin-top:24px;padding:32px 24px;display:grid;gap:12px;justify-items:center}
+.gc__amount{font-family:var(--sf);font-size:var(--h1);line-height:1}
+.gc__code{font-family:var(--sg);font-weight:500;font-size:var(--h4);letter-spacing:.12em;padding:10px 16px;border:1px dashed var(--gr);border-radius:var(--rb)}
+.gc__actions{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+@media print{.gc__actions{display:none}}
