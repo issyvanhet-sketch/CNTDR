@@ -63,3 +63,19 @@ Quality: page-hero, info-cards (pillars), quality-tests, info-cards (brands, dis
 - Cards and steps have a "Show when" setting that depends on those theme settings (see snippets/verified-condition.liquid); step 03 (Tested / Consistent) follows `lab_policy_confirmed` and the lab name.
 - Quality tests are hidden until you tick "Confirmed" on a test block. The brands section (Creapure, Cognizin) is disabled until you have confirmed you use them.
 - Extra tokens: `{made_in} {made_place} {standard}`.
+
+## Round 6 – About, FAQ, Contact (templates/page.about.json, page.faq.json, page.contact.json)
+Create three pages (Online Store → Pages) with handles `about`, `faq`, `contact` and the matching template (`page.about`, `page.faq`, `page.contact`). Page content stays empty.
+
+About: page-hero, founder-memo, founder-story, info-cards (beliefs), steps-grid (journey), info-cards (who), cta-banner, newsletter.
+- Founder memo: paste a link to an audio file (Settings → Files → copy link) in "Audio (English)" and optionally "Audio (Dutch)"; the Dutch one is used when the storefront locale is `nl`. Transcript is a rich-text setting. Without audio the section is hidden, unless "Show a preview without audio" is ticked (default off). Names come from Theme settings → Verified content → Founder names; the role is a section setting. Without JS the browser's own audio player is shown (`assets/voice-memo.js` adds the waveform player).
+- Founder story: only shown when Verified content → Founder story is filled (new lines = new paragraphs). The quote is an optional section setting.
+- Founded city / year chips: add them as "Chip" blocks in the About hero (empty by default).
+
+FAQ: page-hero (no image), faq-page, link-strip, cta-banner, newsletter.
+- Categories and questions are blocks of one section; a question belongs to a category through its "Category key". "Show when" hides questions that depend on Verified content / Shipping settings. The same blocks produce the FAQPage JSON-LD (untick "Output FAQPage structured data" to switch it off). The search box and category filter need JS (`assets/faq.js`); without JS the category tabs are plain anchor links.
+- Every question has an "Anchor ID" used by links from the Contact page.
+
+Contact: contact-hero, info-cards (quick answers), contact-form, link-strip (partnerships), cta-banner, newsletter.
+- The form is `{% form 'contact' %}`: name, email, order number, topic (blocks), message. Messages arrive at the store's customer email (Settings → Notifications → Customer email). Order number and topic are sent as extra fields in the message.
+- E-mail, phone, WhatsApp, opening hours, response time, partnerships email and company details come from Theme settings → Company. Empty = hidden.

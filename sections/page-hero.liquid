@@ -24,7 +24,7 @@
 -%}
 <section class="sec ph">
   <div class="sec__in ph__in">
-    <div class="ph__grid">
+    <div class="ph__grid{% if s.hide_image %} ph__grid--text{% endif %}">
       <div class="ph__body">
         {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
         {%- if s.heading != blank -%}<h1 class="ph__h">{{ s.heading }}</h1>{%- endif -%}
@@ -51,7 +51,7 @@
           </div>
         {%- endif -%}
       </div>
-      <div class="ph__vis"><div class="ph__glow"></div><div class="ph__img"><div class="media">{% render 'media', image: s.image, width: 1200, sizes: '(min-width: 1020px) 45vw, 100vw', loading: 'eager' %}</div></div></div>
+      {%- unless s.hide_image -%}<div class="ph__vis"><div class="ph__glow"></div><div class="ph__img"><div class="media">{% render 'media', image: s.image, width: 1200, sizes: '(min-width: 1020px) 45vw, 100vw', loading: 'eager' %}</div></div></div>{%- endunless -%}
     </div>
     {%- if stat_count > 0 -%}
       <div class="ph__stats">
@@ -70,6 +70,7 @@
 .ph__in{display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)}
 .ph__grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,56px);align-items:center}
 @media(min-width:1020px){.ph__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.ph__grid--text{grid-template-columns:1fr!important}
 .ph__body{display:flex;flex-direction:column;gap:clamp(16px,2vw,24px)}
 .ph__h{font-family:var(--sf);font-weight:400;font-size:var(--h1);line-height:1.05;max-width:16ch}
 .ph__p{margin:0;max-width:56ch;color:var(--soft)}
@@ -121,6 +122,12 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_image",
+      "label": "Hide the image (text only)",
+      "default": false
     },
     {
       "type": "header",
@@ -184,7 +191,7 @@
     },
     {
       "type": "cert",
-      "name": "Certificate logo",
+      "name": "Chip (optional logo)",
       "settings": [
         {
           "type": "text",

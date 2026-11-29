@@ -1,0 +1,719 @@
+{%- assign s = section.settings -%}
+{%- assign ld = '' -%}
+{%- assign vis_cats = ',' -%}
+{%- assign count = 0 -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'question' and block.settings.question != blank -%}
+    {%- capture ok %}{% render 'verified-condition', key: block.settings.condition %}{% endcapture -%}
+    {%- if ok != blank -%}
+      {%- assign count = count | plus: 1 -%}
+      {%- assign ckey = block.settings.category | handleize -%}
+      {%- assign vis_cats = vis_cats | append: ckey | append: ',' -%}
+      {%- if s.schema and block.settings.answer != blank -%}
+        {%- capture qq %}{% render 'tokens', text: block.settings.question %}{% endcapture -%}
+        {%- capture aa %}{% render 'tokens', text: block.settings.answer %}{% endcapture -%}
+        {%- assign qj = qq | strip | json -%}
+        {%- assign aj = aa | strip_html | strip | json -%}
+        {%- assign item = '{"@type":"Question","name":' | append: qj | append: ',"acceptedAnswer":{"@type":"Answer","text":' | append: aj | append: '}}' -%}
+        {%- if ld == blank -%}{%- assign ld = item -%}{%- else -%}{%- assign ld = ld | append: ',' | append: item -%}{%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if ld != blank -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ ld }}]}</script>
+{%- endif -%}
+<section class="sec fp"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %} data-faq>
+  <div class="sec__in fp__in">
+    <div class="fp__search">
+      <label class="fp__lbl" for="faq-search-{{ section.id }}">{{ s.search_label }}</label>
+      <input id="faq-search-{{ section.id }}" class="fp__fld" type="search" placeholder="{{ s.search_placeholder | escape }}" autocomplete="off" data-faq-search>
+    </div>
+    <nav class="fp__tabs" aria-label="{{ s.tabs_label | escape }}">
+      <a class="fp__tab is-on" href="#{{ s.anchor | default: 'questions' | handleize }}" data-faq-tab="all">{{ s.all_label }}</a>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          {%- assign key = block.settings.key | handleize -%}
+          {%- assign needle = ',' | append: key | append: ',' -%}
+          {%- if vis_cats contains needle -%}<a class="fp__tab" href="#cat-{{ key }}" data-faq-tab="{{ key }}" {{ block.shopify_attributes }}>{{ block.settings.title }}</a>{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+    <p class="fp__none" data-faq-none hidden>{{ s.no_match }}{%- if s.no_match_url != blank and s.no_match_link != blank %} <a class="lnk" href="{{ s.no_match_url }}">{{ s.no_match_link }}</a>{%- endif -%}</p>
+    {%- for cat in section.blocks -%}
+      {%- if cat.type == 'category' -%}
+        {%- assign key = cat.settings.key | handleize -%}
+        {%- assign needle = ',' | append: key | append: ',' -%}
+        {%- if vis_cats contains needle -%}
+          <div class="fp__group" id="cat-{{ key }}" data-faq-group="{{ key }}" {{ cat.shopify_attributes }}>
+            <h2 class="fp__gh">{{ cat.settings.title }}</h2>
+            <div class="fp__list">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'question' and block.settings.question != blank -%}
+                  {%- assign bkey = block.settings.category | handleize -%}
+                  {%- if bkey == key -%}
+                    {%- capture ok %}{% render 'verified-condition', key: block.settings.condition %}{% endcapture -%}
+                    {%- if ok != blank -%}
+                      {%- capture qq %}{% render 'tokens', text: block.settings.question %}{% endcapture -%}
+                      {%- capture aa %}{% render 'tokens', text: block.settings.answer %}{% endcapture -%}
+                      {%- assign qid = block.settings.anchor | default: qq | handleize -%}
+                      {%- assign hay = qq | append: ' ' | append: aa | strip_html | downcase | escape -%}
+                      {%- assign href = block.settings.link_url -%}
+                      {%- if href == blank and block.settings.link_product != blank -%}
+                        {%- capture href %}{% render 'product-link', product: block.settings.link_product, anchor: block.settings.link_anchor %}{% endcapture -%}
+                      {%- endif -%}
+                      <details class="qa" id="{{ qid }}" data-faq-item data-search="{{ hay }}"{% if block.settings.open %} open data-open-default{% endif %} {{ block.shopify_attributes }}>
+                        <summary><span class="qa__q">{{ qq | strip }}</span><span class="qa__sign" aria-hidden="true"></span></summary>
+                        <div class="qa__a">
+                          {%- if aa != blank -%}<p>{{ aa | strip }}</p>{%- endif -%}
+                          {%- if href != blank and block.settings.link_label != blank -%}<a class="lnk" href="{{ href }}">{{ block.settings.link_label }}</a>{%- endif -%}
+                          {%- if block.settings.note != blank -%}<p class="qa__note">{{ block.settings.note }}</p>{%- endif -%}
+                        </div>
+                      </details>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <script src="{{ 'faq.js' | asset_url }}" defer="defer"></script>
+</section>
+
+{% stylesheet %}
+.fp__in{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px);max-width:960px}
+.fp__search{display:none;flex-direction:column;gap:6px;max-width:520px}
+.js .fp__search{display:flex}
+.fp__lbl{font-size:var(--lab);color:var(--soft)}
+.fp__fld{min-height:48px;padding:0 14px;border:1px solid var(--hair);border-radius:var(--rb);background:var(--ww);font:inherit;color:var(--gr)}
+.fp__tabs{position:sticky;top:var(--nv-h,64px);z-index:10;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--ww);border-bottom:1px solid var(--hair);scrollbar-width:none}
+.fp__tabs::-webkit-scrollbar{display:none}
+.fp__tab{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--hair);border-radius:var(--rb);font-size:var(--sup);white-space:nowrap}
+.fp__tab.is-on{background:var(--gr);color:var(--ww);border-color:var(--gr)}
+.fp__none{margin:0}
+.fp__group{scroll-margin-top:calc(var(--nv-h,64px) + 72px)}
+.fp__gh{font-family:var(--sf);font-weight:400;font-size:var(--h3);line-height:1.1;margin-bottom:12px}
+.fp__list{border-top:1px solid var(--hair)}
+.qa{border-bottom:1px solid var(--hair);scroll-margin-top:calc(var(--nv-h,64px) + 72px)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:18px 0;min-height:52px}
+.qa summary::-webkit-details-marker{display:none}
+.qa__q{font-weight:500;font-size:var(--h4);line-height:1.3}
+.qa__sign{font-size:var(--h4);color:var(--soft)}
+.qa__sign::before{content:"+"}
+.qa[open] .qa__sign::before{content:"\2212"}
+.qa__a{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding-bottom:22px}
+.qa__a p{margin:0;max-width:64ch;font-size:var(--sup);color:var(--soft);line-height:1.6}
+.qa__note{font-size:var(--lab)!important}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FAQ page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "questions",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "search_label",
+      "label": "Search label",
+      "default": "Search questions"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Search questions"
+    },
+    {
+      "type": "text",
+      "id": "tabs_label",
+      "label": "Category navigation label",
+      "default": "Question categories"
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "'All' tab",
+      "default": "All"
+    },
+    {
+      "type": "text",
+      "id": "no_match",
+      "label": "No-results text",
+      "default": "No match."
+    },
+    {
+      "type": "text",
+      "id": "no_match_link",
+      "label": "No-results link label",
+      "default": "Ask us directly →"
+    },
+    {
+      "type": "url",
+      "id": "no_match_url",
+      "label": "No-results link"
+    },
+    {
+      "type": "checkbox",
+      "id": "schema",
+      "label": "Output FAQPage structured data (JSON-LD)",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "key",
+          "label": "Key",
+          "default": "product"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "The product"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category key",
+          "default": "product"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Anchor ID (for #links)",
+          "default": "what-is-cntdr-am"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What is CNTDR AM?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "A complete morning protocol in one sachet: creatine, L-tyrosine, taurine, citicoline, caffeine, sodium, potassium and magnesium. Built to win the first hours of your day — focus, energy, performance and hydration in ten seconds.",
+          "info": "Tokens: {monthly} {quarterly} {onetime} {days} {min_days} {ml} {dispatch} {delivery} {made_in} {lab_name}"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": ""
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        },
+        {
+          "type": "product",
+          "id": "link_product",
+          "label": "…or link to a product"
+        },
+        {
+          "type": "text",
+          "id": "link_anchor",
+          "label": "Anchor on the product page",
+          "default": ""
+        },
+        {
+          "type": "textarea",
+          "id": "note",
+          "label": "Footnote (optional)",
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "condition",
+          "label": "Show when",
+          "default": "always",
+          "options": [
+            {
+              "value": "always",
+              "label": "Always"
+            },
+            {
+              "value": "made_both",
+              "label": "Made-in and standard are set"
+            },
+            {
+              "value": "made_only",
+              "label": "Only made-in is set"
+            },
+            {
+              "value": "standard_only",
+              "label": "Only standard is set"
+            },
+            {
+              "value": "made_none",
+              "label": "Neither made-in nor standard is set"
+            },
+            {
+              "value": "standard_set",
+              "label": "Standard is set"
+            },
+            {
+              "value": "lab_named",
+              "label": "Lab name is set"
+            },
+            {
+              "value": "lab_confirmed",
+              "label": "Lab policy confirmed, no lab name"
+            },
+            {
+              "value": "lab_none",
+              "label": "No lab name, policy not confirmed"
+            },
+            {
+              "value": "lab_no_standard",
+              "label": "Lab name set, no standard"
+            },
+            {
+              "value": "nothing_verified",
+              "label": "No lab name and no standard"
+            },
+            {
+              "value": "shipping_set",
+              "label": "Dispatch line or delivery days are set"
+            },
+            {
+              "value": "shipping_unset",
+              "label": "Neither dispatch line nor delivery days are set"
+            },
+            {
+              "value": "made_set",
+              "label": "Made-in is set"
+            },
+            {
+              "value": "lab_policy_on",
+              "label": "Lab policy is confirmed"
+            },
+            {
+              "value": "lab_policy_off",
+              "label": "Lab policy is not confirmed"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ page",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "key": "product",
+            "title": "The product"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "key": "using",
+            "title": "Using it"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "key": "subs",
+            "title": "Subscriptions"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "key": "ship",
+            "title": "Shipping & returns"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "key": "guarantee",
+            "title": "Guarantee"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "key": "quality",
+            "title": "Quality & safety"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "what-is-cntdr-am",
+            "question": "What is CNTDR AM?",
+            "answer": "A complete morning protocol in one sachet: creatine, L-tyrosine, taurine, citicoline, caffeine, sodium, potassium and magnesium. Built to win the first hours of your day — focus, energy, performance and hydration in ten seconds.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "who-is-it-for",
+            "question": "Who is it for?",
+            "answer": "Founders, athletes, runners, professionals — anyone who wants the most from their day and their body. If you are pregnant, breastfeeding, sensitive to caffeine or taking medication, check with your doctor first.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "is-it-a-pre-workout",
+            "question": "Is it a pre-workout?",
+            "answer": "No. Training is one part of the morning, not the whole point. CNTDR AM is built for everything your first hours ask of you: the run, the deep work and what comes after.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "what-does-it-do",
+            "question": "What does it do?",
+            "answer": "Ingredients shown to support focus, energy and performance, plus four EU-approved health claims — including: Magnesium contributes to a reduction of tiredness and fatigue, and Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*",
+            "link_label": "See the science →",
+            "link_anchor": "",
+            "note": "*Beneficial effect obtained with a daily intake of 3 g of creatine. CNTDR AM contains 5 g per sachet.",
+            "condition": "always",
+            "open": false,
+            "link_url": "/pages/science"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "whats-inside",
+            "question": "What’s inside?",
+            "answer": "Eight actives, every dose on the label: Creatine 5 g · L-Tyrosine 1.5 g · Taurine 1 g · Citicoline 250 mg · Caffeine 100 mg · Sodium 600 mg · Potassium 400 mg · Magnesium 375 mg. No added sugar, no dyes, no maltodextrin, no proprietary blends.",
+            "link_label": "Full formula →",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "what-does-it-taste-like",
+            "question": "What does it taste like?",
+            "answer": "Natural citrus. Sweetened with steviol glycosides, no added sugar.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "why-sachets",
+            "question": "Why sachets instead of a tub?",
+            "answer": "Each sachet is one measured serving, sealed and easy to carry. No scoops, no measuring, and you can always count how many servings are left.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "how-do-i-take-it",
+            "question": "How do I take it?",
+            "answer": "Tear one sachet, add it to {ml}water and stir. Take it shortly after waking — that’s the whole ritual.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "when-will-i-notice-it",
+            "question": "When will I notice it?",
+            "answer": "Most people notice the caffeine and the ritual from day one. Creatine and magnesium build up over consistent daily use — give it at least three weeks.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "can-i-still-drink-coffee",
+            "question": "Can I still drink coffee?",
+            "answer": "Yes. One sachet contains 100 mg of caffeine, about one coffee. Count it in your daily caffeine intake.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "can-i-combine-it",
+            "question": "Can I combine it with other supplements?",
+            "answer": "Check the ingredient list against anything else you take, especially products containing caffeine or creatine. If in doubt, ask your doctor or pharmacist.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "is-it-suitable-for-everyone",
+            "question": "Is it suitable for everyone?",
+            "answer": "Contains caffeine (100 mg per sachet). Not recommended for children or pregnant or breastfeeding women. If you are sensitive to caffeine, take medication or have a medical condition, check with your doctor or pharmacist first. Count coffee and tea in your daily caffeine intake.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "subs",
+            "anchor": "how-do-the-subscriptions-work",
+            "question": "How do the subscriptions work?",
+            "answer": "Monthly: {monthly} for 30 sachets, billed and delivered every 30 days. 3‑Month: {quarterly} for 90 sachets delivered together, billed and delivered every 90 days. The Welcome Kit comes with your first subscription delivery only. One‑time purchases are {onetime} for 30 sachets, with no renewal and no Welcome Kit.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "subs",
+            "anchor": "whats-in-the-welcome-kit",
+            "question": "What’s in the Welcome Kit?",
+            "answer": "A steel shaker, a travel tin for 7 sachets and the 30-day protocol card. It comes with your first subscription delivery.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "subs",
+            "anchor": "how-do-i-pause-skip-or-cancel",
+            "question": "How do I pause, skip or cancel?",
+            "answer": "Log in to your account and pause, skip or cancel before your next billing date. Or email us and we’ll do it for you.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "subs",
+            "anchor": "can-i-switch-plans",
+            "question": "Can I switch plans?",
+            "answer": "Yes. Switch between monthly and 3-Month in your account, effective from your next delivery.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "ship",
+            "anchor": "where-do-you-ship",
+            "question": "Where do you ship?",
+            "answer": "Free shipping to the Netherlands and Belgium. Other countries: shipping is calculated at checkout.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "ship",
+            "anchor": "when-will-my-order-arrive",
+            "question": "When will my order arrive?",
+            "answer": "{dispatch} {delivery}",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "shipping_set",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "ship",
+            "anchor": "can-i-return-my-order",
+            "question": "Can I return my order?",
+            "answer": "Unopened products can be returned within 14 days of delivery. See Returns & withdrawal for how it works.",
+            "link_label": "Returns & withdrawal →",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false,
+            "link_url": "/policies/refund-policy"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "ship",
+            "anchor": "payment-methods",
+            "question": "Which payment methods can I use?",
+            "answer": "iDEAL, Bancontact, Klarna, Apple Pay, Google Pay, PayPal, Visa and Mastercard.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "guarantee",
+            "anchor": "what-does-the-60-day-guarantee-cover",
+            "question": "What does the {days}-day guarantee cover?",
+            "answer": "Your first order, one box per customer — on the 3‑Month subscription, that is one of the three boxes in your first delivery. Use it for at least {min_days} days, then email us with your order number within {days} days of delivery and we refund that box. No return shipping. The Welcome Kit is yours to keep. Claiming a refund also cancels your subscription.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "quality",
+            "anchor": "how-do-you-guarantee-quality",
+            "question": "How do you guarantee quality?",
+            "answer": "Every batch is tested before release, and reports are published per batch number on our Quality page.",
+            "link_label": "Quality page →",
+            "link_anchor": "",
+            "note": "",
+            "condition": "lab_policy_on",
+            "open": false,
+            "link_url": "/pages/quality"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "quality",
+            "anchor": "how-do-you-guarantee-quality",
+            "question": "How do you guarantee quality?",
+            "answer": "Every active and every dose is on the label. See our full quality standard on the Quality page.",
+            "link_label": "Quality page →",
+            "link_anchor": "",
+            "note": "",
+            "condition": "lab_policy_off",
+            "open": false,
+            "link_url": "/pages/quality"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "category": "quality",
+            "anchor": "where-is-it-made",
+            "question": "Where is it made?",
+            "answer": "{made_in}.",
+            "link_label": "Quality page →",
+            "link_anchor": "",
+            "note": "",
+            "condition": "made_set",
+            "open": false,
+            "link_url": "/pages/quality"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

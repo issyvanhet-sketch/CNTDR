@@ -1,7 +1,7 @@
 {%- comment -%}
   Outputs 'true' when the condition matches the Theme settings → Verified content, otherwise nothing.
   Usage: {% capture ok %}{% render 'verified-condition', key: block.settings.condition %}{% endcapture %}{% if ok != blank %}…{% endif %}
-  Keys: always, made_both, made_only, standard_only, made_none, standard_set, lab_named, lab_confirmed, lab_none, lab_no_standard, nothing_verified
+  Keys: always, made_both, made_only, standard_only, made_none, standard_set, lab_named, lab_confirmed, lab_none, lab_no_standard, nothing_verified, shipping_set, shipping_unset, made_set, lab_policy_on, lab_policy_off
 {%- endcomment -%}
 {%- liquid
   assign has_made = false
@@ -52,6 +52,24 @@
       endif
     when 'lab_no_standard'
       if has_lab and has_std == false
+        assign ok = true
+      endif
+    when 'shipping_set'
+      if settings.dispatch_line != blank or settings.delivery_days != blank
+        assign ok = true
+      endif
+    when 'shipping_unset'
+      if settings.dispatch_line == blank and settings.delivery_days == blank
+        assign ok = true
+      endif
+    when 'made_set'
+      assign ok = has_made
+    when 'lab_policy_on'
+      if settings.lab_policy_confirmed
+        assign ok = true
+      endif
+    when 'lab_policy_off'
+      if settings.lab_policy_confirmed == false
         assign ok = true
       endif
     when 'nothing_verified'

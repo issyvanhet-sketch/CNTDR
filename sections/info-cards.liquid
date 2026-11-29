@@ -15,6 +15,7 @@
         {%- if ok != blank -%}
           <div class="card ic__card" {{ block.shopify_attributes }}>
             {%- if block.settings.image != blank -%}<span class="ic__logo"><span class="media">{% render 'media', image: block.settings.image, width: 400, sizes: '160px' %}</span></span>{%- endif -%}
+            {%- if block.settings.eyebrow != blank -%}<div class="eb">{{ block.settings.eyebrow }}</div>{%- endif -%}
             {%- if block.settings.title != blank -%}<h3 class="ic__t">{{ block.settings.title }}</h3>{%- endif -%}
             {%- if block.settings.text != blank -%}<p class="ic__p">{% render 'tokens', text: block.settings.text %}</p>{%- endif -%}
             {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}<a class="lnk" href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>{%- endif -%}
@@ -90,6 +91,12 @@
         },
         {
           "type": "text",
+          "id": "eyebrow",
+          "label": "Small label above the title (optional)",
+          "default": ""
+        },
+        {
+          "type": "text",
           "id": "title",
           "label": "Title",
           "default": "Built to work together"
@@ -161,6 +168,26 @@
             {
               "value": "nothing_verified",
               "label": "No lab name and no standard"
+            },
+            {
+              "value": "shipping_set",
+              "label": "Dispatch line or delivery days are set"
+            },
+            {
+              "value": "shipping_unset",
+              "label": "Neither dispatch line nor delivery days are set"
+            },
+            {
+              "value": "made_set",
+              "label": "Made-in is set"
+            },
+            {
+              "value": "lab_policy_on",
+              "label": "Lab policy is confirmed"
+            },
+            {
+              "value": "lab_policy_off",
+              "label": "Lab policy is not confirmed"
             }
           ]
         }

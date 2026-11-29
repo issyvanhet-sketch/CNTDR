@@ -1,0 +1,254 @@
+{%- assign s = section.settings -%}
+{%- assign has_company = false -%}
+{%- if settings.company_name != blank or settings.company_address != blank or settings.company_kvk != blank or settings.company_vat != blank -%}{%- assign has_company = true -%}{%- endif -%}
+{%- assign privacy = shop.privacy_policy.url | default: routes.root_url -%}
+<section class="sec cf"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="sec__in cf__in">
+    <div class="card cf__card">
+      {%- form 'contact', class: 'cf__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="cf__ok" role="status">
+            {%- if s.success_title != blank -%}<h2 class="cf__h">{{ s.success_title }}</h2>{%- endif -%}
+            {%- if settings.response_time != blank -%}<p>{{ s.success_text | replace: '{response_time}', settings.response_time }}</p>{%- else -%}<p>{{ s.success_text_fallback }}</p>{%- endif -%}
+          </div>
+        {%- else -%}
+          {%- if s.title != blank -%}<h2 class="cf__h">{{ s.title }}</h2>{%- endif -%}
+          {%- if form.errors -%}<p class="cf__err" role="alert">{{ s.error_title }}</p>{%- endif -%}
+          <div class="cf__f"><label class="cf__l" for="cf-name-{{ section.id }}">{{ s.name_label }}</label><input id="cf-name-{{ section.id }}" class="cf__fld" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}"></div>
+          <div class="cf__f"><label class="cf__l" for="cf-email-{{ section.id }}">{{ s.email_label }}</label><input id="cf-email-{{ section.id }}" class="cf__fld" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>{%- if form.errors contains 'email' -%}<div class="cf__e" role="alert">{{ s.email_error }}</div>{%- endif -%}</div>
+          <div class="cf__f"><label class="cf__l" for="cf-order-{{ section.id }}">{{ s.order_label }} <span class="muted">{{ s.optional }}</span></label><input id="cf-order-{{ section.id }}" class="cf__fld" type="text" name="contact[{{ s.order_label | escape }}]"></div>
+          {%- if section.blocks.size > 0 -%}
+            <div class="cf__f"><label class="cf__l" for="cf-topic-{{ section.id }}">{{ s.topic_label }}</label>
+              <select id="cf-topic-{{ section.id }}" class="cf__fld" name="contact[{{ s.topic_label | escape }}]" required>
+                <option value="">{{ s.topic_placeholder }}</option>
+                {%- for block in section.blocks -%}{%- if block.settings.name != blank -%}<option value="{{ block.settings.name | escape }}" {{ block.shopify_attributes }}>{{ block.settings.name }}</option>{%- endif -%}{%- endfor -%}
+              </select></div>
+          {%- endif -%}
+          <div class="cf__f"><label class="cf__l" for="cf-msg-{{ section.id }}">{{ s.message_label }}</label><textarea id="cf-msg-{{ section.id }}" class="cf__fld cf__ta" name="contact[body]" required minlength="10" rows="6">{{ form.body }}</textarea></div>
+          <div class="cf__act"><button type="submit" class="btn">{{ s.submit_label }}</button>{%- if s.consent_text != blank -%}<span class="cf__consent">{{ s.consent_text }} <a class="lnk" href="{{ privacy }}">{{ s.privacy_label }}</a>.</span>{%- endif -%}</div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+    {%- if has_company -%}
+      <div class="cf__co">
+        {%- if s.company_title != blank -%}<div class="eb">{{ s.company_title }}</div>{%- endif -%}
+        {%- if settings.company_name != blank -%}<div class="cf__cn">{{ settings.company_name }}</div>{%- endif -%}
+        {%- if settings.company_address != blank -%}<div class="cf__addr">{{ settings.company_address | newline_to_br }}{%- if settings.company_address_is_correspondence and s.correspondence_text != blank -%}<span class="muted"> · {{ s.correspondence_text }}</span>{%- endif -%}</div>{%- endif -%}
+        {%- if settings.company_kvk != blank -%}<div><span class="muted">{{ s.kvk_label }}</span> {{ settings.company_kvk }}</div>{%- endif -%}
+        {%- if settings.company_vat != blank -%}<div><span class="muted">{{ s.vat_label }}</span> {{ settings.company_vat }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.cf__in{display:grid;grid-template-columns:1fr;gap:clamp(24px,3vw,40px);align-items:start}
+@media(min-width:1020px){.cf__in{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr)}}
+.cf__form{display:flex;flex-direction:column;gap:18px}
+.cf__h{font-family:var(--sf);font-weight:400;font-size:var(--h2);line-height:1.1}
+.cf__f{display:flex;flex-direction:column;gap:6px}
+.cf__l{font-size:var(--lab);color:var(--soft)}
+.cf__fld{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--hair);border-radius:var(--rb);background:var(--ww);font:inherit;color:var(--gr)}
+.cf__fld[aria-invalid="true"]{border-color:#9b2c2c}
+.cf__ta{min-height:160px;resize:vertical}
+.cf__e,.cf__err{font-size:var(--lab);color:#9b2c2c;margin:0}
+.cf__act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.cf__consent{font-size:var(--lab);color:var(--soft)}
+.cf__ok p{margin:10px 0 0;color:var(--soft)}
+.cf__co{display:flex;flex-direction:column;gap:8px;font-size:var(--sup)}
+.cf__cn{font-weight:500}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "form",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Form heading",
+      "default": "Send us a message"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "label": "Name label",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "order_label",
+      "label": "Order number label",
+      "default": "Order number"
+    },
+    {
+      "type": "text",
+      "id": "optional",
+      "label": "'optional' label",
+      "default": "(optional)"
+    },
+    {
+      "type": "text",
+      "id": "topic_label",
+      "label": "Topic label",
+      "default": "Topic"
+    },
+    {
+      "type": "text",
+      "id": "topic_placeholder",
+      "label": "Topic placeholder",
+      "default": "Choose a topic"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "label": "Message label",
+      "default": "Message"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button",
+      "default": "Send message"
+    },
+    {
+      "type": "text",
+      "id": "consent_text",
+      "label": "Consent text",
+      "default": "By sending this form you agree to our"
+    },
+    {
+      "type": "text",
+      "id": "privacy_label",
+      "label": "Privacy link label",
+      "default": "Privacy policy"
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Success title",
+      "default": "Message sent."
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Success text",
+      "default": "We’ll get back to you within {response_time}."
+    },
+    {
+      "type": "text",
+      "id": "success_text_fallback",
+      "label": "Success text when the response time is empty",
+      "default": "We’ll get back to you."
+    },
+    {
+      "type": "text",
+      "id": "error_title",
+      "label": "Error message",
+      "default": "Something went wrong. Please check the fields and try again."
+    },
+    {
+      "type": "text",
+      "id": "email_error",
+      "label": "Email error",
+      "default": "Please enter a valid email address."
+    },
+    {
+      "type": "header",
+      "content": "Company details (Theme settings → Company; empty = hidden)"
+    },
+    {
+      "type": "text",
+      "id": "company_title",
+      "label": "Title",
+      "default": "Company details"
+    },
+    {
+      "type": "text",
+      "id": "correspondence_text",
+      "label": "Correspondence note",
+      "default": "Correspondence address — no visits"
+    },
+    {
+      "type": "text",
+      "id": "kvk_label",
+      "label": "KvK label",
+      "default": "KvK"
+    },
+    {
+      "type": "text",
+      "id": "vat_label",
+      "label": "VAT label",
+      "default": "VAT"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "Topic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Topic",
+          "default": "Order & delivery"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form",
+      "blocks": [
+        {
+          "type": "topic",
+          "settings": {
+            "name": "Order & delivery"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "name": "Subscription"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "name": "Product question"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "name": "Partnerships"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "name": "Other"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

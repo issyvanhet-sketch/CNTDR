@@ -1,0 +1,195 @@
+{
+  "sections": {
+    "hero": {
+      "type": "contact-hero",
+      "settings": {
+        "eyebrow": "Contact",
+        "heading": "Talk to a real person.",
+        "text": "Questions about your order, your subscription or the product? Send us a message — a real person on the CNTDR team will reply.",
+        "reply_template": "Replies within {response_time}",
+        "email_label": "Email",
+        "phone_label": "Phone",
+        "hours_label": "Opening hours",
+        "whatsapp_label": "WhatsApp us"
+      }
+    },
+    "quick": {
+      "type": "info-cards",
+      "settings": {
+        "anchor": "quick",
+        "style": "plain",
+        "eyebrow": "Quick answers",
+        "heading": "Faster than waiting for a reply."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Pause or cancel your subscription",
+            "text": "",
+            "link_label": "Read the answer →",
+            "condition": "always",
+            "link_url": "/pages/faq#how-do-i-pause-skip-or-cancel"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Where’s my order?",
+            "text": "",
+            "link_label": "Read the answer →",
+            "condition": "shipping_set",
+            "link_url": "/pages/faq#when-will-my-order-arrive"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Where’s my order?",
+            "text": "",
+            "link_label": "Read the answer →",
+            "condition": "shipping_unset",
+            "link_url": "/pages/faq#where-do-you-ship"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "title": "The 60-day guarantee",
+            "text": "",
+            "link_label": "Read the answer →",
+            "condition": "always",
+            "link_url": "/pages/faq#what-does-the-60-day-guarantee-cover"
+          }
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {
+            "title": "How to take it",
+            "text": "",
+            "link_label": "Read the answer →",
+            "condition": "always",
+            "link_url": "/pages/faq#how-do-i-take-it"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5"
+      ]
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "anchor": "form",
+        "title": "Send us a message",
+        "name_label": "Name",
+        "email_label": "Email",
+        "order_label": "Order number",
+        "optional": "(optional)",
+        "topic_label": "Topic",
+        "topic_placeholder": "Choose a topic",
+        "message_label": "Message",
+        "submit_label": "Send message",
+        "consent_text": "By sending this form you agree to our",
+        "privacy_label": "Privacy policy",
+        "success_title": "Message sent.",
+        "success_text": "We’ll get back to you within {response_time}.",
+        "success_text_fallback": "We’ll get back to you.",
+        "error_title": "Something went wrong. Please check the fields and try again.",
+        "email_error": "Please enter a valid email address.",
+        "company_title": "Company details",
+        "correspondence_text": "Correspondence address — no visits",
+        "kvk_label": "KvK",
+        "vat_label": "VAT"
+      },
+      "blocks": {
+        "topic-1": {
+          "type": "topic",
+          "settings": {
+            "name": "Order & delivery"
+          }
+        },
+        "topic-2": {
+          "type": "topic",
+          "settings": {
+            "name": "Subscription"
+          }
+        },
+        "topic-3": {
+          "type": "topic",
+          "settings": {
+            "name": "Product question"
+          }
+        },
+        "topic-4": {
+          "type": "topic",
+          "settings": {
+            "name": "Partnerships"
+          }
+        },
+        "topic-5": {
+          "type": "topic",
+          "settings": {
+            "name": "Other"
+          }
+        }
+      },
+      "block_order": [
+        "topic-1",
+        "topic-2",
+        "topic-3",
+        "topic-4",
+        "topic-5"
+      ]
+    },
+    "partnerships": {
+      "type": "link-strip",
+      "settings": {
+        "text": "Gyms, coaches, retailers or press? Let’s talk.",
+        "button_label": "",
+        "button_anchor": "buy",
+        "subtext": "",
+        "subtext_fallback": "",
+        "button_source": "partnerships"
+      }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "While you’re here",
+        "heading": "Your mornings, sorted.",
+        "text": "{start} to start. Pause or cancel anytime.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy",
+        "note": "",
+        "link_label": "",
+        "link_anchor": "guarantee"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Launch updates and protocol notes",
+        "discount_text": "Get {discount}% off your first order",
+        "email_label": "Email address",
+        "placeholder": "Email address",
+        "button_label": "Join",
+        "note": "Unsubscribe anytime.",
+        "success": "Thanks — you’re on the list.",
+        "error": "Please enter a valid email address."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "quick",
+    "form",
+    "partnerships",
+    "cta",
+    "newsletter"
+  ]
+}

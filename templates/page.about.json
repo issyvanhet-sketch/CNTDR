@@ -1,0 +1,230 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "About",
+        "heading": "Built by people who start early.",
+        "text": "CNTDR began with a simple frustration: seven tubs on the counter, four moments a day, and still no clear start to the morning. So we built the protocol we wanted ourselves.",
+        "text_lab": "",
+        "hide_image": false,
+        "show_made_in": false,
+        "show_standard": false
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "memo": {
+      "type": "founder-memo",
+      "settings": {
+        "anchor": "memo",
+        "title": "A word from the founder",
+        "founder_role": "",
+        "duration": "",
+        "show_preview": false,
+        "preview_text": "Good morning. This is where a short voice message from the founder will sit — a minute on why CNTDR exists and how to win your morning.",
+        "play_label": "Play founder message",
+        "pause_label": "Pause founder message",
+        "progress_label": "Founder message progress",
+        "transcript_open": "Read the transcript",
+        "transcript_close": "Hide the transcript"
+      }
+    },
+    "story": {
+      "type": "founder-story",
+      "settings": {
+        "anchor": "story",
+        "eyebrow": "Our story",
+        "heading": "Why CNTDR exists.",
+        "quote": ""
+      }
+    },
+    "believe": {
+      "type": "info-cards",
+      "settings": {
+        "anchor": "believe",
+        "style": "plain",
+        "eyebrow": "What we believe",
+        "heading": "Three ideas behind every sachet."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "The first hours decide the day.",
+            "text": "What you do before 9 sets the tone for everything after. We built CNTDR around those hours.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Simple beats perfect.",
+            "text": "One sachet you actually take every day beats a perfect stack you don’t. Consistency is the real performance enhancer.",
+            "link_label": "",
+            "condition": "always"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Nothing to hide.",
+            "text": "Every active and every dose on the label, every claim linked to its source.",
+            "link_label": "See the science →",
+            "condition": "always",
+            "link_url": "/pages/science"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "journey": {
+      "type": "steps-grid",
+      "settings": {
+        "eyebrow": "The journey",
+        "heading": "How CNTDR AM came together",
+        "size": "large"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "label": "01",
+            "title": "The problem",
+            "text": "Too many tubs, too many moments, no clear morning."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "label": "02",
+            "title": "The research",
+            "text": "Eight actives chosen for focus, energy, performance and hydration.",
+            "link_label": "See the science →",
+            "link_url": "/pages/science"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "label": "03",
+            "title": "The formula",
+            "text": "Dosed with intent, measured once, sealed in a sachet."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "label": "04",
+            "title": "The protocol",
+            "text": "One sachet, ten seconds, every morning. Built for people who expect more from their day."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "who": {
+      "type": "info-cards",
+      "settings": {
+        "anchor": "who",
+        "style": "plain",
+        "eyebrow": "Who it’s for",
+        "heading": "Built for people whose first hours decide the day"
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Deep work before the inbox opens",
+            "text": "One measured serving to start the working day, without measuring powders at the counter.",
+            "link_label": "",
+            "condition": "always",
+            "eyebrow": "Founders"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Training is one part of the morning",
+            "text": "A single sachet at the start of the day — hydrated and ready, at home or at the gym.",
+            "link_label": "",
+            "condition": "always",
+            "eyebrow": "Athletes"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Out the door before the city wakes",
+            "text": "Hydrated, alert and fuelled for the early miles — without seven products on the counter.",
+            "link_label": "",
+            "condition": "always",
+            "eyebrow": "Runners"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "title": "A routine that travels",
+            "text": "Sachets fit in a bag, so the same morning serving works at home, in the office or on the road.",
+            "link_label": "",
+            "condition": "always",
+            "eyebrow": "Professionals"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "Join the early ones",
+        "heading": "Win your morning with us.",
+        "text": "{start} to start. Pause or cancel anytime.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy",
+        "note": "",
+        "link_label": "{days}‑day guarantee on your first box — see terms",
+        "link_anchor": "guarantee"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Launch updates and protocol notes",
+        "discount_text": "Get {discount}% off your first order",
+        "email_label": "Email address",
+        "placeholder": "Email address",
+        "button_label": "Join",
+        "note": "Unsubscribe anytime.",
+        "success": "Thanks — you’re on the list.",
+        "error": "Please enter a valid email address."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "memo",
+    "story",
+    "believe",
+    "journey",
+    "who",
+    "cta",
+    "newsletter"
+  ]
+}

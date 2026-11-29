@@ -1,0 +1,494 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Questions, answered.",
+        "text": "Everything about CNTDR AM, your subscription and your order. Can’t find it? We’re one message away.",
+        "text_lab": "",
+        "hide_image": true,
+        "show_made_in": false,
+        "show_standard": false
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "questions": {
+      "type": "faq-page",
+      "settings": {
+        "anchor": "questions",
+        "search_label": "Search questions",
+        "search_placeholder": "Search questions",
+        "tabs_label": "Question categories",
+        "all_label": "All",
+        "no_match": "No match.",
+        "no_match_link": "Ask us directly →",
+        "schema": true,
+        "no_match_url": "/pages/contact"
+      },
+      "blocks": {
+        "category-1": {
+          "type": "category",
+          "settings": {
+            "key": "product",
+            "title": "The product"
+          }
+        },
+        "category-2": {
+          "type": "category",
+          "settings": {
+            "key": "using",
+            "title": "Using it"
+          }
+        },
+        "category-3": {
+          "type": "category",
+          "settings": {
+            "key": "subs",
+            "title": "Subscriptions"
+          }
+        },
+        "category-4": {
+          "type": "category",
+          "settings": {
+            "key": "ship",
+            "title": "Shipping & returns"
+          }
+        },
+        "category-5": {
+          "type": "category",
+          "settings": {
+            "key": "guarantee",
+            "title": "Guarantee"
+          }
+        },
+        "category-6": {
+          "type": "category",
+          "settings": {
+            "key": "quality",
+            "title": "Quality & safety"
+          }
+        },
+        "question-7": {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "what-is-cntdr-am",
+            "question": "What is CNTDR AM?",
+            "answer": "A complete morning protocol in one sachet: creatine, L-tyrosine, taurine, citicoline, caffeine, sodium, potassium and magnesium. Built to win the first hours of your day — focus, energy, performance and hydration in ten seconds.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": true
+          }
+        },
+        "question-8": {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "who-is-it-for",
+            "question": "Who is it for?",
+            "answer": "Founders, athletes, runners, professionals — anyone who wants the most from their day and their body. If you are pregnant, breastfeeding, sensitive to caffeine or taking medication, check with your doctor first.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-9": {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "is-it-a-pre-workout",
+            "question": "Is it a pre-workout?",
+            "answer": "No. Training is one part of the morning, not the whole point. CNTDR AM is built for everything your first hours ask of you: the run, the deep work and what comes after.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-10": {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "what-does-it-do",
+            "question": "What does it do?",
+            "answer": "Ingredients shown to support focus, energy and performance, plus four EU-approved health claims — including: Magnesium contributes to a reduction of tiredness and fatigue, and Creatine increases physical performance in successive bursts of short-term, high intensity exercise.*",
+            "link_label": "See the science →",
+            "link_anchor": "",
+            "note": "*Beneficial effect obtained with a daily intake of 3 g of creatine. CNTDR AM contains 5 g per sachet.",
+            "condition": "always",
+            "open": false,
+            "link_url": "/pages/science"
+          }
+        },
+        "question-11": {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "whats-inside",
+            "question": "What’s inside?",
+            "answer": "Eight actives, every dose on the label: Creatine 5 g · L-Tyrosine 1.5 g · Taurine 1 g · Citicoline 250 mg · Caffeine 100 mg · Sodium 600 mg · Potassium 400 mg · Magnesium 375 mg. No added sugar, no dyes, no maltodextrin, no proprietary blends.",
+            "link_label": "Full formula →",
+            "link_anchor": "facts",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-12": {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "what-does-it-taste-like",
+            "question": "What does it taste like?",
+            "answer": "Natural citrus. Sweetened with steviol glycosides, no added sugar.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-13": {
+          "type": "question",
+          "settings": {
+            "category": "product",
+            "anchor": "why-sachets",
+            "question": "Why sachets instead of a tub?",
+            "answer": "Each sachet is one measured serving, sealed and easy to carry. No scoops, no measuring, and you can always count how many servings are left.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-14": {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "how-do-i-take-it",
+            "question": "How do I take it?",
+            "answer": "Tear one sachet, add it to {ml}water and stir. Take it shortly after waking — that’s the whole ritual.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-15": {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "when-will-i-notice-it",
+            "question": "When will I notice it?",
+            "answer": "Most people notice the caffeine and the ritual from day one. Creatine and magnesium build up over consistent daily use — give it at least three weeks.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-16": {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "can-i-still-drink-coffee",
+            "question": "Can I still drink coffee?",
+            "answer": "Yes. One sachet contains 100 mg of caffeine, about one coffee. Count it in your daily caffeine intake.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-17": {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "can-i-combine-it",
+            "question": "Can I combine it with other supplements?",
+            "answer": "Check the ingredient list against anything else you take, especially products containing caffeine or creatine. If in doubt, ask your doctor or pharmacist.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-18": {
+          "type": "question",
+          "settings": {
+            "category": "using",
+            "anchor": "is-it-suitable-for-everyone",
+            "question": "Is it suitable for everyone?",
+            "answer": "Contains caffeine (100 mg per sachet). Not recommended for children or pregnant or breastfeeding women. If you are sensitive to caffeine, take medication or have a medical condition, check with your doctor or pharmacist first. Count coffee and tea in your daily caffeine intake.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-19": {
+          "type": "question",
+          "settings": {
+            "category": "subs",
+            "anchor": "how-do-the-subscriptions-work",
+            "question": "How do the subscriptions work?",
+            "answer": "Monthly: {monthly} for 30 sachets, billed and delivered every 30 days. 3‑Month: {quarterly} for 90 sachets delivered together, billed and delivered every 90 days. The Welcome Kit comes with your first subscription delivery only. One‑time purchases are {onetime} for 30 sachets, with no renewal and no Welcome Kit.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-20": {
+          "type": "question",
+          "settings": {
+            "category": "subs",
+            "anchor": "whats-in-the-welcome-kit",
+            "question": "What’s in the Welcome Kit?",
+            "answer": "A steel shaker, a travel tin for 7 sachets and the 30-day protocol card. It comes with your first subscription delivery.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-21": {
+          "type": "question",
+          "settings": {
+            "category": "subs",
+            "anchor": "how-do-i-pause-skip-or-cancel",
+            "question": "How do I pause, skip or cancel?",
+            "answer": "Log in to your account and pause, skip or cancel before your next billing date. Or email us and we’ll do it for you.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-22": {
+          "type": "question",
+          "settings": {
+            "category": "subs",
+            "anchor": "can-i-switch-plans",
+            "question": "Can I switch plans?",
+            "answer": "Yes. Switch between monthly and 3-Month in your account, effective from your next delivery.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-23": {
+          "type": "question",
+          "settings": {
+            "category": "ship",
+            "anchor": "where-do-you-ship",
+            "question": "Where do you ship?",
+            "answer": "Free shipping to the Netherlands and Belgium. Other countries: shipping is calculated at checkout.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-24": {
+          "type": "question",
+          "settings": {
+            "category": "ship",
+            "anchor": "when-will-my-order-arrive",
+            "question": "When will my order arrive?",
+            "answer": "{dispatch} {delivery}",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "shipping_set",
+            "open": false
+          }
+        },
+        "question-25": {
+          "type": "question",
+          "settings": {
+            "category": "ship",
+            "anchor": "can-i-return-my-order",
+            "question": "Can I return my order?",
+            "answer": "Unopened products can be returned within 14 days of delivery. See Returns & withdrawal for how it works.",
+            "link_label": "Returns & withdrawal →",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false,
+            "link_url": "/policies/refund-policy"
+          }
+        },
+        "question-26": {
+          "type": "question",
+          "settings": {
+            "category": "ship",
+            "anchor": "payment-methods",
+            "question": "Which payment methods can I use?",
+            "answer": "iDEAL, Bancontact, Klarna, Apple Pay, Google Pay, PayPal, Visa and Mastercard.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-27": {
+          "type": "question",
+          "settings": {
+            "category": "guarantee",
+            "anchor": "what-does-the-60-day-guarantee-cover",
+            "question": "What does the {days}-day guarantee cover?",
+            "answer": "Your first order, one box per customer — on the 3‑Month subscription, that is one of the three boxes in your first delivery. Use it for at least {min_days} days, then email us with your order number within {days} days of delivery and we refund that box. No return shipping. The Welcome Kit is yours to keep. Claiming a refund also cancels your subscription.",
+            "link_label": "",
+            "link_anchor": "",
+            "note": "",
+            "condition": "always",
+            "open": false
+          }
+        },
+        "question-28": {
+          "type": "question",
+          "settings": {
+            "category": "quality",
+            "anchor": "how-do-you-guarantee-quality",
+            "question": "How do you guarantee quality?",
+            "answer": "Every batch is tested before release, and reports are published per batch number on our Quality page.",
+            "link_label": "Quality page →",
+            "link_anchor": "",
+            "note": "",
+            "condition": "lab_policy_on",
+            "open": false,
+            "link_url": "/pages/quality"
+          }
+        },
+        "question-29": {
+          "type": "question",
+          "settings": {
+            "category": "quality",
+            "anchor": "how-do-you-guarantee-quality",
+            "question": "How do you guarantee quality?",
+            "answer": "Every active and every dose is on the label. See our full quality standard on the Quality page.",
+            "link_label": "Quality page →",
+            "link_anchor": "",
+            "note": "",
+            "condition": "lab_policy_off",
+            "open": false,
+            "link_url": "/pages/quality"
+          }
+        },
+        "question-30": {
+          "type": "question",
+          "settings": {
+            "category": "quality",
+            "anchor": "where-is-it-made",
+            "question": "Where is it made?",
+            "answer": "{made_in}.",
+            "link_label": "Quality page →",
+            "link_anchor": "",
+            "note": "",
+            "condition": "made_set",
+            "open": false,
+            "link_url": "/pages/quality"
+          }
+        }
+      },
+      "block_order": [
+        "category-1",
+        "category-2",
+        "category-3",
+        "category-4",
+        "category-5",
+        "category-6",
+        "question-7",
+        "question-8",
+        "question-9",
+        "question-10",
+        "question-11",
+        "question-12",
+        "question-13",
+        "question-14",
+        "question-15",
+        "question-16",
+        "question-17",
+        "question-18",
+        "question-19",
+        "question-20",
+        "question-21",
+        "question-22",
+        "question-23",
+        "question-24",
+        "question-25",
+        "question-26",
+        "question-27",
+        "question-28",
+        "question-29",
+        "question-30"
+      ]
+    },
+    "ask": {
+      "type": "link-strip",
+      "settings": {
+        "text": "Still have a question?",
+        "button_label": "Contact us",
+        "button_anchor": "buy",
+        "subtext": "We usually reply within {response_time}.",
+        "subtext_fallback": "We reply as fast as we can.",
+        "button_source": "custom",
+        "button_url": "/pages/contact"
+      }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "Ready?",
+        "heading": "Win your morning.",
+        "text": "{start} to start. Pause or cancel anytime.",
+        "button_label": "Start the protocol",
+        "button_anchor": "buy",
+        "note": "",
+        "link_label": "{days}‑day guarantee on your first box — see terms",
+        "link_anchor": "guarantee"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Launch updates and protocol notes",
+        "discount_text": "Get {discount}% off your first order",
+        "email_label": "Email address",
+        "placeholder": "Email address",
+        "button_label": "Join",
+        "note": "Unsubscribe anytime.",
+        "success": "Thanks — you’re on the list.",
+        "error": "Please enter a valid email address."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "questions",
+    "ask",
+    "cta",
+    "newsletter"
+  ]
+}

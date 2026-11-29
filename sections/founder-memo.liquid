@@ -1,0 +1,184 @@
+{%- assign s = section.settings -%}
+{%- assign audio = s.audio_en -%}
+{%- assign transcript = s.transcript_en -%}
+{%- if request.locale.iso_code == 'nl' -%}
+  {%- if s.audio_nl != blank -%}{%- assign audio = s.audio_nl -%}{%- endif -%}
+  {%- if s.transcript_nl != blank -%}{%- assign transcript = s.transcript_nl -%}{%- endif -%}
+{%- endif -%}
+{%- assign preview = false -%}
+{%- if audio == blank and s.show_preview -%}{%- assign preview = true -%}{%- endif -%}
+{%- if audio != blank or preview -%}
+  {%- if preview and transcript == blank and s.preview_text != blank -%}{%- capture transcript -%}<p>{{ s.preview_text | escape }}</p>{%- endcapture -%}{%- endif -%}
+  <section class="sec fm"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+    <div class="sec__in fm__in">
+      {%- if s.title != blank -%}<div class="eb">{{ s.title }}</div>{%- endif -%}
+      <div class="fm__box">
+        <div class="vm" data-vm{% if audio != blank %} data-src="{{ audio }}"{% endif %}{% if preview %} data-preview{% endif %} data-duration="{{ s.duration | escape }}" data-play="{{ s.play_label | escape }}" data-pause="{{ s.pause_label | escape }}">
+          <div class="vm__av"><div class="media media--circle">{% render 'media', image: s.avatar, width: 200, sizes: '64px' %}</div></div>
+          {%- if settings.founder_names != blank or s.founder_role != blank -%}
+            <div class="vm__who">{%- if settings.founder_names != blank -%}<span class="vm__n">{{ settings.founder_names }}</span>{%- endif -%}{%- if s.founder_role != blank -%}<span class="vm__r">{{ s.founder_role }}</span>{%- endif -%}</div>
+          {%- endif -%}
+          <button type="button" class="vm__pb" data-vm-play aria-label="{{ s.play_label | escape }}"{% if preview %} disabled{% endif %}>
+            <svg class="vm__i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="vm__i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="vm__wave" data-vm-wave role="slider" tabindex="0" aria-label="{{ s.progress_label | escape }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+          <span class="vm__time" data-vm-time>{{ s.duration }}</span>
+          {%- if audio != blank -%}<audio class="vm__native" controls preload="none" src="{{ audio }}"></audio>{%- endif -%}
+        </div>
+        {%- if transcript != blank -%}
+          <details class="vm__t">
+            <summary><span class="vm__t-o">{{ s.transcript_open }}</span><span class="vm__t-c">{{ s.transcript_close }}</span></summary>
+            <div class="vm__tx rte">{{ transcript }}</div>
+          </details>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+  <script src="{{ 'voice-memo.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% stylesheet %}
+.fm__in{display:flex;flex-direction:column;gap:16px}
+.fm__box{display:flex;flex-direction:column;gap:16px;max-width:760px}
+.vm{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"av pb wave time" "who who who who";gap:12px 14px;align-items:center;background:var(--si);border-radius:var(--rc);padding:clamp(14px,2vw,20px)}
+.vm__av{grid-area:av;position:relative;width:56px;height:56px}
+.vm__who{grid-area:who;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:var(--sup)}
+.vm__n{font-weight:500}.vm__r{color:var(--soft)}
+@media(min-width:768px){.vm{grid-template-columns:auto auto 1fr 1fr auto;grid-template-areas:"av who pb wave time"}.vm__who{flex-direction:column}}
+.vm__pb{grid-area:pb;display:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--gr);color:var(--ww);cursor:pointer;align-items:center;justify-content:center}
+.vm__pb:disabled{opacity:.5;cursor:default}
+.vm__i-pause{display:none}
+.vm.is-playing .vm__i-play{display:none}.vm.is-playing .vm__i-pause{display:block}
+.vm__wave{grid-area:wave;display:none;align-items:center;gap:2px;height:40px;cursor:pointer;touch-action:none}
+.vm__b{flex:1;min-width:2px;border-radius:2px;background:rgba(25,28,24,.25)}
+.vm__b.on{background:var(--gr)}
+.vm__time{grid-area:time;font-size:var(--sup);font-variant-numeric:tabular-nums;color:var(--soft);display:none}
+.vm__native{grid-column:1 / -1;width:100%}
+.js .vm__pb{display:inline-flex}.js .vm__wave{display:flex}.js .vm__time{display:block}.js .vm__native{display:none}
+.vm__t summary{cursor:pointer;font-size:var(--sup);font-weight:500;text-decoration:underline;text-underline-offset:3px;list-style:none;min-height:44px;display:inline-flex;align-items:center}
+.vm__t summary::-webkit-details-marker{display:none}
+.vm__t-c{display:none}.vm__t[open] .vm__t-c{display:inline}.vm__t[open] .vm__t-o{display:none}
+.vm__tx{max-width:60ch;color:var(--soft);line-height:1.6;margin-top:8px}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Founder voice memo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (for #links)",
+      "default": "memo",
+      "info": "Optional. Lets buttons scroll to this section."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "A word from the founder"
+    },
+    {
+      "type": "text",
+      "id": "founder_role",
+      "label": "Role next to the name (optional)",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar",
+      "label": "Portrait"
+    },
+    {
+      "type": "header",
+      "content": "Audio (paste a link to an mp3 / m4a, e.g. from Settings → Files)"
+    },
+    {
+      "type": "url",
+      "id": "audio_en",
+      "label": "Audio (English)"
+    },
+    {
+      "type": "url",
+      "id": "audio_nl",
+      "label": "Audio (Dutch, optional)"
+    },
+    {
+      "type": "text",
+      "id": "duration",
+      "label": "Duration (e.g. 0:46)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Transcript"
+    },
+    {
+      "type": "richtext",
+      "id": "transcript_en",
+      "label": "Transcript (English)"
+    },
+    {
+      "type": "richtext",
+      "id": "transcript_nl",
+      "label": "Transcript (Dutch, optional)"
+    },
+    {
+      "type": "header",
+      "content": "Preview"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_preview",
+      "label": "Show a preview without audio",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "preview_text",
+      "label": "Preview transcript",
+      "default": "Good morning. This is where a short voice message from the founder will sit — a minute on why CNTDR exists and how to win your morning."
+    },
+    {
+      "type": "header",
+      "content": "Labels"
+    },
+    {
+      "type": "text",
+      "id": "play_label",
+      "label": "Play button",
+      "default": "Play founder message"
+    },
+    {
+      "type": "text",
+      "id": "pause_label",
+      "label": "Pause button",
+      "default": "Pause founder message"
+    },
+    {
+      "type": "text",
+      "id": "progress_label",
+      "label": "Progress bar",
+      "default": "Founder message progress"
+    },
+    {
+      "type": "text",
+      "id": "transcript_open",
+      "label": "Transcript: open",
+      "default": "Read the transcript"
+    },
+    {
+      "type": "text",
+      "id": "transcript_close",
+      "label": "Transcript: close",
+      "default": "Hide the transcript"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founder voice memo"
+    }
+  ]
+}
+{% endschema %}

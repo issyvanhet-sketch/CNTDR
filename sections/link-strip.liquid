@@ -1,17 +1,38 @@
 {%- assign s = section.settings -%}
 {%- capture product_url %}{% render 'product-link', product: s.button_product, anchor: s.button_anchor %}{% endcapture -%}
 {%- assign href = s.button_url | default: product_url -%}
+{%- assign label = s.button_label -%}
+{%- assign show = true -%}
+{%- if s.button_source == 'partnerships' -%}
+  {%- assign label = settings.partnerships_email -%}
+  {%- assign href = 'mailto:' | append: settings.partnerships_email -%}
+  {%- if settings.partnerships_email == blank -%}{%- assign show = false -%}{%- endif -%}
+{%- endif -%}
+{%- assign subtext = '' -%}
+{%- if s.subtext != blank -%}
+  {%- if s.subtext contains '{response_time}' and settings.response_time == blank -%}
+    {%- assign subtext = s.subtext_fallback -%}
+  {%- else -%}
+    {%- assign subtext = s.subtext | replace: '{response_time}', settings.response_time -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if show -%}
 <section class="sec ls">
   <div class="sec__in ls__in">
-    {%- if s.text != blank -%}<div class="ls__t">{% render 'tokens', text: s.text %}</div>{%- endif -%}
-    {%- if s.button_label != blank -%}<a class="btn" href="{{ href }}">{{ s.button_label }}</a>{%- endif -%}
+    <div>
+      {%- if s.text != blank -%}<div class="ls__t">{% render 'tokens', text: s.text %}</div>{%- endif -%}
+      {%- if subtext != blank -%}<p class="ls__s">{{ subtext }}</p>{%- endif -%}
+    </div>
+    {%- if label != blank -%}<a class="btn" href="{{ href }}">{{ label }}</a>{%- endif -%}
   </div>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
 .ls{padding-top:clamp(28px,3.4vw,44px);padding-bottom:clamp(28px,3.4vw,44px);background:var(--si)}
 .ls__in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 .ls__t{font-family:var(--sf);font-size:var(--h3);line-height:1.15}
+.ls__s{margin:6px 0 0;font-size:var(--sup);color:var(--soft)}
 {% endstylesheet %}
 
 {% schema %}
@@ -45,6 +66,35 @@
       "type": "url",
       "id": "button_url",
       "label": "Button link (used instead of the product when set)"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Second line (optional)",
+      "default": "",
+      "info": "Token: {response_time} (Theme settings → Company)"
+    },
+    {
+      "type": "text",
+      "id": "subtext_fallback",
+      "label": "Second line when the response time is empty",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "button_source",
+      "label": "Button",
+      "default": "custom",
+      "options": [
+        {
+          "value": "custom",
+          "label": "Custom (label + link above)"
+        },
+        {
+          "value": "partnerships",
+          "label": "Partnerships email (Theme settings → Company)"
+        }
+      ]
     }
   ],
   "presets": [
