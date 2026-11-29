@@ -1,0 +1,477 @@
+{%- assign s = section.settings -%}
+{%- assign handle = page.handle -%}
+{%- assign src = 'page' -%}
+{%- assign summary_text = '' -%}
+{%- assign updated = '' -%}
+{%- assign show_withdrawal = false -%}
+{%- assign show_cookie = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'page_info' and block.settings.handle == handle -%}
+    {%- assign src = block.settings.policy_source -%}
+    {%- assign summary_text = block.settings.summary -%}
+    {%- assign updated = block.settings.last_updated -%}
+    {%- assign show_withdrawal = block.settings.show_withdrawal -%}
+    {%- assign show_cookie = block.settings.show_cookie_button -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign body = page.content -%}
+{%- assign pol = '' -%}
+{%- case src -%}
+  {%- when 'shipping' -%}{%- assign pol = shop.shipping_policy.body -%}
+  {%- when 'refund' -%}{%- assign pol = shop.refund_policy.body -%}
+  {%- when 'terms' -%}{%- assign pol = shop.terms_of_service.body -%}
+  {%- when 'privacy' -%}{%- assign pol = shop.privacy_policy.body -%}
+{%- endcase -%}
+{%- if pol != blank -%}{%- assign body = pol -%}{%- endif -%}
+{%- if updated == blank and s.show_page_date and page.updated_at -%}{%- assign updated = page.updated_at | date: '%-d %B %Y' -%}{%- endif -%}
+{%- assign points = summary_text | escape | newline_to_br | split: '<br />' -%}
+{%- assign point_count = 0 -%}
+{%- for p in points -%}{%- assign p2 = p | strip -%}{%- if p2 != blank -%}{%- assign point_count = point_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign has_form = false -%}
+{%- if show_withdrawal -%}{%- if s.withdrawal_url != blank or settings.contact_email != blank -%}{%- assign has_form = true -%}{%- endif -%}{%- endif -%}
+{%- capture cta_url %}{% render 'product-link', product: s.cta_product, anchor: s.cta_anchor %}{% endcapture -%}
+<section class="sec lg">
+  <div class="sec__in">
+    <header class="lg__head">
+      {%- if s.eyebrow != blank -%}<div class="eb">{{ s.eyebrow }}</div>{%- endif -%}
+      <h1 class="lg__h">{{ page.title }}</h1>
+      {%- if updated != blank -%}<p class="lg__upd">{{ s.updated_label }} {{ updated }}</p>{%- endif -%}
+    </header>
+    <div class="lg__grid">
+      <aside class="lg__side" aria-label="{{ s.pages_label | escape }}">
+        <nav class="lg__nav" aria-label="{{ s.pages_label | escape }}">
+          {%- if s.pages_label != blank -%}<div class="eb">{{ s.pages_label }}</div>{%- endif -%}
+          {%- for block in section.blocks -%}{%- if block.type == 'link' and block.settings.url != blank -%}<a class="lg__a{% if block.settings.url == page.url %} is-on{% endif %}" href="{{ block.settings.url }}"{% if block.settings.url == page.url %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>{%- endif -%}{%- endfor -%}
+        </nav>
+        <nav class="lg__nav" data-toc-wrap hidden aria-label="{{ s.toc_label | escape }}">
+          {%- if s.toc_label != blank -%}<div class="eb">{{ s.toc_label }}</div>{%- endif -%}
+          <div data-toc class="lg__toc"></div>
+        </nav>
+      </aside>
+      <div class="lg__main">
+        <div class="lg__mob">
+          <details class="lg__d"><summary>{{ s.mobile_pages_label }}</summary><div class="lg__dl">
+            {%- for block in section.blocks -%}{%- if block.type == 'link' and block.settings.url != blank -%}<a class="lg__a{% if block.settings.url == page.url %} is-on{% endif %}" href="{{ block.settings.url }}">{{ block.settings.label }}</a>{%- endif -%}{%- endfor -%}
+          </div></details>
+          <details class="lg__d" data-toc-wrap hidden><summary>{{ s.toc_label }}</summary><div data-toc class="lg__dl lg__toc"></div></details>
+        </div>
+        {%- if s.show_editor_note and s.editor_note != blank -%}<div class="lg__note">{{ s.editor_note }}</div>{%- endif -%}
+        {%- if point_count > 0 -%}
+          <div class="lg__sum">
+            {%- if s.summary_label != blank -%}<div class="eb">{{ s.summary_label }}</div>{%- endif -%}
+            <ul>{%- for p in points -%}{%- assign p2 = p | strip -%}{%- if p2 != blank -%}<li><span aria-hidden="true">{% render 'icon', name: 'check' %}</span><span>{{ p2 }}</span></li>{%- endif -%}{%- endfor -%}</ul>
+          </div>
+        {%- endif -%}
+        <div class="rte lg__body" data-legal-body>{{ body }}</div>
+        {%- if has_form -%}
+          <div class="card lg__form">
+            {%- if s.withdrawal_title != blank -%}<h2>{{ s.withdrawal_title }}</h2>{%- endif -%}
+            {%- if s.withdrawal_text != blank -%}<p>{{ s.withdrawal_text }}</p>{%- endif -%}
+            <div class="lg__acts">
+              {%- if s.withdrawal_url != blank and s.withdrawal_button != blank -%}<a class="btn" href="{{ s.withdrawal_url }}" target="_blank" rel="noopener">{{ s.withdrawal_button }}</a>{%- endif -%}
+              {%- if settings.contact_email != blank -%}<a class="lnk" href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>{%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if show_cookie and s.cookie_button != blank -%}<div><button type="button" class="btn" data-cookie-prefs hidden>{{ s.cookie_button }}</button></div>{%- endif -%}
+        <div class="lg__q">
+          {%- if s.questions_title != blank -%}<h2>{{ s.questions_title }}</h2>{%- endif -%}
+          <div class="lg__acts">
+            {%- if s.contact_url != blank and s.contact_label != blank -%}<a class="lnk" href="{{ s.contact_url }}">{{ s.contact_label }}</a>{%- endif -%}
+            {%- if s.faq_url != blank and s.faq_label != blank -%}<a class="lnk" href="{{ s.faq_url }}">{{ s.faq_label }}</a>{%- endif -%}
+          </div>
+        </div>
+        {%- if s.cta_text != blank or s.cta_label != blank -%}
+          <div class="lg__cta">
+            {%- if s.cta_text != blank -%}<span>{% render 'tokens', text: s.cta_text %}</span>{%- endif -%}
+            {%- if s.cta_label != blank -%}<a class="btn" href="{{ cta_url }}">{{ s.cta_label }}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+  <script src="{{ 'legal.js' | asset_url }}" defer="defer"></script>
+</section>
+
+{% stylesheet %}
+.lg{padding-top:clamp(40px,5vw,72px)}
+.lg__head{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(28px,4vw,48px)}
+.lg__h{font-family:var(--sf);font-weight:400;font-size:var(--h1);line-height:1.05}
+.lg__upd{margin:0;font-size:var(--sup);color:var(--soft)}
+.lg__grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,56px)}
+@media(min-width:1020px){.lg__grid{grid-template-columns:240px minmax(0,1fr)}}
+.lg__side{display:none}
+@media(min-width:1020px){.lg__side{display:flex;flex-direction:column;gap:28px;position:sticky;top:calc(var(--nv-h,64px) + 24px);align-self:start}.lg__mob{display:none!important}}
+.lg__nav{display:flex;flex-direction:column;gap:6px}
+.lg__nav[hidden]{display:none}
+.lg__toc{display:flex;flex-direction:column;gap:2px}
+.lg__a,.lg__t{display:block;padding:8px 0;font-size:var(--sup);color:var(--soft)}
+.lg__a:hover,.lg__t:hover{color:var(--gr)}
+.lg__a.is-on,.lg__t.is-on{color:var(--gr);font-weight:500}
+.lg__main{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px);min-width:0;max-width:760px}
+.lg__mob{display:flex;flex-direction:column;gap:10px}
+.lg__d{border:1px solid var(--hair);border-radius:var(--rb)}
+.lg__d summary{list-style:none;cursor:pointer;padding:0 16px;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:500;font-size:var(--sup)}
+.lg__d summary::-webkit-details-marker{display:none}
+.lg__d summary::after{content:"+"}
+.lg__d[open] summary::after{content:"\2212"}
+.lg__d[hidden]{display:none}
+.lg__dl{display:flex;flex-direction:column;padding:0 16px 10px}
+.lg__note{background:var(--si);border-radius:var(--rb);padding:12px 16px;font-size:var(--lab);color:var(--soft)}
+.lg__sum{background:var(--si);border-radius:var(--rc);padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;gap:12px}
+.lg__sum ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lg__sum li{display:flex;gap:12px;align-items:flex-start}
+.lg__sum li span:first-child{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--li)}
+.lg__sum svg{width:12px;height:12px}
+.lg__form h2,.lg__q h2{font-family:var(--sf);font-weight:400;font-size:var(--h3);line-height:1.15}
+.lg__form p{margin:10px 0 16px;color:var(--soft)}
+.lg__acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:10px}
+.lg__q{border-top:1px solid var(--hair);padding-top:clamp(20px,2.4vw,28px)}
+.lg__cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--si);border-radius:var(--rc);padding:clamp(16px,2vw,24px)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Legal page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Legal"
+    },
+    {
+      "type": "text",
+      "id": "updated_label",
+      "label": "'Last updated' label",
+      "default": "Last updated:"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_page_date",
+      "label": "Use the page's last edit date when no date is set",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_editor_note",
+      "label": "Show the editor note",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "editor_note",
+      "label": "Editor note",
+      "default": "Policy text is managed in Shopify → Settings → Policies"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "text",
+      "id": "pages_label",
+      "label": "Legal pages label",
+      "default": "Legal pages"
+    },
+    {
+      "type": "text",
+      "id": "toc_label",
+      "label": "Table of contents label",
+      "default": "On this page"
+    },
+    {
+      "type": "text",
+      "id": "mobile_pages_label",
+      "label": "Mobile: other pages",
+      "default": "Other legal pages"
+    },
+    {
+      "type": "header",
+      "content": "Summary"
+    },
+    {
+      "type": "text",
+      "id": "summary_label",
+      "label": "Summary label",
+      "default": "In short"
+    },
+    {
+      "type": "header",
+      "content": "Withdrawal form (shown on pages with the card ticked; empty = button hidden)"
+    },
+    {
+      "type": "text",
+      "id": "withdrawal_title",
+      "label": "Title",
+      "default": "Withdrawal form"
+    },
+    {
+      "type": "textarea",
+      "id": "withdrawal_text",
+      "label": "Text",
+      "default": "Want to withdraw from your purchase? Use the EU model withdrawal form or email us."
+    },
+    {
+      "type": "text",
+      "id": "withdrawal_button",
+      "label": "Button label",
+      "default": "Download form (PDF)"
+    },
+    {
+      "type": "url",
+      "id": "withdrawal_url",
+      "label": "Withdrawal form (PDF link)"
+    },
+    {
+      "type": "header",
+      "content": "Cookie button"
+    },
+    {
+      "type": "text",
+      "id": "cookie_button",
+      "label": "Button label",
+      "default": "Change cookie preferences"
+    },
+    {
+      "type": "header",
+      "content": "Questions block"
+    },
+    {
+      "type": "text",
+      "id": "questions_title",
+      "label": "Title",
+      "default": "Questions about this policy?"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Contact link label",
+      "default": "Contact us →"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "Contact link"
+    },
+    {
+      "type": "text",
+      "id": "faq_label",
+      "label": "FAQ link label",
+      "default": "FAQ →"
+    },
+    {
+      "type": "url",
+      "id": "faq_url",
+      "label": "FAQ link"
+    },
+    {
+      "type": "header",
+      "content": "Closing line"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Text",
+      "default": "{start} to start. Pause or cancel anytime."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Start the protocol"
+    },
+    {
+      "type": "product",
+      "id": "cta_product",
+      "label": "Button product"
+    },
+    {
+      "type": "text",
+      "id": "cta_anchor",
+      "label": "Anchor on product page",
+      "default": "buy"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "page_info",
+      "name": "Page settings",
+      "settings": [
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Page handle (the page this block applies to)",
+          "default": "shipping"
+        },
+        {
+          "type": "select",
+          "id": "policy_source",
+          "label": "Take the text from",
+          "default": "shipping",
+          "options": [
+            {
+              "value": "page",
+              "label": "The page content"
+            },
+            {
+              "value": "shipping",
+              "label": "Shopify policy: Shipping"
+            },
+            {
+              "value": "refund",
+              "label": "Shopify policy: Refunds"
+            },
+            {
+              "value": "terms",
+              "label": "Shopify policy: Terms of service"
+            },
+            {
+              "value": "privacy",
+              "label": "Shopify policy: Privacy"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "id": "summary",
+          "label": "Summary 'In short' (one point per line, empty = hidden)",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "last_updated",
+          "label": "Last updated (empty = page date)",
+          "default": ""
+        },
+        {
+          "type": "checkbox",
+          "id": "show_withdrawal",
+          "label": "Show the withdrawal-form card",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_cookie_button",
+          "label": "Show the 'Change cookie preferences' button",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Legal page link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shipping"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Legal page",
+      "blocks": [
+        {
+          "type": "link",
+          "settings": {
+            "label": "Shipping",
+            "url": "/pages/shipping"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Returns & withdrawal",
+            "url": "/pages/returns"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Terms of service",
+            "url": "/pages/terms"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Privacy policy",
+            "url": "/pages/privacy"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Cookie policy",
+            "url": "/pages/cookies"
+          }
+        },
+        {
+          "type": "page_info",
+          "settings": {
+            "handle": "shipping",
+            "policy_source": "shipping",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": false,
+            "show_cookie_button": false
+          }
+        },
+        {
+          "type": "page_info",
+          "settings": {
+            "handle": "returns",
+            "policy_source": "refund",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": true,
+            "show_cookie_button": false
+          }
+        },
+        {
+          "type": "page_info",
+          "settings": {
+            "handle": "terms",
+            "policy_source": "terms",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": false,
+            "show_cookie_button": false
+          }
+        },
+        {
+          "type": "page_info",
+          "settings": {
+            "handle": "privacy",
+            "policy_source": "privacy",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": false,
+            "show_cookie_button": false
+          }
+        },
+        {
+          "type": "page_info",
+          "settings": {
+            "handle": "cookies",
+            "policy_source": "page",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": false,
+            "show_cookie_button": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

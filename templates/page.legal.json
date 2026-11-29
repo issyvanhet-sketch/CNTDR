@@ -1,0 +1,151 @@
+{
+  "sections": {
+    "legal": {
+      "type": "legal-page",
+      "settings": {
+        "eyebrow": "Legal",
+        "updated_label": "Last updated:",
+        "show_page_date": true,
+        "show_editor_note": false,
+        "editor_note": "Policy text is managed in Shopify → Settings → Policies",
+        "pages_label": "Legal pages",
+        "toc_label": "On this page",
+        "mobile_pages_label": "Other legal pages",
+        "summary_label": "In short",
+        "withdrawal_title": "Withdrawal form",
+        "withdrawal_text": "Want to withdraw from your purchase? Use the EU model withdrawal form or email us.",
+        "withdrawal_button": "Download form (PDF)",
+        "cookie_button": "Change cookie preferences",
+        "questions_title": "Questions about this policy?",
+        "contact_label": "Contact us →",
+        "faq_label": "FAQ →",
+        "cta_text": "{start} to start. Pause or cancel anytime.",
+        "cta_label": "Start the protocol",
+        "cta_anchor": "buy",
+        "contact_url": "/pages/contact",
+        "faq_url": "/pages/faq"
+      },
+      "blocks": {
+        "link-1": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping",
+            "url": "/pages/shipping"
+          }
+        },
+        "link-2": {
+          "type": "link",
+          "settings": {
+            "label": "Returns & withdrawal",
+            "url": "/pages/returns"
+          }
+        },
+        "link-3": {
+          "type": "link",
+          "settings": {
+            "label": "Terms of service",
+            "url": "/pages/terms"
+          }
+        },
+        "link-4": {
+          "type": "link",
+          "settings": {
+            "label": "Privacy policy",
+            "url": "/pages/privacy"
+          }
+        },
+        "link-5": {
+          "type": "link",
+          "settings": {
+            "label": "Cookie policy",
+            "url": "/pages/cookies"
+          }
+        },
+        "page_info-6": {
+          "type": "page_info",
+          "settings": {
+            "handle": "shipping",
+            "policy_source": "shipping",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": false,
+            "show_cookie_button": false
+          }
+        },
+        "page_info-7": {
+          "type": "page_info",
+          "settings": {
+            "handle": "returns",
+            "policy_source": "refund",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": true,
+            "show_cookie_button": false
+          }
+        },
+        "page_info-8": {
+          "type": "page_info",
+          "settings": {
+            "handle": "terms",
+            "policy_source": "terms",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": false,
+            "show_cookie_button": false
+          }
+        },
+        "page_info-9": {
+          "type": "page_info",
+          "settings": {
+            "handle": "privacy",
+            "policy_source": "privacy",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": false,
+            "show_cookie_button": false
+          }
+        },
+        "page_info-10": {
+          "type": "page_info",
+          "settings": {
+            "handle": "cookies",
+            "policy_source": "page",
+            "summary": "",
+            "last_updated": "",
+            "show_withdrawal": false,
+            "show_cookie_button": true
+          }
+        }
+      },
+      "block_order": [
+        "link-1",
+        "link-2",
+        "link-3",
+        "link-4",
+        "link-5",
+        "page_info-6",
+        "page_info-7",
+        "page_info-8",
+        "page_info-9",
+        "page_info-10"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Launch updates and protocol notes",
+        "discount_text": "Get {discount}% off your first order",
+        "email_label": "Email address",
+        "placeholder": "Email address",
+        "button_label": "Join",
+        "note": "Unsubscribe anytime.",
+        "success": "Thanks — you’re on the list.",
+        "error": "Please enter a valid email address."
+      }
+    }
+  },
+  "order": [
+    "legal",
+    "newsletter"
+  ]
+}

@@ -79,3 +79,13 @@ FAQ: page-hero (no image), faq-page, link-strip, cta-banner, newsletter.
 Contact: contact-hero, info-cards (quick answers), contact-form, link-strip (partnerships), cta-banner, newsletter.
 - The form is `{% form 'contact' %}`: name, email, order number, topic (blocks), message. Messages arrive at the store's customer email (Settings → Notifications → Customer email). Order number and topic are sent as extra fields in the message.
 - E-mail, phone, WhatsApp, opening hours, response time, partnerships email and company details come from Theme settings → Company. Empty = hidden.
+
+## Round 7 – Legal pages (templates/page.legal.json) and Shopify policy pages
+One template for every legal page. Create pages (Online Store → Pages) such as Shipping, Returns & withdrawal, Terms, Privacy, Cookie policy and give each the template `page.legal`. The handles used by the default settings are `shipping`, `returns`, `terms`, `privacy`, `cookies`; change them in the section's "Page settings" blocks and in the "Legal page link" blocks (they hold the navigation URLs).
+- No legal text lives in the theme. The text is the page content, or, per page, one of the Shopify policies (Settings → Policies) chosen in that page's "Page settings" block ("Take the text from"). If the chosen policy is empty the page content is used.
+- Per page ("Page settings" block): summary "In short" (one point per line, empty = hidden), "Last updated" (empty = the page's last edit date; untick that option to hide the date), the withdrawal-form card and the cookie-preferences button.
+- Withdrawal form: Legal page → "Withdrawal form (PDF link)". Empty = no download button; the card is hidden when there is also no contact email.
+- Table of contents: built in the browser from the h2 headings (`assets/legal.js`). Without JS only the text is shown. The cookie button needs JS and calls `Shopify.customerPrivacy.showPreferences()` when available (otherwise it fires the event `cntdr:cookie-preferences` for your consent app).
+- The editor note ("Policy text is managed in Shopify…") is a setting, default off.
+- `/policies/...` pages (Shopify renders these itself) get the same typography from `assets/base.css.liquid` (`.rte`, `.shopify-policy__*`).
+- Section and block names are now at most 25 characters (renamed: "Contact form", "Step line item").

@@ -125,3 +125,20 @@ main:focus{outline:none}
 .ft__legal{display:grid;gap:8px;margin-top:20px;font-size:12px;line-height:1.6;color:var(--dsoft);max-width:80ch}
 @media(min-width:768px){.ft__cols{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1020px){.ft__inner{grid-template-columns:1fr 2fr}}
+
+/* rich text (legal pages, page.content, Shopify policy pages) */
+.rte{line-height:1.7}
+.rte>*+*{margin-top:1em}
+.rte h2{font-family:var(--sf);font-weight:400;font-size:var(--h3);line-height:1.15;margin-top:2em;scroll-margin-top:calc(var(--nv-h,64px) + 24px)}
+.rte h3{font-family:var(--sg);font-weight:500;font-size:var(--h4);line-height:1.3;margin-top:1.6em}
+.rte p,.rte li{color:var(--soft)}
+.rte ul,.rte ol{padding-left:1.25em}
+.rte li+li{margin-top:.4em}
+.rte a{text-decoration:underline;text-underline-offset:3px;color:var(--gr)}
+.rte table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:var(--sup)}
+.rte th,.rte td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hair2);vertical-align:top}
+.rte th{font-size:var(--lab);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--hair);font-weight:500}
+.rte img{max-width:100%;height:auto}
+.shopify-policy__container{max-width:760px;margin:0 auto;padding:var(--sec) var(--pad)}
+.shopify-policy__title{margin-bottom:clamp(24px,3vw,40px)}
+.shopify-policy__title h1{font-family:var(--sf);font-weight:400;font-size:var(--h1);line-height:1.05}
