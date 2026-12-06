@@ -96,7 +96,13 @@
         {%- assign per_sachet = allocation.price | divided_by: units | round | money -%}
         {%- assign per_sachet_text = s.per_sachet_text | replace: '{price}', per_sachet -%}
         {%- assign unit_text = pset.unit_label -%}
-        {%- if boxes > 1 -%}
+        {%- assign display_price = price_text -%}
+        {%- assign billed_line = '' -%}
+        {%- assign months = pset.months | default: 1 | times: 1 -%}
+        {%- if months > 1 -%}
+          {%- assign display_price = allocation.price | divided_by: months | round | money_without_trailing_zeros -%}
+          {%- if pset.billed_text != blank -%}{%- assign billed_line = pset.billed_text | replace: '{total}', price_text | replace: '{months}', months -%}{%- endif -%}
+        {%- elsif boxes > 1 -%}
           {%- assign per_box = allocation.price | divided_by: boxes | round | money_without_trailing_zeros -%}
           {%- assign unit_text = per_box | append: ' ' | append: pset.unit_label -%}
         {%- endif -%}
@@ -140,8 +146,9 @@
             <span class="pdp__plan-sm2">{%- if saving_text != blank -%}<span class="pdp__saving">{{ saving_text }}</span>{%- endif -%}<span class="muted">{{ s.kit_included }}</span></span>
           </span>
           <span class="pdp__plan-price">
-            <span class="pdp__price">{{ price_text }}</span>
+            <span class="pdp__price">{{ display_price }}</span>
             {%- if unit_text != blank -%}<span class="pdp__unit">{{ unit_text }}</span>{%- endif -%}
+            {%- if billed_line != blank -%}<span class="pdp__unit">{{ billed_line }}</span>{%- endif -%}
             <span class="pdp__unit">{{ per_sachet_text }}</span>
           </span>
         </label>
@@ -713,6 +720,19 @@ body:has(.pdp__sticky){padding-bottom:84px}
           "id": "unit_label",
           "label": "Unit label",
           "default": "per box"
+        },
+        {
+          "type": "number",
+          "id": "months",
+          "label": "Months per billing",
+          "default": 1,
+          "info": "Above 1, the big price is shown per month, worked out from the plan price."
+        },
+        {
+          "type": "text",
+          "id": "billed_text",
+          "label": "Billing line",
+          "info": "Shown when months is above 1. {total} = plan price, {months} = months."
         },
         {
           "type": "text",

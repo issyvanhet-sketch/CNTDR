@@ -58,13 +58,15 @@
             "terms": "Billed and delivered every 90 days",
             "boxes": 3,
             "sachets": 90,
-            "unit_label": "per box",
+            "unit_label": "per month",
             "saving_text": "Save {save_quarterly} vs three monthly deliveries",
             "then_text": "Then {price} every {days} days",
             "interval_days": 90,
             "guarantee_text": "{days}‑day guarantee on your first box (1 of 3) — see terms",
             "sticky_diy": false,
-            "title": "3-Month Subscription"
+            "title": "3-Month Subscription",
+            "months": 3,
+            "billed_text": "{total} billed every 3 months"
           }
         },
         "plan-5": {
@@ -76,13 +78,14 @@
             "terms": "Billed and delivered every 30 days",
             "boxes": 1,
             "sachets": 30,
-            "unit_label": "per box",
+            "unit_label": "per month",
             "saving_text": "Save {saving} vs one‑time",
             "then_text": "Then {price} every {days} days",
             "interval_days": 30,
             "guarantee_text": "",
             "sticky_diy": true,
-            "title": "Monthly Subscription"
+            "title": "Monthly Subscription",
+            "months": 1
           }
         },
         "one_time-6": {
