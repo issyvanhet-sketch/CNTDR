@@ -52,7 +52,7 @@
               <div class="cl__info">
                 <a class="cl__t" href="{{ item.url }}">{{ item.product.title }}</a>
                 <div class="cl__plan">
-                  {%- if alloc -%}{{ alloc.selling_plan.name }}{%- else -%}{{ s.one_time_label }}{%- endif -%}
+                  {%- if line_kind == 'quarterly' and s.quarterly_label != blank -%}{{ s.quarterly_label }}{%- elsif line_kind == 'monthly' and s.monthly_label != blank -%}{{ s.monthly_label }}{%- elsif alloc -%}{{ alloc.selling_plan.name }}{%- else -%}{{ s.one_time_label }}{%- endif -%}
                   {%- unless item.product.has_only_default_variant %} · {{ item.variant.title }}{% endunless -%}
                 </div>
                 {%- for d in item.line_level_discount_allocations -%}<div class="cl__disc">{{ d.discount_application.title }} (−{{ d.amount | money_without_trailing_zeros }})</div>{%- endfor -%}
@@ -286,13 +286,27 @@
       "type": "text",
       "id": "monthly_match",
       "label": "Monthly plan name contains",
-      "default": "monthly"
+      "default": "monthly",
+      "info": "Part of the plan name from the subscription app."
     },
     {
       "type": "text",
       "id": "quarterly_match",
       "label": "3-month plan name contains",
-      "default": "3-month"
+      "default": "3-month",
+      "info": "Part of the plan name from the subscription app."
+    },
+    {
+      "type": "text",
+      "id": "monthly_label",
+      "label": "Monthly plan name in cart",
+      "default": "Monthly Subscription"
+    },
+    {
+      "type": "text",
+      "id": "quarterly_label",
+      "label": "3-Month plan name in cart",
+      "default": "3-Month Subscription"
     },
     {
       "type": "number",

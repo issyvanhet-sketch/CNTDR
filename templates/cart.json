@@ -13,8 +13,8 @@
         "plan_anchor": "buy",
         "max_qty": 10,
         "update_label": "Update cart",
-        "monthly_match": "monthly",
-        "quarterly_match": "3-month",
+        "monthly_match": "elke maand",
+        "quarterly_match": "3 maanden",
         "quarterly_boxes": 3,
         "per_box_text": "{price} per box",
         "kit_title": "Welcome Kit",
@@ -46,7 +46,9 @@
         "empty_link_label": "How it works",
         "empty_link_anchor": "routine",
         "plan_product": "cntdr-am",
-        "empty_product": "cntdr-am"
+        "empty_product": "cntdr-am",
+        "monthly_label": "Monthly Subscription",
+        "quarterly_label": "3-Month Subscription"
       },
       "blocks": {
         "trust-1": {

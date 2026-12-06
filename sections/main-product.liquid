@@ -51,8 +51,32 @@
 {%- capture default_guarantee %}{% render 'tokens', text: s.guarantee_text %}{% endcapture -%}
 
 {%- capture plans_html -%}
+  {%- assign ordered_ids = ',' -%}
+  {%- for pb in plan_blocks -%}
+    {%- assign m = pb.settings.match | downcase -%}
+    {%- if m != blank -%}
+      {%- for group in product.selling_plan_groups -%}
+        {%- for plan in group.selling_plans -%}
+          {%- assign pn = plan.name | downcase -%}
+          {%- assign pid_key = ',' | append: plan.id | append: ',' -%}
+          {%- if pn contains m -%}{%- unless ordered_ids contains pid_key -%}{%- assign ordered_ids = ordered_ids | append: plan.id | append: ',' -%}{%- endunless -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
   {%- for group in product.selling_plan_groups -%}
     {%- for plan in group.selling_plans -%}
+      {%- assign pid_key = ',' | append: plan.id | append: ',' -%}
+      {%- unless ordered_ids contains pid_key -%}{%- assign ordered_ids = ordered_ids | append: plan.id | append: ',' -%}{%- endunless -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- assign ordered_list = ordered_ids | split: ',' -%}
+  {%- for pid in ordered_list -%}
+  {%- if pid != blank -%}
+  {%- for group in product.selling_plan_groups -%}
+    {%- for plan in group.selling_plans -%}
+      {%- assign plan_id_s = plan.id | append: '' -%}
+      {%- if plan_id_s != pid -%}{%- continue -%}{%- endif -%}
       {%- assign allocation = nil -%}
       {%- for alloc in variant.selling_plan_allocations -%}
         {%- if alloc.selling_plan.id == plan.id -%}{%- assign allocation = alloc -%}{%- break -%}{%- endif -%}
@@ -65,6 +89,7 @@
           {%- if m != blank and pn contains m -%}{%- assign pblock = pb -%}{%- break -%}{%- endif -%}
         {%- endfor -%}
         {%- assign pset = pblock.settings -%}
+        {%- assign plan_label = pset.title | default: plan.name -%}
         {%- assign price_text = allocation.price | money_without_trailing_zeros -%}
         {%- assign boxes = pset.boxes | default: 1 | times: 1.0 -%}
         {%- assign units = pset.sachets | default: 30 | times: 1.0 -%}
@@ -76,9 +101,14 @@
           {%- assign unit_text = per_box | append: ' ' | append: pset.unit_label -%}
         {%- endif -%}
         {%- assign saving_text = '' -%}
-        {%- if allocation.compare_at_price > allocation.price and pset.saving_text != blank -%}
-          {%- assign saving_amount = allocation.compare_at_price | minus: allocation.price | money_without_trailing_zeros -%}
-          {%- assign saving_text = pset.saving_text | replace: '{saving}', saving_amount -%}
+        {%- if pset.saving_text contains '{saving}' -%}
+          {%- if allocation.compare_at_price > allocation.price -%}
+            {%- assign saving_amount = allocation.compare_at_price | minus: allocation.price | money_without_trailing_zeros -%}
+            {%- assign saving_text = pset.saving_text | replace: '{saving}', saving_amount -%}
+          {%- endif -%}
+        {%- elsif pset.saving_text != blank -%}
+          {%- capture saving_text %}{% render 'tokens', text: pset.saving_text %}{% endcapture -%}
+          {%- assign saving_text = saving_text | strip -%}
         {%- endif -%}
         {%- assign due_text = s.due_subscription | replace: '{price}', price_text -%}
         {%- assign then_text = '' -%}
@@ -92,20 +122,20 @@
         {%- assign is_sel = false -%}
         {%- if plan.id == selected_plan_id -%}
           {%- assign is_sel = true -%}
-          {%- assign sum_due = due_text -%}{%- assign sum_then = then_text -%}{%- assign sum_cta = cta_text -%}{%- assign sum_name = plan.name -%}
+          {%- assign sum_due = due_text -%}{%- assign sum_then = then_text -%}{%- assign sum_cta = cta_text -%}{%- assign sum_name = plan_label -%}
           {%- assign sum_kit = s.kit_included -%}{%- assign sum_guarantee = g_text -%}{%- assign sum_diy = pset.sticky_diy -%}
         {%- endif -%}
-        {%- assign overview = plan.name | append: ': ' | append: price_text -%}
+        {%- assign overview = plan_label | append: ': ' | append: price_text -%}
         {%- if pset.qty != blank %}{%- assign overview = overview | append: ' for ' | append: pset.qty -%}{%- endif -%}
         {%- if pset.terms != blank %}{%- assign overview = overview | append: ', ' | append: pset.terms | downcase -%}{%- endif -%}
         {%- assign plans_overview = plans_overview | append: overview | append: '. ' -%}
         <label class="pdp__plan" {{ pblock.shopify_attributes }}>
           <input class="pdp__radio" type="radio" name="selling_plan" value="{{ plan.id }}"{% if is_sel %} checked{% endif %}
-            data-due="{{ due_text | escape }}" data-then="{{ then_text | escape }}" data-cta="{{ cta_text | escape }}" data-name="{{ plan.name | escape }}"
+            data-due="{{ due_text | escape }}" data-then="{{ then_text | escape }}" data-cta="{{ cta_text | escape }}" data-name="{{ plan_label | escape }}"
             data-kit="{{ s.kit_included | escape }}" data-guarantee="{{ g_text | strip | escape }}" data-diy="{{ diy_flag }}"
-            aria-label="{{ plan.name | escape }}, {{ price_text }}{% if pset.qty != blank %}, {{ pset.qty | escape }}{% endif %}{% if pset.terms != blank %}, {{ pset.terms | escape }}{% endif %}">
+            aria-label="{{ plan_label | escape }}, {{ price_text }}{% if pset.qty != blank %}, {{ pset.qty | escape }}{% endif %}{% if pset.terms != blank %}, {{ pset.terms | escape }}{% endif %}">
           <span class="pdp__plan-main">
-            <span class="pdp__plan-head"><span class="pdp__plan-name">{{ plan.name }}</span>{%- if pset.badge != blank -%}<span class="pdp__badge">{{ pset.badge }}</span>{%- endif -%}</span>
+            <span class="pdp__plan-head"><span class="pdp__plan-name">{{ plan_label }}</span>{%- if pset.badge != blank -%}<span class="pdp__badge">{{ pset.badge }}</span>{%- endif -%}</span>
             {%- if pset.qty != blank or pset.terms != blank -%}<span class="pdp__plan-sm">{{ pset.qty }}{% if pset.qty != blank and pset.terms != blank %} · {% endif %}{{ pset.terms }}</span>{%- endif -%}
             <span class="pdp__plan-sm2">{%- if saving_text != blank -%}<span class="pdp__saving">{{ saving_text }}</span>{%- endif -%}<span class="muted">{{ s.kit_included }}</span></span>
           </span>
@@ -117,6 +147,8 @@
         </label>
       {%- endif -%}
     {%- endfor -%}
+  {%- endfor -%}
+  {%- endif -%}
   {%- endfor -%}
   {%- if has_onetime -%}
     {%- assign oset = one_block.settings -%}
@@ -638,7 +670,13 @@ body:has(.pdp__sticky){padding-bottom:84px}
           "id": "match",
           "label": "Applies to selling plan whose name contains",
           "default": "3-month",
-          "info": "e.g. 'monthly' or '3-month' (not case sensitive)."
+          "info": "Part of the plan name from the subscription app, e.g. 'elke maand' or '3 maanden'."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name shown to customers",
+          "info": "Empty = the plan name from the subscription app."
         },
         {
           "type": "text",

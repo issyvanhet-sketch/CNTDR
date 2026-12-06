@@ -10,7 +10,7 @@
         "subtitle": "Morning protocol drink · 30 sachets · Natural citrus",
         "text": "Your morning stack in one sachet: creatine, electrolytes, caffeine, L-tyrosine, taurine, citicoline and magnesium. Built for focus, energy and performance from the first hour. Natural citrus flavour.",
         "plans_label": "Choose your plan",
-        "default_plan": "monthly",
+        "default_plan": "elke maand",
         "due_subscription": "{price} due today",
         "due_onetime": "{price}, one‑time payment",
         "cta_subscribe": "Start my protocol, {price}",
@@ -52,35 +52,37 @@
         "plan-4": {
           "type": "plan",
           "settings": {
-            "match": "3-month",
+            "match": "3 maanden",
             "badge": "Best value",
             "qty": "3 boxes, 90 sachets delivered together",
             "terms": "Billed and delivered every 90 days",
             "boxes": 3,
             "sachets": 90,
             "unit_label": "per box",
-            "saving_text": "Save {saving} vs buying one‑time",
+            "saving_text": "Save {save_quarterly} vs three monthly deliveries",
             "then_text": "Then {price} every {days} days",
             "interval_days": 90,
             "guarantee_text": "{days}‑day guarantee on your first box (1 of 3) — see terms",
-            "sticky_diy": false
+            "sticky_diy": false,
+            "title": "3-Month Subscription"
           }
         },
         "plan-5": {
           "type": "plan",
           "settings": {
-            "match": "monthly",
+            "match": "elke maand",
             "badge": "",
             "qty": "1 box, 30 sachets",
             "terms": "Billed and delivered every 30 days",
             "boxes": 1,
             "sachets": 30,
             "unit_label": "per box",
-            "saving_text": "Save {saving} vs buying one‑time",
+            "saving_text": "Save {saving} vs one‑time",
             "then_text": "Then {price} every {days} days",
             "interval_days": 30,
             "guarantee_text": "",
-            "sticky_diy": true
+            "sticky_diy": true,
+            "title": "Monthly Subscription"
           }
         },
         "one_time-6": {
